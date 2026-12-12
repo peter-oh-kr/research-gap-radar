@@ -322,14 +322,34 @@ var FIELDS = [['information_systems', '정보경영시스템'], ['management', '
 
 /* ---------- 공통 ---------- */
 function toast(msg, kind) { var d = document.createElement('div'); d.className = 'notice ' + (kind || 'info'); d.style.maxWidth = '380px'; d.style.boxShadow = 'var(--sh)'; d.innerHTML = msg; $('toastHost').appendChild(d); setTimeout(function () { d.remove(); }, 5200); }
-function call(body) {
+var LONG = ['claims', 'baseline', 'watch', 'review', 'journal', 'ask'];
+function post(body, ms) {
   var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 115000);
-  body.owner = owner;
+  var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
     .then(function (r) { return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} if (!j) throw new Error('서버 응답을 읽지 못했습니다 (HTTP ' + r.status + ')'); return j; }); })
-    .catch(function (e) { return { ok: false, error: e.name === 'AbortError' ? '응답이 너무 오래 걸립니다. 잠시 후 다시 눌러 주세요.' : '연결 오류: ' + e.message }; })
     .finally(function () { clearTimeout(to); });
+}
+/* 긴 요청: 작업 번호(job_id)를 함께 보내고, 응답이 늦거나 끊기면 n8n에 저장된 결과를 다시 받아 옵니다. */
+function call(body) {
+  body.owner = owner;
+  if (LONG.indexOf(body.action) < 0) return post(body, 60000).catch(function (e) { return { ok: false, error: e.name === 'AbortError' ? '응답이 너무 오래 걸립니다. 잠시 후 다시 눌러 주세요.' : '연결 오류: ' + e.message }; });
+  body.job_id = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  var t0 = Date.now(), done = false, mainErr = null;
+  return new Promise(function (resolve) {
+    function finish(r) { if (!done) { done = true; resolve(r); } }
+    post(body, 150000).then(finish).catch(function (e) { mainErr = e; });
+    (function poll() {
+      if (done) return;
+      if (Date.now() - t0 > 150000) return finish({ ok: false, error: '응답이 너무 오래 걸립니다. 잠시 후 다시 눌러 주세요.' });
+      setTimeout(function () {
+        if (done) return;
+        post({ action: 'job', owner: owner, job_id: body.job_id }, 15000)
+          .then(function (r) { if (r && !r.pending) finish(r); else poll(); })
+          .catch(function () { poll(); });
+      }, Date.now() - t0 < 10000 ? 10000 : 4000);
+    })();
+  });
 }
 function metaLine(r) {
   if (!r || !r.exec_id) return '';
