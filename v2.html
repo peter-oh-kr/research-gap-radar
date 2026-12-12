@@ -817,7 +817,7 @@ function openProject(pid, silent) {
     S.base = { project_id: d.project_id, gapmap: d.gapmap || [], as_of: d.as_of, streams: d.profile && d.profile.streams, exec_id: r.exec_id, ms: r.ms, cost: r.cost, model: r.model };
     loadCache(); if (S.watch) S.watch.gapmap = d.gapmap || S.watch.gapmap;
     save(); unlock(); loadProjects();
-    if (!silent) go('home'); else if (S.view === 'start') go('home');
+    if (!silent) go('home'); else go(S.view === 'start' || !S.view ? 'home' : S.view);
   });
 }
 function newResearch() { S.project = null; S.profile = null; S.base = null; S.watch = null; S.review = null; S.journal = null; S.manuscript = ''; S.started = null; save(); unlock(); $('claimsOut').innerHTML = ''; $('rq').value = ''; document.querySelectorAll('.cd').forEach(function (i) { i.value = ''; }); $('dropT').textContent = '원고 파일을 끌어다 놓으세요'; $('dropS').innerHTML = 'PDF · TXT · MD 1개 · 60,000자 이하<br>(눌러서 고르기도 됩니다)'; $('runMs').disabled = true; go('start'); loadProjects(); }
