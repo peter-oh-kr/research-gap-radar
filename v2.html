@@ -452,6 +452,7 @@ function ctxFor(v) {
     if (S.watch) c.delta = S.watch.delta && S.watch.delta.brief;
     var ai = (S.watch && S.watch.ai) || (S.base && S.base.ai) || {}; c.ai_suggest = ai.suggest; c.direction = ai.direction;
   }
+  else c.top_threats = curMap().filter(function (g) { return g.level === 'High' || g.level === 'Mid'; }).sort(function (a, b) { return (b.threat || 0) - (a.threat || 0); }).slice(0, 3).map(function (g) { return { doi: g.doi, title: g.title, year: g.year, level: g.level, threat: g.threat, why: g.why }; });
   if (v === 'journal' && S.journal) c.journals = (S.journal.journals || []).slice(0, 5).map(function (j) { return { name: j.name, score: j.score, tier: j.tier, parts: j.parts, n_similar: j.n, two_year: j.two_year, apc_usd: j.apc_usd, doaj: j.doaj, similar_papers: (j.papers || []).map(function (x) { return x.title + ' (' + x.year + ', ' + x.doi + ')'; }) }; });
   if (v === 'valid' && S.review) c.review = { summary: S.review.summary, rules: (S.review.rules || []).map(function (r) { return r.name + ': ' + (r.pass == null ? '해당 없음' : r.pass ? '통과' : '미흡') ; }), issues: (S.review.claims || []).map(function (x) { return { quote: x.quote, issue: x.issue, question: x.question }; }), reviewer_questions: S.review.reviewer_questions };
   var s = JSON.stringify(c); return s.length > 6900 ? s.slice(0, 6900) : s;
