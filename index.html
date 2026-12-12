@@ -457,7 +457,7 @@ function renderGap(r) {
   var heatRow = AX.map(function (k) {
     var v = sm.axis_heat ? sm.axis_heat[k] : 0;
     var t = ['비어 있음 · 차별점 후보', '일부 겹침', '이미 다뤄짐'][v || 0];
-    return '<div class="stat ' + (v === 2 ? 'hi' : v === 1 ? 'mid' : 'lo') + '"><span>' + AXK[k] + '</span><b style="font-size:16px">' + t + '</b></div>';
+    return '<div class="stat ' + (v === 2 ? 'hi' : v === 1 ? 'mid' : 'lo') + '"><span>' + AXK[k] + '</span><b style="font-size:13.5px;letter-spacing:-.3px;line-height:1.35;margin-top:4px">' + t + '</b></div>';
   }).join('');
   out.innerHTML =
     (r.as_of ? '<div class="notice info small">과거 시점 검증용 기준선입니다 (' + esc(r.as_of) + ' 이전 논문만).</div>' : '') +
@@ -514,7 +514,7 @@ function searchLog(log) {
 }
 function drawMap(el, list) {
   var pts = list.filter(function (p) { return p.year; }); if (!pts.length) { el.innerHTML = '<div class="empty">연도 정보가 있는 논문이 없습니다.</div>'; return; }
-  var W = 560, H = 300, L = 44, R = 16, T = 14, B = 34;
+  var W = 560, H = 300, L = 44, R = 36, T = 18, B = 34;
   var ys = pts.map(function (p) { return p.year; }); var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys); if (y0 === y1) { y0 -= 1; y1 += 1; }
   var cmax = Math.max.apply(null, pts.map(function (p) { return p.cited || 0; }).concat([1]));
   var X = function (y) { return L + (W - L - R) * (y - y0) / (y1 - y0); }, Y = function (t) { return T + (H - T - B) * (1 - t / 100); };
@@ -523,11 +523,11 @@ function drawMap(el, list) {
   s += '<rect x="' + L + '" y="' + Y(100) + '" width="' + (W - L - R) + '" height="' + (Y(60) - Y(100)) + '" fill="#fdecec" opacity=".55"/><rect x="' + L + '" y="' + Y(60) + '" width="' + (W - L - R) + '" height="' + (Y(35) - Y(60)) + '" fill="#fff4e0" opacity=".55"/>';
   [0, 35, 60, 100].forEach(function (t) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#e6e9f0"/><text x="' + (L - 6) + '" y="' + (Y(t) + 4) + '" font-size="10" text-anchor="end" fill="#8a94a6">' + t + '</text>'; });
   for (var y = y0; y <= y1; y++) if ((y1 - y0) <= 12 || y % 2 === 0) s += '<text x="' + X(y) + '" y="' + (H - 12) + '" font-size="10" text-anchor="middle" fill="#8a94a6">' + y + '</text>';
-  s += '<text x="12" y="' + (T + 8) + '" font-size="10" fill="#8a94a6">위협</text><text x="' + (W - R) + '" y="' + (H - 1) + '" font-size="10" text-anchor="end" fill="#8a94a6">출판 연도 →</text>';
+  s += '<text x="' + (L + 6) + '" y="' + (T - 6) + '" font-size="10" fill="#8a94a6">↑ 위협 점수</text><text x="' + (W - R) + '" y="' + (H - 1) + '" font-size="10" text-anchor="end" fill="#8a94a6">출판 연도 →</text>';
   var jit = {};
   pts.forEach(function (p, i) {
     var t = p.threat == null ? 3 : p.threat; var k = p.year + '_' + Math.round(t / 5); jit[k] = (jit[k] || 0) + 1;
-    var cx = X(p.year) + (jit[k] - 1) * 9 - (jit[k] > 1 ? 4 : 0), cy = Y(t);
+    var n = jit[k] - 1; var cx = X(p.year) + (n === 0 ? 0 : (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 9), cy = Y(t);
     var r = 5 + 9 * Math.sqrt((p.cited || 0) / cmax);
     s += '<circle data-i="' + i + '" cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="' + col[p.level || 'Unrated'] + '" fill-opacity=".72" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/>';
   });
