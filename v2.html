@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Gap Radar · Team 13</title>
+<meta name="description" content="Novelty Watch · Validation · Journal Fit: 내 연구 기여 주장을 지키는 도구 (KAIST 인공지능 비즈니스 전략 Team 13)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232550c2' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>:root{--bg:#f6f7fb;--card:#fff;--ink:#121826;--ink2:#4b5565;--ink3:#8a94a6;--line:#e6e9f0;--pri:#2f6bff;--pri2:#e9f0ff;--hi:#e5484d;--hiS:#fdecec;--mid:#e8930c;--midS:#fff4e0;--lo:#2f9e63;--loS:#e7f6ee;--un:#98a2b3;--unS:#f1f3f6;--r:14px;--sh:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06)}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--pri);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer}input,textarea,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;padding:10px 22px;max-width:1480px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.2px}.brand small{display:block;font-weight:500;font-size:11.5px;color:var(--ink3);letter-spacing:0}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--pri2);display:grid;place-items:center}
+.progress{display:flex;gap:4px;margin-left:18px;flex:1;max-width:560px}.progress i{flex:1;height:6px;border-radius:9px;background:#e9ecf3}.progress i.on{background:var(--pri)}.progress i.now{background:linear-gradient(90deg,var(--pri),#8fb0ff)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:9px;background:var(--un)}.dot.ok{background:var(--lo)}.dot.bad{background:var(--hi)}.dot.wait{background:var(--mid)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:#cfd6e4}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:#1f58e8}.btn.pri:disabled{background:#a9c0ff;border-color:#a9c0ff;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink2)}.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}.btn.danger{color:var(--hi)}
+.wrap{display:grid;grid-template-columns:262px 1fr;gap:22px;max-width:1480px;margin:0 auto;padding:20px 22px 80px}
+.side{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.nav{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.nav button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:10px;color:var(--ink2);font-weight:600}
+.nav button:hover{background:#f4f6fb}.nav button.act{background:var(--pri2);color:var(--pri)}
+.nav .n{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#f1f3f8;font-size:12px;font-weight:800;color:var(--ink3);flex:none}
+.nav button.act .n{background:var(--pri);color:#fff}.nav button.done .n{background:var(--loS);color:var(--lo)}
+.nav .sub{display:block;font-size:11.5px;font-weight:500;color:var(--ink3);margin-top:-2px}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.box h4{margin:0 0 8px;font-size:12.5px;color:var(--ink3);letter-spacing:.3px;text-transform:uppercase}
+.plist{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.plist button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 9px;text-align:left;font-size:12.5px}.plist button.cur{border-color:var(--pri);background:var(--pri2)}
+.plist b{display:block;font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{min-width:0}
+.view{display:none}.view.act{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--pri);text-transform:uppercase}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.6px}h2{font-size:20px;margin:0 0 4px;letter-spacing:-.3px}h3{font-size:15.5px;margin:0 0 8px}
+.lead{color:var(--ink2);margin:0 0 18px;max-width:820px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}.side{position:static}.g3,.g4,.g5{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}.progress{display:none}h1{font-size:24px}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}.mt{margin-top:14px}.mt2{margin-top:22px}.mut{color:var(--ink3);font-size:12.5px}.small{font-size:12.5px}
+textarea,input[type=text],input[type=date],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none;transition:border .15s}
+textarea:focus,input:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+textarea{resize:vertical;min-height:96px}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin:0 0 5px}
+.help{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:9px;background:#eef1f7;color:var(--ink3);font-size:11px;font-weight:800;margin-left:4px;cursor:help;position:relative;vertical-align:1px}
+.help:hover::after{content:attr(data-t);position:absolute;left:22px;top:-6px;width:260px;background:#121826;color:#fff;font-weight:500;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:8px;z-index:50;white-space:normal}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:#f1f3f8;color:var(--ink2);border:1px solid transparent}
+.chip.click{cursor:pointer;border-color:var(--line);background:#fff}.chip.click:hover{border-color:var(--pri);color:var(--pri)}
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:48px;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:800}
+.lv.High{background:var(--hiS);color:var(--hi)}.lv.Mid{background:var(--midS);color:var(--mid)}.lv.Low{background:var(--loS);color:var(--lo)}.lv.Unrated{background:var(--unS);color:var(--un)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px}.badge.ok{background:var(--loS);color:var(--lo)}.badge.no{background:var(--hiS);color:var(--hi)}.badge.info{background:var(--pri2);color:var(--pri)}.badge.gray{background:var(--unS);color:var(--ink3)}
+.notice{border-radius:12px;padding:11px 14px;font-size:13.5px;border:1px solid}.notice.warn{background:#fff8eb;border-color:#fde3b3;color:#8a5a00}.notice.err{background:#fff1f1;border-color:#fbcaca;color:#a12626}.notice.ok{background:#ecf9f2;border-color:#bfe8d1;color:#1d6f45}.notice.info{background:#f0f5ff;border-color:#d3e0ff;color:#2550c2}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:stretch}@media(max-width:1100px){.hero{grid-template-columns:1fr}}
+.how{counter-reset:s;display:grid;gap:10px}.how>div{display:flex;gap:12px;align-items:flex-start}.how>div>b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:9px;background:var(--pri2);color:var(--pri);font-size:12.5px}
+.alert2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.alert2{grid-template-columns:1fr}}
+.toast{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;display:flex;gap:10px}.toast .av{width:30px;height:30px;border-radius:9px;background:#eef1f7;display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--ink3);flex:none}.toast.ours .av{background:var(--pri);color:#fff}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.field-grid{grid-template-columns:1fr}}
+.claim{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:start;background:#fbfcfe}
+.claim .id{font-weight:800;color:var(--pri);padding-top:9px}.claim textarea{min-height:56px}
+.missing{background:#fff8eb;border:1px dashed #f3c46b;border-radius:12px;padding:10px 14px}.missing li{margin:2px 0}
+.confirm{display:flex;gap:10px;align-items:flex-start;background:var(--pri2);border:1px solid #cddcff;border-radius:12px;padding:12px 14px;font-weight:600}.confirm input{width:18px;height:18px;margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat b{display:block;font-size:24px;letter-spacing:-.5px}.stat span{font-size:12px;color:var(--ink3);font-weight:600}
+.stat.hi b{color:var(--hi)}.stat.mid b{color:var(--mid)}.stat.lo b{color:var(--lo)}
+.tabs{display:inline-flex;background:#eef1f7;border-radius:10px;padding:3px}.tabs button{border:0;background:transparent;border-radius:8px;padding:6px 12px;font-weight:700;color:var(--ink2);font-size:13px}.tabs button.act{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.t th{text-align:left;font-size:11.5px;color:var(--ink3);font-weight:700;letter-spacing:.3px;padding:9px 10px;border-bottom:1px solid var(--line);background:#fafbfd;position:sticky;top:58px;z-index:2;white-space:nowrap}
+.t td{padding:11px 10px;border-bottom:1px solid #f0f2f6;vertical-align:top}.t tr:hover td{background:#fbfcff}.t tr.new td:first-child{box-shadow:inset 3px 0 0 var(--pri)}
+.ptitle{font-weight:700;color:var(--ink);line-height:1.4}.ptitle:hover{color:var(--pri)}.pmeta{font-size:12px;color:var(--ink3);margin-top:2px}
+.tldr{color:var(--ink2);font-size:13px}.why{font-size:12px;color:var(--ink3);margin-top:4px}
+.axes{display:flex;gap:3px}.axes i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800}
+.axes i.a0{background:#f1f3f6;color:#b0b8c6}.axes i.a1{background:var(--midS);color:var(--mid)}.axes i.a2{background:var(--hiS);color:var(--hi)}.axes i.na{background:#f6f7f9;color:#d0d5dd}
+.thr{font-weight:800;font-size:15px;display:block}
+.lab button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 7px;font-size:12px;font-weight:700;color:var(--ink3)}.lab button.on.r{background:var(--loS);color:var(--lo);border-color:#bfe8d1}.lab button.on.x{background:var(--hiS);color:var(--hi);border-color:#fbcaca}
+.expand{font-size:12.5px;color:var(--ink2);background:#fafbfd;border-radius:10px;padding:10px 12px;margin-top:8px;display:none}.open .expand{display:block}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink3);border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+.meta code{background:#f1f3f8;border-radius:6px;padding:1px 6px;color:var(--ink2);font-size:11.5px}
+.loading{border:1px solid #d3e0ff;background:#f6f9ff;border-radius:14px;padding:16px 18px}
+.steps-run{display:flex;flex-direction:column;gap:6px;margin-top:8px}.steps-run div{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink3)}.steps-run div.on{color:var(--pri);font-weight:700}.steps-run div.done{color:var(--lo)}
+.spin{width:14px;height:14px;border:2px solid #c9d7ff;border-top-color:var(--pri);border-radius:50%;animation:sp 0.8s linear infinite;flex:none}@keyframes sp{to{transform:rotate(360deg)}}
+.ai{border-left:4px solid var(--pri);background:#f7f9ff;border-radius:0 12px 12px 0;padding:12px 14px}.ai .tag{font-size:11.5px;font-weight:800;color:var(--pri);letter-spacing:.4px}
+.sug{display:inline-flex;gap:6px;align-items:center;font-weight:800;border-radius:8px;padding:3px 10px;font-size:13px}.sug.Go{background:var(--loS);color:var(--lo)}.sug.Modify{background:var(--midS);color:var(--mid)}.sug.Drop{background:var(--hiS);color:var(--hi)}
+.decide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.decide label{border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fff}.decide input{display:none}.decide label:has(input:checked){border-color:var(--pri);background:var(--pri2)}
+.decide b{display:block;font-size:16px}.rate{display:flex;gap:6px}.rate label{border:1px solid var(--line);border-radius:9px;width:40px;height:36px;display:grid;place-items:center;cursor:pointer;font-weight:800;background:#fff}.rate input{display:none}.rate label:has(input:checked){background:var(--pri);color:#fff;border-color:var(--pri)}
+.jcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;position:relative}.jcard .tier{position:absolute;top:14px;right:14px}.jcard .score{font-size:34px;font-weight:800;letter-spacing:-1px}
+.bar{height:7px;background:#eef1f7;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.brk{display:grid;grid-template-columns:86px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--ink2);margin:5px 0}
+mark.q{background:#fff1b8;border-radius:4px;padding:0 2px}mark.q.sel{background:#ffd666}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.qcard blockquote{margin:6px 0 8px;padding:6px 10px;border-left:3px solid #ffd666;background:#fffbea;border-radius:0 8px 8px 0;font-size:13.5px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.6px}.kpi .tg{font-size:12px;color:var(--ink3)}
+.drawer{position:fixed;inset:0;background:rgba(18,24,38,.35);z-index:60;display:none}.drawer.on{display:block}.drawer .pan{position:absolute;right:0;top:0;bottom:0;width:min(440px,92vw);background:#fff;padding:22px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+.gl dt{font-weight:800;margin-top:12px}.gl dd{margin:2px 0 0;color:var(--ink2);font-size:13.5px}
+details.log summary{cursor:pointer;font-size:12.5px;color:var(--ink3);font-weight:700}details.log table{font-size:12px;margin-top:6px}
+.empty{border:1px dashed #cfd6e4;border-radius:14px;padding:26px;text-align:center;color:var(--ink3);background:#fbfcfe}
+.svgbox{border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
+.tip{position:fixed;pointer-events:none;background:#121826;color:#fff;font-size:12px;padding:6px 9px;border-radius:7px;max-width:320px;z-index:80;display:none}
+.footer{max-width:1480px;margin:0 auto;padding:0 22px 40px;color:var(--ink3);font-size:12px}
+
+/* ===== v2 레이아웃: 상단 탭 + 왼쪽 대화창 + 오른쪽 결과 (팀 목업 기준) ===== */
+body{background:#f3f4f7}
+.app{max-width:1440px;margin:14px auto 40px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.bar{display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid var(--line);min-height:62px;flex-wrap:wrap}
+.bar .brand{color:#2550c2;font-size:19px;margin-right:18px;gap:8px}
+.tabbtn{border:0;background:none;padding:20px 14px 17px;font-weight:600;font-size:15px;color:var(--ink2);border-bottom:3px solid transparent;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.tabbtn.act{color:#2550c2;border-bottom-color:#2550c2}.tabbtn:disabled{color:#a3abb9;cursor:not-allowed}
+.tabbtn .lk{width:13px;height:13px;opacity:.7}
+.bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.projsel{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;background:#fff;max-width:260px}
+.split{display:grid;grid-template-columns:400px 1fr;min-height:680px}
+@media(max-width:1000px){.split{grid-template-columns:1fr}.chat{border-right:0;border-bottom:1px solid var(--line);min-height:auto}}
+.chat{border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px;gap:10px;background:#fff;min-height:680px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:620px;padding-right:2px}
+.msg{background:#f2f3f5;border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.6;max-width:92%;align-self:flex-start;word-break:keep-all;overflow-wrap:anywhere}
+.msg.me{background:#e8f0ff;color:#2550c2;align-self:flex-end}
+.msg.feat{display:flex;gap:8px;align-items:center;font-weight:600;max-width:100%;width:100%}
+.msg .src{display:block;font-size:12px;color:var(--ink3);margin-top:6px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchip{border:1px solid #d5d9e2;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink2)}.qchip:hover{border-color:#2550c2;color:#2550c2}
+.chatin{display:flex;align-items:center;gap:8px;border:1px solid #d5d9e2;border-radius:14px;padding:8px 10px}
+.chatin input{border:0;outline:none;box-shadow:none!important;padding:6px 4px;flex:1}
+.iconbtn{border:0;background:none;padding:4px;color:var(--ink3);display:grid;place-items:center}.iconbtn:hover{color:#2550c2}
+.demo{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink3);flex-wrap:wrap}
+.pane{padding:22px 26px;min-width:0}
+.pane h2{font-size:21px;margin:0 0 14px}
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:1200px){.reg{grid-template-columns:1fr}}
+.regcard{border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.regcard.pri{border:2px solid #b7cdf5;box-shadow:0 0 0 4px #f0f5ff}
+.regcard h3{display:flex;gap:6px;align-items:center;font-size:16px}
+.regcard.pri h3{color:#2550c2}
+.drop{border:2px dashed #b9bfcb;border-radius:12px;min-height:200px;display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;transition:.15s;background:#fff}
+.drop:hover,.drop.over{border-color:#2550c2;background:#f6f9ff}
+.drop b{display:block;font-size:15px;margin-bottom:6px}
+.lbl{font-size:13.5px;color:var(--ink3);margin:12px 0 6px;font-weight:600}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pillb{border:1px solid #d5d9e2;border-radius:999px;padding:6px 13px;background:#fff;font-size:13.5px;color:var(--ink2)}
+.pillb.on{background:#e8f0ff;border-color:#b7cdf5;color:#2550c2;font-weight:700}
+.note{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;color:var(--ink3);font-size:13px;flex-wrap:wrap}
+.mine{background:#f2f3f5;border-radius:16px;padding:14px 18px}
+.mine .k{font-size:13px;color:var(--ink3)}.mine .t{font-weight:700;font-size:15.5px;margin:2px 0 10px}
+.cchip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd4dd;border-radius:999px;padding:5px 12px;font-size:13.5px;background:#fff;color:var(--ink2);margin:0 6px 6px 0}
+.cchip.High{background:#fdf3dc;border-color:#f3d48c;color:#8a5a00}.cchip.Mid{background:#fff7e8;border-color:#f6dca6;color:#9a6a10}.cchip.empty{background:#fff}.cchip.sel{background:#e8f0ff;border-color:#b7cdf5;color:#2550c2}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}@media(max-width:1100px){.mods{grid-template-columns:1fr}}
+.mod{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;text-align:left;cursor:pointer}
+.mod:hover{border-color:#b7cdf5}.mod.hot{border-color:#f3d48c}
+.mod .h{display:flex;gap:6px;align-items:center;color:var(--ink3);font-size:14px}
+.mod .q{font-weight:700;font-size:16.5px;margin:10px 0 8px}
+.mod .v{font-weight:800;font-size:24px;letter-spacing:-.4px}
+.mod .s{font-size:13px;color:var(--ink3);margin-top:6px}
+.nextbar{display:flex;align-items:center;gap:10px;border:1px solid #f3d48c;background:#fffdf6;border-radius:14px;padding:12px 16px;margin-top:14px}
+.nextbar .tg{background:#fdf3dc;color:#8a5a00;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
+.flow{color:var(--ink3);font-size:13.5px;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border-radius:12px;padding:12px 16px;background:#f2f3f5}.tile span{display:block;color:var(--ink3);font-size:14px}.tile b{font-size:24px}
+.tile.High{background:#fdf3dc}.tile.High span,.tile.High b{color:#8a5a00}
+.pcard{border:1px solid #f3d48c;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:1fr 230px;gap:16px;margin-top:12px;background:#fff}
+.pcard.Mid{border-color:#f6dca6}.pcard.Low,.pcard.Unrated{border-color:var(--line)}
+@media(max-width:900px){.pcard{grid-template-columns:1fr}}
+.pcard .qt{color:var(--ink2);font-size:14px;margin:6px 0}
+.tagai{background:#f1f3f6;color:var(--ink2);border-radius:6px;padding:1px 7px;font-size:12.5px;margin-right:4px}
+.axrow{display:grid;grid-template-columns:70px 1fr;align-items:center;font-size:13.5px;margin:5px 0}
+.axrow i{display:inline-block;width:24px;height:12px;border-radius:3px;background:#eceef2;margin-right:5px}.axrow i.on{background:#8a5a00}
+.decrow{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;color:var(--ink3);font-size:14px}
+.decbtn{border:1px solid #cfd4dd;border-radius:999px;padding:6px 16px;background:#fff;font-weight:600;color:var(--ink2)}.decbtn.on{background:#e8f0ff;border-color:#b7cdf5;color:#2550c2}
+.mx{display:grid;grid-template-columns:96px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:6px;margin-top:8px}
+.mx .hd{font-size:12.5px;color:var(--ink3);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.mx .cell{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:92px;font-size:12.5px;background:#fbfcfe}
+.mx .cell b{display:block;font-size:13px;margin-bottom:4px}
+.mx .cell.ours{border:2px dashed #2550c2;background:#f6f9ff}
+.mx .cell.gap{border:2px dashed #2f9e63;background:#f2fbf6}
+.jfil{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--ink3);font-size:14px}
+.jrow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px;cursor:pointer;background:#fff}
+.jrow.sel{border:2px solid #b7cdf5;box-shadow:0 0 0 3px #f0f5ff}
+.jrow .tierp{background:#eef0f4;border-radius:999px;padding:4px 14px;font-size:13.5px;color:var(--ink2);flex:none}.jrow.sel .tierp{background:#e8f0ff;color:#2550c2}
+.jrow .nm{font-weight:700}.jrow .why{color:var(--ink3);font-size:13.5px;margin-left:4px}
+.jrow .sc{margin-left:auto;font-size:24px;font-weight:800}.jrow.sel .sc{color:#2550c2}
+.jbreak{background:#f2f3f5;border-radius:14px;padding:14px 18px;margin-top:12px}
+.jbreak .brk{grid-template-columns:150px 1fr 40px;font-size:14px}
+.jbreak .bar i{background:#2550c2}
+.rule{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px}
+.rule .st{flex:none;font-weight:800;border-radius:6px;padding:1px 8px;font-size:12.5px}
+.rule .st.ok{background:var(--loS);color:var(--lo)}.rule .st.no{background:var(--hiS);color:var(--hi)}.rule .st.na{background:var(--unS);color:var(--ink3)}
+.badge.rule2{background:#fdf3dc;color:#8a5a00}
+.pane .loading{margin-top:12px}
+.footer{max-width:1440px}
+</style></head><body>
+<div class="app">
+<div class="bar">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2550c2" stroke-width="2.2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><circle cx="12" cy="12" r="1.6" fill="#2550c2"/></svg>Research Gap Radar</div>
+  <button class="tabbtn act" data-v="start" id="tabStart">시작하기</button>
+  <button class="tabbtn" data-v="watch" disabled><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Novelty Watch</button>
+  <button class="tabbtn" data-v="valid" disabled><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Validation</button>
+  <button class="tabbtn" data-v="journal" disabled><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Journal Fit</button>
+  <div class="right">
+    <span class="pill" id="status"><span class="dot wait"></span>확인 중</span>
+    <button class="btn sm ghost" data-v="kpi" id="tabKpi">성과 · 검증</button>
+    <button class="btn sm ghost" id="openGloss">용어 사전</button>
+    <select class="projsel" id="projSel"><option value="">등록된 연구 없음</option></select>
+  </div>
+</div>
+
+<div class="split">
+  <aside class="chat">
+    <div class="msgs" id="msgs"></div>
+    <div class="qchips" id="qchips"></div>
+    <div class="demo" id="demoRow" style="display:none"></div>
+    <div class="chatin"><button class="iconbtn" id="clip" title="원고 파일 올리기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.5 12.6 20.9a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg></button>
+      <input id="chatIn" placeholder="연구 주제를 한 줄로 적어 주세요" autocomplete="off"><button class="iconbtn" id="send" title="보내기" style="color:#2550c2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button></div>
+  </aside>
+
+  <main class="pane">
+    <!-- 시작하기 -->
+    <section class="view act" id="v-start">
+      <h2>내 연구 등록하기</h2>
+      <div class="reg">
+        <div class="regcard pri">
+          <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15l3-3 3 3"/></svg>원고가 있어요</h3>
+          <div class="drop" id="drop"><div><b id="dropT">원고 파일을 끌어다 놓으세요</b><span class="mut" id="dropS">PDF · TXT · MD 1개 · 60,000자 이하<br>(눌러서 고르기도 됩니다)</span></div></div>
+          <input type="file" id="file" accept=".pdf,.txt,.md,text/plain,application/pdf" style="display:none">
+          <div class="small mut mt">AI가 기여 주장을 뽑아 오면 확인만 하세요.</div>
+          <div class="row mt"><span class="small mut">→ Validation 바로 실행 · 감시 시작</span><span class="sp"></span><button class="btn pri" id="runMs" disabled>기여 주장 뽑기</button></div>
+        </div>
+        <div class="regcard">
+          <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>아직 원고가 없어요</h3>
+          <div class="lbl">연구 질문</div><input type="text" id="rq" placeholder="판매자 신뢰가 구매 의도에...">
+          <div class="lbl">기여 주장 1~3개 <span class="help" data-t="“내 연구가 기존 연구에 더하는 한 가지”를 짧게. 예: 신뢰 → 구매 의도, 실시간 소통의 조절 효과, 한국 시장 맥락">?</span></div>
+          <div id="cdraft"><input type="text" class="cd" placeholder="① 신뢰 → 구매 의도"><input type="text" class="cd mt" placeholder="② + 추가 (선택)"><input type="text" class="cd mt" placeholder="③ + 추가 (선택)"></div>
+          <div class="lbl">분야 · 기준 시점 <span class="help" data-t="기준 시점은 ‘내 연구를 구상한 때’입니다. 그 이전 논문으로 기준선을 만들고, 이후 나온 논문을 감시합니다. 비워 두면 이번 달입니다.">?</span></div>
+          <div class="row"><div class="pills" id="fieldPills"></div><input type="month" id="asOf" style="width:150px"></div>
+          <div class="row mt"><span class="small mut">→ Novelty Watch 기준선부터</span><span class="sp"></span><button class="btn pri" id="runRq">기여 주장 정리하기</button></div>
+        </div>
+      </div>
+      <div class="note"><span style="display:inline-flex;gap:6px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>원고 원문은 논문 검색(Crossref·OpenAlex)에 보내지 않아요 · 공개 학술 키워드만 사용</span><button class="btn" id="tryExample">예시 연구로 둘러보기</button></div>
+      <div id="claimsOut" class="mt"></div>
+    </section>
+
+    <!-- 홈 -->
+    <section class="view" id="v-home"><div id="homeOut"></div></section>
+
+    <!-- Novelty Watch -->
+    <section class="view" id="v-watch"><div id="watchOut"></div></section>
+
+    <!-- Validation -->
+    <section class="view" id="v-valid">
+      <div class="row"><h2 style="margin:0">충분히 뒷받침되나?</h2><span class="sp"></span><span class="badge info">규칙 점검 = 코드 · 스파링 = AI</span></div>
+      <p class="small mut">원고 문단을 넣으면 ① 코드가 규칙 6개(표본·통계·인과·과장·DOI·한계)를 먼저 판정하고 ② AI가 심사위원처럼 약한 문장을 원문 그대로 짚습니다. 원문에 없는 인용은 코드가 버립니다.</p>
+      <textarea id="ms" rows="7" placeholder="초록·결과·결론 문단을 붙여 넣으세요 (최대 6,000자)."></textarea>
+      <div class="row mt"><input type="text" id="focus" placeholder="특히 봐 줬으면 하는 점 (선택)" style="flex:1"><button class="btn" id="exMs">예시 문단</button><button class="btn pri" id="runReview">점검하기</button></div>
+      <div id="reviewOut" class="mt"></div>
+    </section>
+
+    <!-- Journal Fit -->
+    <section class="view" id="v-journal"><div id="journalOut"></div></section>
+
+    <!-- 성과 · 검증 -->
+    <section class="view" id="v-kpi">
+      <div class="row"><h2 style="margin:0">성과 · 검증 (중간발표 성공 기준)</h2><span class="sp"></span><div class="tabs" id="kscope"><button data-s="all" class="act">팀 전체</button><button data-s="me">내 기록</button></div><button class="btn sm" id="runKpi">새로고침</button></div>
+      <div id="kpiOut" class="mt"></div>
+      <div class="grid g2 mt2">
+        <div class="card"><h3>과거 시점 검증 (High-risk Recall)</h3>
+          <p class="small mut">기준 시점 T 이전 논문으로 기준선을 만들고, T 이후 실제로 나온 유사 논문(정답)을 숨긴 채 감시를 돌려 잡아내는지 봅니다. 정답은 도구를 만들지 않은 팀원이 미리 고릅니다.</p>
+          <div class="grid g2"><div><label class="f">기준 시점 T</label><input type="date" id="btDate" value="2024-06-30"></div><div><label class="f">정답 논문 DOI</label><textarea id="btDois" rows="2" placeholder="10.xxxx/...."></textarea></div></div>
+          <div class="row mt"><span class="mut small">지금 등록된 연구의 주장으로 실행합니다.</span><span class="sp"></span><button class="btn pri" id="runBacktest">검증 실행</button></div>
+          <div id="btOut" class="mt"></div></div>
+        <div class="card"><h3>기존 방식 시간 기록 (탐색 시간 단축)</h3>
+          <p class="small mut">같은 주제를 기존 방식(구글 스칼라·DB 검색 후 정리)으로 했을 때 걸린 시간을 적어 주세요. 도구 사용 시간은 등록부터 Go/Modify/Drop 저장까지 자동으로 잽니다.</p>
+          <div class="row"><input type="number" id="manMin" placeholder="분" style="width:120px"><button class="btn" id="saveMan">기록</button><span class="mut small" id="manMsg"></span></div>
+          <div class="mt small mut">이번 연구 도구 사용 시간: <b id="toolTime">-</b> · <span id="quota">오늘 AI 사용 -/-</span></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+<div class="footer" style="margin:0 auto;padding:0 22px 30px">Team 13 · KAIST 인공지능 비즈니스 전략 기말 프로젝트 · 데이터: Crossref, OpenAlex · 백엔드: n8n · 모델: gpt-6-luna · 새로움 판정은 사람이 합니다.</div>
+<div id="toastHost" style="position:fixed;bottom:18px;right:18px;z-index:90;display:flex;flex-direction:column;gap:8px"></div>
+
+<div class="drawer" id="gloss"><div class="pan"><div class="row"><h2>용어 사전</h2><span class="sp"></span><button class="btn sm" data-close>닫기</button></div>
+<dl class="gl">
+<dt>기여 주장 (Contribution claim)</dt><dd>“내 연구가 기존 연구에 더하는 한 가지”를 한 문장으로 쓴 것. 이 도구가 지키는 대상입니다.</dd>
+<dt>Novelty Watch</dt><dd>내 기여 주장이 여전히 새로운지 감시. 기준선(처음 지도)을 만들고, 그 뒤 나온 논문만 다시 비교해 Delta Brief로 알려 줍니다.</dd>
+<dt>Validation</dt><dd>원고가 주장을 충분히 뒷받침하는지 점검. 규칙은 코드가, 심사위원 스파링은 AI가 합니다.</dd>
+<dt>Journal Fit</dt><dd>유사 논문이 실린 학술지를 모아 주제 적합도·교신저자·저널 영향력·최근 흐름으로 점수화.</dd>
+<dt>Research Stream · 2×2 매트릭스</dt><dd>내 연구가 걸친 두 연구 흐름(A, B)을 가로·세로로 놓고 선행연구를 4칸에 나눕니다. 비어 있는 칸이 연구 공백(Research Gap) 후보입니다.</dd>
+<dt>5축 · 위협 점수</dt><dd>연구질문·변수·맥락·방법·기여가 0(다름)·1(일부)·2(거의 같음)인지 AI가 매기고, 코드가 가중합으로 0~100 점수를 냅니다. 60 이상 High, 35 이상 Mid.</dd>
+<dt>DOI</dt><dd>논문의 고유 주소(10.으로 시작). 이 도구는 Crossref에 등록된 DOI가 있는 논문만 보여 줍니다.</dd>
+<dt>교신저자 · h-index</dt><dd>교신저자는 논문을 대표해 연락을 맡는 저자. h-index는 h번 이상 인용된 논문이 h편 있다는 뜻.</dd>
+<dt>APC · DOAJ · SSCI · KCI</dt><dd>APC는 오픈액세스 게재료, DOAJ는 검증된 오픈액세스 학술지 목록. SSCI·KCI 등재 여부는 학교 기준으로 직접 확인하세요.</dd>
+<dt>Precision@10 · Recall</dt><dd>Precision@10: 상위 10편 중 실제 관련 비율. Recall: 잡아야 할 논문 중 실제로 잡은 비율.</dd>
+</dl></div></div>
+<div class="tip" id="tip"></div>
+
+<script>(function () {
+'use strict';
+var API = 'https://n8n-production-d26b.up.railway.app/webhook/rgr-api';
+var N8N_EXEC = 'https://n8n-production-d26b.up.railway.app/workflow/dlgQuSsYHDkjymYt/executions/';
+var AX = ['question', 'variable', 'context', 'method', 'contribution'];
+var AXK = { question: '연구질문', variable: '변수', context: '맥락', method: '방법', contribution: '기여' };
+var NUM = ['①', '②', '③'];
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var mem = {};
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] == null ? null : mem[k]; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
+};
+var qk = (location.search.match(/[?&]k=([\w-]{6,64})/) || [])[1];
+var owner = qk || store.get('rgr_owner');
+if (!owner) owner = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+store.set('rgr_owner', owner);
+
+var S = { view: 'start', project: null, profile: null, confirmed: false, base: null, watch: null, review: null, journal: null, manuscript: '', msName: '', field: 'information_systems', labels: {}, labelRank: {}, started: null, decided: {}, claimSel: null, jsel: 0 };
+try { var st0 = JSON.parse(store.get('rgr_state') || 'null'); if (st0) { S.project = st0.project || null; S.started = st0.started || null; } } catch (e) {}
+function save() { store.set('rgr_state', JSON.stringify({ project: S.project, started: S.started })); }
+function cacheKey() { return 'rgr_cache_' + (S.project ? S.project.id : 'none'); }
+function saveCache() { if (!S.project) return; try { store.set(cacheKey(), JSON.stringify({ watch: S.watch, review: S.review, journal: S.journal, decided: S.decided })); } catch (e) {} }
+function loadCache() { var c = null; try { c = JSON.parse(store.get(cacheKey()) || 'null'); } catch (e) {} S.watch = c && c.watch || null; S.review = c && c.review || null; S.journal = c && c.journal || null; S.decided = c && c.decided || {}; }
+
+var EX = { rq: '판매자 신뢰가 라이브커머스 구매 의도에 미치는 영향', claims: ['신뢰 → 구매 의도', '실시간 소통의 조절 효과', '한국 시장 맥락'], asOf: '2025-06' };
+var EX_MS = '본 연구는 한국 라이브커머스 이용자 312명을 대상으로 설문조사를 실시하여, 판매자 신뢰가 구매의도에 미치는 영향과 실시간 소통의 조절효과를 검증하였다. 분석 결과 판매자 신뢰는 구매의도를 유의하게 높였으며(β=0.42, p<.001), 실시간 소통이 많을수록 그 효과가 커졌다. 따라서 실시간 채팅은 구매를 직접 일으키는 핵심 원인이라고 할 수 있다. 이는 라이브커머스 신뢰 형성 과정을 최초로 실증한 연구로서, 기존 연구(Duong et al., 2024, https://doi.org/10.1108/IMDS-09-2023-0633)가 중국 시장에 한정되었던 한계를 보완한다.';
+var FIELDS = [['information_systems', '정보경영시스템'], ['management', '경영'], ['economics', '경제'], ['social', '사회과학'], ['education', '교육'], ['engineering', '공학'], ['medicine', '의학']];
+
+/* ---------- 공통 ---------- */
+function toast(msg, kind) { var d = document.createElement('div'); d.className = 'notice ' + (kind || 'info'); d.style.maxWidth = '380px'; d.style.boxShadow = 'var(--sh)'; d.innerHTML = msg; $('toastHost').appendChild(d); setTimeout(function () { d.remove(); }, 5200); }
+function call(body) {
+  var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 115000);
+  body.owner = owner;
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
+    .then(function (r) { return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} if (!j) throw new Error('서버 응답을 읽지 못했습니다 (HTTP ' + r.status + ')'); return j; }); })
+    .catch(function (e) { return { ok: false, error: e.name === 'AbortError' ? '응답이 너무 오래 걸립니다. 잠시 후 다시 눌러 주세요.' : '연결 오류: ' + e.message }; })
+    .finally(function () { clearTimeout(to); });
+}
+function metaLine(r) {
+  if (!r || !r.exec_id) return '';
+  var c = r.cost || {}; var q = r.quota || {};
+  if (q.limit && $('quota')) $('quota').textContent = '오늘 AI 사용 ' + q.used + '/' + q.limit + '회';
+  return '<div class="meta"><a class="badge info" href="' + N8N_EXEC + encodeURIComponent(r.exec_id) + '" target="_blank" rel="noopener">n8n 실행 #' + esc(r.exec_id) + '</a>' +
+    '<span>' + ((r.ms || 0) / 1000).toFixed(1) + '초</span>' + (c.tokens_in ? '<span>· AI 약 <b>' + c.krw + '원</b> ($' + c.usd + ')</span>' : '<span>· AI 호출 없음 (0원)</span>') + (r.model ? '<span>· <code>' + esc(r.model) + '</code></span>' : '') + '</div>';
+}
+function errBox(r) { return '<div class="notice err">' + esc(r.error || '알 수 없는 오류') + '</div>' + metaLine(r); }
+var PLAN = {
+  claims: [['원고 · 연구 질문 읽기', 1], ['연구질문 · 변수 정리', 2], ['기여 주장 다듬기', 2], ['영어 검색어 만들기', 2]],
+  baseline: [['Crossref에서 검색어 3개로 찾기', 4], ['중복 제거 · DOI 확인', 2], ['OpenAlex로 초록 · 학술지 보강', 3], ['AI가 상위 8편을 5축 · 연구 흐름으로 비교', 7], ['위협 점수 계산(코드) · 저장', 3]],
+  watch: [['저장된 기준선 불러오기', 1], ['새 논문만 검색', 4], ['이미 본 논문 빼기', 1], ['새 논문 5축 비교 (있을 때만 AI)', 7], ['Delta Brief 작성 · 새 버전 저장', 3]],
+  journal: [['유사 논문의 학술지 묶기', 1], ['OpenAlex 저널 지표', 1], ['교신저자 h-index', 1], ['4신호 점수 계산(코드)', 1]],
+  review: [['규칙 6개 코드 판정', 1], ['원고 속 DOI Crossref 확인', 2], ['AI 심사위원 스파링', 7], ['원문 대조 (지어낸 인용 버림)', 2]],
+  backtest: [['기준 시점 T 이전으로 기준선', 17], ['T 이후 12개월 감시', 15], ['정답을 잡았는지 계산', 2]]
+};
+function loader(el, key, title) {
+  var plan = PLAN[key] || []; var t0 = Date.now();
+  el.innerHTML = '<div class="loading"><div class="row"><span class="spin"></span><b>' + esc(title) + '</b><span class="sp"></span><span class="mut small" data-sec>0초</span></div><div class="steps-run">' +
+    plan.map(function (p) { return '<div><span>○</span>' + esc(p[0]) + '</div>'; }).join('') + '</div><div class="mut small mt">n8n 워크플로가 실제로 처리 중입니다.</div></div>';
+  var rows = el.querySelectorAll('.steps-run div'); var secEl = el.querySelector('[data-sec]');
+  var iv = setInterval(function () {
+    var s = (Date.now() - t0) / 1000; if (secEl) secEl.textContent = Math.floor(s) + '초'; var acc = 0;
+    plan.forEach(function (p, i) { var st = acc; acc += p[1]; if (!rows[i]) return; if (s >= acc && i < plan.length - 1) { rows[i].className = 'done'; rows[i].firstChild.textContent = '✓'; } else if (s >= st) { rows[i].className = 'on'; rows[i].firstChild.textContent = '›'; } });
+  }, 300);
+  return function () { clearInterval(iv); };
+}
+function lv(l) { return '<span class="lv ' + esc(l || 'Unrated') + '">' + esc(!l || l === 'Unrated' ? '미평가' : l) + '</span>'; }
+function authors(p) { var a = p.authors || []; if (typeof a === 'string') return a; return a.length ? (a[0] + (a.length > 1 ? ' 외' : '')) : ''; }
+function claimName(id) { var c = (S.profile && S.profile.claims || []).filter(function (x) { return x.id === id; })[0]; if (!c) return ''; var i = c ? (S.profile.claims.indexOf(c)) : -1; return (NUM[i] || id) + ' ' + (c ? (c.label || c.text) : ''); }
+function rank(l) { return { High: 3, Mid: 2, Low: 1 }[l] || 0; }
+function curMap() { if (S.watch && S.watch.gapmap && S.watch.gapmap.length) return S.watch.gapmap; return S.base ? (S.base.gapmap || []) : []; }
+
+/* ---------- 탭 · 화면 ---------- */
+function unlock() {
+  var on = !!S.project;
+  document.querySelectorAll('.tabbtn').forEach(function (b) {
+    if (b.dataset.v === 'start') { b.textContent = on ? '홈' : '시작하기'; return; }
+    b.disabled = !on; var lk = b.querySelector('.lk'); if (lk) lk.style.display = on ? 'none' : '';
+  });
+}
+function go(v) {
+  if (v === 'start' && S.project) v = 'home';
+  if (v === 'new') v = 'start';
+  S.view = v;
+  document.querySelectorAll('.view').forEach(function (x) { x.classList.toggle('act', x.id === 'v-' + v); });
+  document.querySelectorAll('.tabbtn').forEach(function (b) { b.classList.toggle('act', b.dataset.v === v || (b.dataset.v === 'start' && (v === 'home' || v === 'start'))); });
+  if (v === 'home') renderHome();
+  if (v === 'watch') renderWatch();
+  if (v === 'journal') { if (S.journal) renderJournal(S.journal); else runJournal(); }
+  if (v === 'valid') { if (S.review) renderReview(S.review); if (!$('ms').value && S.manuscript) $('ms').value = S.manuscript.slice(0, 6000); }
+  if (v === 'kpi') { runKpi(); tickTime(); }
+  chatFor(v);
+}
+
+/* ---------- 대화창 ---------- */
+function addMsg(html, me, raw) { var d = document.createElement('div'); d.className = 'msg' + (me ? ' me' : ''); d.innerHTML = raw ? html : esc(html); $('msgs').appendChild(d); $('msgs').scrollTop = 1e6; return d; }
+function setChips(list) {
+  var el = $('qchips'); el.innerHTML = '';
+  (list || []).forEach(function (c) { var b = document.createElement('button'); b.className = 'qchip'; b.textContent = c[0]; b.onclick = c[1]; el.appendChild(b); });
+}
+function askChip(q) { return [q, function () { sendChat(q); }]; }
+function chatFor(v) {
+  var m = $('msgs'); m.innerHTML = ''; $('demoRow').style.display = 'none';
+  var ph = { start: '연구 주제를 한 줄로 적어 주세요', home: '내 연구에 대해 질문하기', watch: '위협 논문에 대해 질문하기', valid: '원고 점검 결과에 대해 질문하기', journal: '투고 조건을 알려 주세요', kpi: '성과 지표에 대해 질문하기' }[v] || '질문하기';
+  $('chatIn').placeholder = ph;
+  if (v === 'start') {
+    addMsg('처음 오셨네요. 연구 하나를 등록하면 세 가지를 확인해 드려요.');
+    addMsg('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/></svg><b>Novelty Watch</b> · 여전히 새로운가?', false, true).classList.add('feat');
+    addMsg('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="m9 15 2 2 4-4"/></svg><b>Validation</b> · 충분히 뒷받침되나?', false, true).classList.add('feat');
+    addMsg('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M9 19V5M14 19l3-14 4 1-3 14z"/></svg><b>Journal Fit</b> · 어디에 투고하나?', false, true).classList.add('feat');
+    addMsg('원고가 있으면 올려 주세요. 없으면 연구 질문만 적어도 돼요.');
+    setChips([]); return;
+  }
+  if (v === 'home') {
+    var top = topThreat(); 
+    addMsg(top ? '이번 요약이에요. 기여 주장 ' + claimName(top.claim) + '에 ' + top.level + ' 위협 논문이 있어요.' : '등록한 연구의 요약이에요. 아직 High 위협 논문은 없어요.');
+    setChips([['위협 논문 보여 줘', function () { go('watch'); }], ['원고 다시 검토', function () { go('valid'); }], ['투고 후보 비교', function () { go('journal'); }]]); return;
+  }
+  if (v === 'watch') {
+    var t = topThreat();
+    addMsg(t ? '가장 가까운 논문은 “' + t.title.slice(0, 50) + '”이에요. 궁금한 점을 물어보세요.' : '감시 결과에 대해 물어보세요.');
+    setChips([askChip('가장 위협적인 논문이랑 내 연구 뭐가 달라?'), askChip('Modify 하면 뭘 바꿔야 해?'), askChip('비어 있는 연구 공백을 쉽게 설명해 줘')]);
+    if (S.project && S.project.as_of) {
+      var d = $('demoRow'); d.style.display = 'flex'; d.innerHTML = '<span>데모:</span>';
+      [['T+3개월', 3], ['T+6개월', 6], ['T+12개월', 12]].forEach(function (x) { var b = document.createElement('button'); b.className = 'qchip'; b.textContent = x[0]; b.onclick = function () { demoWatch(x[1], b); }; d.appendChild(b); });
+    }
+    return;
+  }
+  if (v === 'valid') { addMsg(S.review ? '규칙 점검과 심사위원 스파링 결과예요. 무엇부터 고칠지 물어보세요.' : '원고 문단을 넣고 점검하기를 눌러 주세요.'); setChips([askChip('가장 먼저 고칠 문장은?'), askChip('심사위원이 제일 먼저 물을 질문은?')]); return; }
+  if (v === 'journal') { addMsg('투고 조건을 말해 주세요. 예: “주제 적합도 비중을 50%로 올려 줘”'); setChips([askChip('1위 저널에 맞추려면 뭘 강조해?'), ['주제 적합도 비중을 50%로 올려 줘', function () { sendChat('주제 적합도 비중을 50%로 올려 줘'); }], askChip('첫 투고라 붙을 확률이 중요해')]); return; }
+  if (v === 'kpi') { addMsg('중간발표 성공 기준 5개를 n8n 기록으로 계산해요.'); setChips([]); }
+}
+function ctxFor(v) {
+  var p = S.profile || {};
+  var c = { research: { title: p.title, research_question: p.research_question, x: p.x, y: p.y, others: p.others, context: p.context, method: p.method, claims: (p.claims || []).map(function (x) { return { id: x.id, text: x.text }; }), streams: p.streams } };
+  if (v === 'watch' || v === 'home') {
+    c.papers = curMap().filter(function (g) { return g.threat != null; }).slice(0, 8).map(function (g) { return { doi: g.doi, title: g.title, year: g.year, venue: g.venue, level: g.level, threat: g.threat, axes: g.axes, claim: g.claim, stream: g.stream, quote: g.quote, why: g.why }; });
+    if (S.watch) c.delta = S.watch.delta && S.watch.delta.brief;
+    var ai = (S.watch && S.watch.ai) || (S.base && S.base.ai) || {}; c.ai_suggest = ai.suggest; c.direction = ai.direction;
+  }
+  if (v === 'journal' && S.journal) c.journals = (S.journal.journals || []).slice(0, 5).map(function (j) { return { name: j.name, score: j.score, tier: j.tier, parts: j.parts, n_similar: j.n, two_year: j.two_year, apc_usd: j.apc_usd, doaj: j.doaj, similar_papers: (j.papers || []).map(function (x) { return x.title + ' (' + x.year + ', ' + x.doi + ')'; }) }; });
+  if (v === 'valid' && S.review) c.review = { summary: S.review.summary, rules: (S.review.rules || []).map(function (r) { return r.name + ': ' + (r.pass == null ? '해당 없음' : r.pass ? '통과' : '미흡') ; }), issues: (S.review.claims || []).map(function (x) { return { quote: x.quote, issue: x.issue, question: x.question }; }), reviewer_questions: S.review.reviewer_questions };
+  var s = JSON.stringify(c); return s.length > 6900 ? s.slice(0, 6900) : s;
+}
+function sendChat(text) {
+  text = String(text || '').trim(); if (!text) return;
+  $('chatIn').value = '';
+  addMsg(text, true);
+  if (!S.project) { $('rq').value = text; addMsg('연구 질문 칸에 넣었어요. 기여 주장을 1~3개 적거나 그대로 “기여 주장 정리하기”를 눌러 주세요.'); $('rq').focus(); return; }
+  var m = text.match(/(적합도|주제|교신|저자|영향력|흐름|최근)[^0-9]{0,12}(\d{1,2})\s*%/);
+  if (S.view === 'journal' && m) {
+    var k = /적합도|주제/.test(m[1]) ? 'fit' : /교신|저자/.test(m[1]) ? 'author' : /영향력/.test(m[1]) ? 'impact' : 'trend';
+    JW[k] = Math.min(80, +m[2]); runJournal(function (r) { var t = (r.journals || [])[0]; addMsg(JWL[k][0] + ' 비중을 ' + JW[k] + '%로 바꿨어요(나머지는 비율대로 조정). ' + (t ? t.name + '이(가) 1순위예요.' : '')); }); return;
+  }
+  if (S.view === 'journal' && /확률|붙|안정|첫 투고/.test(text)) { JW = { fit: 50, author: 15, impact: 10, trend: 25 }; runJournal(function (r) { var st = (r.journals || []).filter(function (j) { return j.tier === '안정'; })[0]; addMsg('주제 적합도와 최근 흐름 비중을 올리고 저널 영향력 비중을 낮췄어요. ' + (st ? '‘안정’ 후보는 ' + st.name + '이에요. ' : '') + '실제 게재 확률은 도구가 알 수 없으니 심사 기간·투고 규정을 직접 확인해 주세요.'); }); return; }
+  var wait = addMsg('<span class="spin" style="display:inline-block;vertical-align:-2px"></span> 생각하는 중…', false, true);
+  call({ action: 'ask', question: text, module: S.view, project_id: S.project.id, context: ctxFor(S.view) }).then(function (r) {
+    wait.remove();
+    if (!r.ok) { addMsg(r.error || '답을 받지 못했어요.'); return; }
+    var src = (r.dois || []).map(function (d) { return '<a target="_blank" rel="noopener" href="https://doi.org/' + esc(d) + '">' + esc(d) + '</a>'; }).join(', ');
+    addMsg(esc(r.answer) + (src ? '<span class="src">근거: ' + src + '</span>' : '') + '<span class="src">AI 의견 · ' + ((r.ms || 0) / 1000).toFixed(1) + '초 · ' + ((r.cost || {}).krw || 0) + '원 · <a target="_blank" rel="noopener" href="' + N8N_EXEC + esc(r.exec_id) + '">n8n #' + esc(r.exec_id) + '</a></span>', false, true);
+    if ((r.next || []).length) setChips(r.next.map(askChip));
+  });
+}
+
+/* ---------- 시작하기: 등록 ---------- */
+function drawFields() {
+  $('fieldPills').innerHTML = FIELDS.map(function (f) { return '<button class="pillb' + (S.field === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('');
+  $('fieldPills').querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { S.field = b.dataset.f; drawFields(); }; });
+}
+function readFile(f) {
+  if (!f) return;
+  var name = f.name || '원고'; var ext = (name.split('.').pop() || '').toLowerCase();
+  $('dropT').textContent = name; $('dropS').textContent = '읽는 중…';
+  var done = function (txt) {
+    txt = String(txt || '').replace(/\u0000/g, '').replace(/[ \t]+\n/g, '\n').trim();
+    if (txt.length < 50) { $('dropS').textContent = '글자를 거의 읽지 못했어요. 스캔 PDF라면 TXT로 올려 주세요.'; return; }
+    S.manuscript = txt.slice(0, 60000); S.msName = name;
+    $('dropS').innerHTML = esc(S.manuscript.length.toLocaleString()) + '자 읽음' + (txt.length > 60000 ? ' (앞 60,000자만 사용)' : '') + '<br><span class="small">' + esc(S.manuscript.slice(0, 120)) + '…</span>';
+    $('runMs').disabled = false; $('ms').value = S.manuscript.slice(0, 6000);
+    addMsg('“' + name + '”을 읽었어요. “기여 주장 뽑기”를 누르면 AI가 주장을 뽑아 와요. 원문은 논문 검색에 쓰지 않아요.');
+  };
+  if (ext === 'pdf') {
+    var url = URL.createObjectURL(f);
+    import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs').then(function (pdfjs) {
+      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs';
+      return pdfjs.getDocument(url).promise.then(function (doc) {
+        var n = Math.min(doc.numPages, 30), out = [], i = 1;
+        var next = function () { if (i > n) return Promise.resolve(out.join('\n')); return doc.getPage(i++).then(function (pg) { return pg.getTextContent(); }).then(function (tc) { out.push(tc.items.map(function (it) { return it.str; }).join(' ')); return next(); }); };
+        return next();
+      });
+    }).then(done).catch(function (e) { $('dropS').textContent = 'PDF를 읽지 못했어요 (' + e.message + '). TXT로 올려 주세요.'; });
+  } else { var rd = new FileReader(); rd.onload = function () { done(rd.result); }; rd.readAsText(f, 'utf-8'); }
+}
+function runClaimsWith(body, srcLabel) {
+  if (!S.started) { S.started = Date.now(); save(); }
+  var out = $('claimsOut'); out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  var stop = loader(out, 'claims', srcLabel + ' 기여 주장 정리 중 (약 7초)');
+  body.action = 'claims'; body.field = S.field;
+  call(body).then(function (r) { stop(); if (!r.ok) { out.innerHTML = errBox(r); return; } S.profile = r.profile; S.confirmed = false; renderClaims(r); addMsg('기여 주장 ' + (r.profile.claims || []).length + '개를 정리했어요. 고칠 곳이 있으면 고친 뒤 확인을 체크해 주세요.'); });
+}
+function asOfDate() {
+  var m = $('asOf').value; if (!/^\d{4}-\d{2}$/.test(m)) return '';
+  var now = new Date(); var cur = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0'); if (m >= cur) return '';
+  var y = +m.slice(0, 4), mo = +m.slice(5, 7); var last = new Date(Date.UTC(y, mo, 0)).getUTCDate(); return m + '-' + String(last).padStart(2, '0');
+}
+function renderClaims(r) {
+  var p = S.profile; var out = $('claimsOut');
+  var axOpt = function (sel) { return AX.map(function (k) { return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + AXK[k] + '</option>'; }).join(''); };
+  var fld = function (k, label, v) { return '<div><label class="f">' + esc(label) + '</label><input type="text" data-p="' + k + '" value="' + esc(v || '') + '"></div>'; };
+  out.innerHTML = '<div class="card"><div class="row"><h3 style="margin:0">' + esc(p.title || '내 연구') + '</h3><span class="badge info">AI 초안 · 고쳐서 쓰세요</span></div>' +
+    (p.plain_summary ? '<div class="ai mt"><div class="tag">쉬운 말로 하면</div>' + esc(p.plain_summary) + '</div>' : '') +
+    '<div class="field-grid mt">' + fld('research_question', '연구질문', p.research_question) + fld('context', '맥락 (대상·국가·산업·시기)', p.context) + fld('x', '독립변수 X (원인)', p.x) + fld('y', '종속변수 Y (결과)', p.y) + fld('others', '매개·조절변수', p.others) + fld('method', '방법', p.method) + '</div>' +
+    '<h3 class="mt2">기여 주장</h3><div class="grid">' + (p.claims || []).map(function (c, i) {
+      return '<div class="claim"><div class="id">' + NUM[i] + '</div><div><input type="text" data-cl="' + esc(c.id) + '" value="' + esc(c.label || '') + '" placeholder="짧은 이름" style="margin-bottom:6px;font-weight:700"><textarea data-c="' + esc(c.id) + '">' + esc(c.text) + '</textarea>' + (c.why_new ? '<div class="why">왜 새로울 수 있나: ' + esc(c.why_new) + '</div>' : '') + '</div><div><label class="f">주로 어느 축?</label><select data-ax="' + esc(c.id) + '" style="width:110px">' + axOpt(c.axis) + '</select></div></div>';
+    }).join('') + '</div>' +
+    ((r.flags || []).length ? '<div class="notice warn mt small">' + r.flags.map(esc).join('<br>') + '</div>' : '') +
+    '<div class="field-grid mt"><div><label class="f">영어 검색어 (줄마다 1개, 최대 3개)</label><textarea id="qEn" rows="3">' + esc((p.queries_en || []).join('\n')) + '</textarea></div><div>' +
+    ((p.missing || []).length ? '<div class="missing small"><b>아직 정해지지 않은 것</b><ul style="margin:4px 0 0;padding-left:18px">' + p.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '') + '</div></div>' +
+    '<label class="confirm mt2"><input type="checkbox" id="okClaims"><span>위 연구질문과 기여 주장을 확인했습니다. <b>이 주장으로 등록</b>합니다.<br><span class="small mut" style="font-weight:500">사람 확인 지점 ①: AI 초안을 그대로 믿지 않고 연구자가 확정합니다.</span></span></label>' +
+    '<div class="row mt"><span class="mut small" id="asOfNote">' + (asOfDate() ? '기준 시점 ' + asOfDate() + ' 이전 논문으로 기준선을 만들고, 그 뒤 논문을 감시합니다.' : '오늘까지의 논문으로 기준선을 만듭니다.') + (S.manuscript ? ' 등록 후 Validation도 바로 실행합니다.' : '') + '</span><span class="sp"></span><button class="btn pri" id="runBaseline" disabled>등록하고 기준선 만들기 (약 20초)</button></div>' + metaLine(r) + '</div>';
+  $('okClaims').onchange = function () { S.confirmed = this.checked; $('runBaseline').disabled = !this.checked; };
+  $('runBaseline').onclick = runBaseline;
+}
+function readProfile() {
+  var p = JSON.parse(JSON.stringify(S.profile || {}));
+  document.querySelectorAll('#claimsOut [data-p]').forEach(function (i) { p[i.dataset.p] = i.value.trim(); });
+  (p.claims || []).forEach(function (c) {
+    var t = document.querySelector('#claimsOut [data-c="' + c.id + '"]'); if (t) c.text = t.value.trim();
+    var l = document.querySelector('#claimsOut [data-cl="' + c.id + '"]'); if (l) c.label = l.value.trim();
+    var a = document.querySelector('#claimsOut [data-ax="' + c.id + '"]'); if (a) c.axis = a.value;
+  });
+  p.claims = (p.claims || []).filter(function (c) { return c.text; });
+  var q = $('qEn'); if (q) p.queries_en = q.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3);
+  return p;
+}
+function runBaseline() {
+  if (!S.confirmed) { toast('확인 체크를 먼저 해 주세요.', 'warn'); return; }
+  S.profile = readProfile(); var asof = asOfDate();
+  var out = $('claimsOut'); var stop = loader(out, 'baseline', '가장 가까운 논문을 찾고 5축으로 비교하는 중 (약 20초)');
+  addMsg('기준선을 만들고 있어요. Crossref·OpenAlex에서 논문을 찾고 AI가 상위 8편을 비교해요.');
+  call({ action: 'baseline', profile: S.profile, confirmed: true, as_of: asof }).then(function (r) {
+    stop();
+    if (!r.ok) { out.innerHTML = errBox(r); return; }
+    S.project = { id: r.project_id, title: r.title, as_of: r.as_of || '' }; S.base = r; S.watch = null; S.review = null; S.journal = null; S.decided = {};
+    if (r.streams) S.profile.streams = r.streams;
+    save(); saveCache(); unlock(); loadProjects(); out.innerHTML = '';
+    go('home'); toast('연구를 등록했어요. 기준선 ' + (r.gapmap || []).length + '편 · ' + metaLine(r).replace(/<[^>]+>/g, ' ').slice(0, 60), 'ok');
+    if (S.manuscript) { $('ms').value = S.manuscript.slice(0, 6000); runReview(true); }
+  });
+}
+
+/* ---------- 홈 ---------- */
+function topThreat() { var m = curMap().filter(function (g) { return g.threat != null; }).sort(function (a, b) { return b.threat - a.threat; }); var t = m[0]; return t && t.level !== 'Low' ? t : null; }
+function claimLevels(list) {
+  var out = {}; (S.profile && S.profile.claims || []).forEach(function (c) { out[c.id] = null; });
+  list.forEach(function (g) { if (g.claim && g.threat != null && (out[g.claim] == null || rank(g.level) > rank(out[g.claim]))) out[g.claim] = g.level; });
+  return out;
+}
+function claimChips(list, clickable) {
+  var lv0 = claimLevels(list);
+  return (S.profile && S.profile.claims || []).map(function (c, i) {
+    var l = lv0[c.id]; var cls = l === 'High' ? 'High' : l === 'Mid' ? 'Mid' : 'empty';
+    return '<span class="cchip ' + cls + (S.claimSel === c.id ? ' sel' : '') + '"' + (clickable ? ' data-cid="' + esc(c.id) + '" style="cursor:pointer"' : '') + ' title="' + esc(c.text) + '">' + NUM[i] + ' ' + esc(c.label || c.text.slice(0, 16)) + (clickable ? ' · ' + (l || '비어 있음') : '') + '</span>';
+  }).join('');
+}
+function renderHome() {
+  var p = S.profile || {}; var m = curMap(); var rated = m.filter(function (g) { return g.threat != null; });
+  var hi = rated.filter(function (g) { return g.level === 'High'; }).length, mid = rated.filter(function (g) { return g.level === 'Mid'; }).length;
+  var w = S.watch; var top = topThreat();
+  var rv = S.review; var rvFail = rv ? (rv.rules || []).filter(function (r) { return r.pass === false; }).length + (rv.claims || []).length : null;
+  var jt = S.journal ? (S.journal.journals || [])[0] : null; var tiers = S.journal ? (S.journal.journals || []).slice(0, 3).map(function (j) { return j.tier; }).filter(Boolean) : [];
+  var dKey = S.project ? S.project.id + '|' + (w ? w.version : 'base') : '';
+  var next = top && !S.decided[dKey] ? ['기여 주장 ' + claimName(top.claim) + ' ' + top.level + ' 위협 확인 → Go / Modify / Drop 결정', 'watch'] : !rv ? ['원고 문단을 넣고 Validation 점검하기', 'valid'] : !S.journal ? ['투고 후보 Top 3 보기', 'journal'] : ['매주 월요일 08:00 자동 감시가 돌아요. 새 논문이 오면 여기 표시됩니다.', 'watch'];
+  var lastRun = w ? (new Date().getMonth() + 1) + '/' + new Date().getDate() : (S.base && S.base.as_of ? '기준 ' + S.base.as_of : '');
+  $('homeOut').innerHTML = '<div class="mine"><div class="k">내 연구</div><div class="t">' + esc(p.research_question || p.title || (S.project && S.project.title) || '') + '</div>' + claimChips(m, false) + '</div>' +
+    '<div class="mods">' +
+      '<button class="mod' + (hi ? ' hot' : '') + '" data-go="watch"><div class="h">Novelty Watch</div><div class="q">여전히 새로운가?</div><div class="v">High ' + hi + ' · Mid ' + mid + '</div><div class="s">' + (w ? '새 논문 ' + ((w.delta || {}).new_count || 0) + '편 · ' + lastRun + ' 실행' : '기준선 ' + m.length + '편' + (lastRun ? ' · ' + lastRun : '')) + '</div></button>' +
+      '<button class="mod" data-go="valid"><div class="h">Validation</div><div class="q">충분히 뒷받침되나?</div><div class="v">' + (rv ? '남은 과제 ' + rvFail : '점검 전') + '</div><div class="s">' + (rv ? (S.msName ? esc(S.msName.slice(0, 18)) + ' · ' : '') + '규칙 ' + (rv.rule_score ? rv.rule_score.passed + '/' + rv.rule_score.applied : '-') + ' 통과' : '원고 문단을 넣어 주세요') + '</div></button>' +
+      '<button class="mod" data-go="journal"><div class="h">Journal Fit</div><div class="q">어디에 투고하나?</div><div class="v">' + (jt ? esc(jt.name.length > 16 ? jt.name.slice(0, 16) + '…' : jt.name) + ' · ' + jt.score : '계산 전') + '</div><div class="s">' + (tiers.length ? tiers.map(function (t) { return t + ' 1'; }).join(' · ') : '검색 결과 재사용 (추가 검색 0회)') + '</div></button>' +
+    '</div>' +
+    '<div class="nextbar"><span class="tg">다음 할 일</span><span>' + esc(next[0]) + '</span><span class="sp"></span><button class="btn sm" data-go="' + next[1] + '" style="background:#e8f0ff;border-color:#b7cdf5;color:#2550c2">보기</button></div>' +
+    '<div class="flow">⇄ 원고 주장 → 감시 대상 · 유사 논문 → 저널 후보 (검색 1회, 세 모듈 재사용)</div>' +
+    '<div class="row mt2"><button class="btn sm" id="newResearch">새 연구 등록</button><span class="mut small">등록한 연구는 오른쪽 위 “내 연구”에서 바꿀 수 있어요.</span></div>';
+  $('homeOut').querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
+  $('newResearch').onclick = newResearch;
+}
+
+/* ---------- Novelty Watch ---------- */
+function weekLabel() { var d = new Date(); return (d.getMonth() + 1) + '월 ' + Math.ceil(d.getDate() / 7) + '주차'; }
+function renderWatch() {
+  var out = $('watchOut'); if (!S.project) { out.innerHTML = '<div class="empty">먼저 연구를 등록해 주세요.</div>'; return; }
+  var w = S.watch; var list = w ? (w.papers || []) : curMap(); var full = curMap();
+  var rated = list.filter(function (g) { return g.threat != null; }).sort(function (a, b) { return b.threat - a.threat; });
+  var cnt = function (l) { return rated.filter(function (g) { return g.level === l; }).length; };
+  var ai = (w && w.ai) || (S.base && S.base.ai) || {};
+  var shown = rated.filter(function (g) { return !S.claimSel || g.claim === S.claimSel; });
+  var head = w ? weekLabel() + ' Delta Brief · 새 논문 ' + ((w.delta || {}).new_count || 0) + '편' : '기준선 · 가까운 논문 ' + full.length + '편';
+  var dKey = S.project.id + '|' + (w ? w.version : 'base');
+  out.innerHTML = '<div class="row"><h2 style="margin:0">' + esc(head) + '</h2><span class="sp"></span><span class="mut small">' + (w ? '지난번 대비' : (S.project.as_of ? '기준 시점 ' + esc(S.project.as_of) : '오늘 기준')) + '</span></div>' +
+    (w ? '<p class="small" style="margin:8px 0 12px">' + esc((w.delta || {}).brief) + '</p>' : '<p class="small mut" style="margin:8px 0 12px">처음 만든 지도예요. “지금 감시 실행”을 누르면 그 뒤 새 논문만 비교해요.</p>') +
+    '<div class="tiles"><div class="tile High"><span>High</span><b>' + cnt('High') + '</b></div><div class="tile"><span>Mid</span><b>' + cnt('Mid') + '</b></div><div class="tile"><span>Low</span><b>' + cnt('Low') + '</b></div></div>' +
+    '<div class="mt">' + claimChips(list, true) + (S.claimSel ? '<button class="btn sm ghost" id="clrSel">전체 보기</button>' : '') + '</div>' +
+    (shown.length ? shown.slice(0, 3).map(pcard).join('') : '<div class="empty mt">' + (w && !(w.delta || {}).new_count ? '새 논문이 없어요. 기준선에 이미 들어간 논문은 다시 보여 주지 않아요.' : '이 주장에 겹치는 논문이 없어요 (비어 있음).') + '</div>') +
+    (ai.ok && ai.suggest ? '<div class="ai mt"><div class="tag">AI 제안 · 판정 아님</div><span class="sug ' + ai.suggest + '">' + ai.suggest + ' 검토</span> <span class="small">' + esc(ai.suggest_reason) + '</span></div>' : '') +
+    '<div class="decrow">사람 결정 ' + ['Go', 'Modify', 'Drop'].map(function (d) { return '<button class="decbtn' + (S.decided[dKey] === d ? ' on' : '') + '" data-dec="' + d + '">' + d + '</button>'; }).join('') +
+      '<span class="small" style="margin-left:10px">도움 점수</span>' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="decbtn" data-rate="' + n + '" style="padding:4px 10px">' + n + '</button>'; }).join('') +
+      '<input type="text" id="decMemo" placeholder="메모 (선택)" style="flex:1;min-width:160px"><button class="btn pri sm" id="saveDec">결정 저장</button></div>' +
+    '<div class="card mt2"><div class="row"><h3 style="margin:0">연구 흐름 2×2 매트릭스</h3><span class="help" data-t="교수님 피드백 반영: 내 연구가 걸친 두 연구 흐름(A·B)을 가로·세로로 두고 선행연구를 4칸에 나눕니다. 비어 있는 칸이 연구 공백 후보입니다. 흐름 분류는 AI 판단입니다.">?</span><span class="sp"></span><span class="badge gray">분류: AI · 개수: 코드</span></div>' + matrix(full) + '</div>' +
+    '<div class="row mt2"><select id="win" style="width:auto"><option value="since_last">지난 감시 이후 (매주 자동과 같음)</option><option value="3m">최근 3개월</option><option value="6m">최근 6개월</option><option value="12m">최근 12개월</option></select><button class="btn pri" id="runWatch">지금 감시 실행</button><span class="sp"></span><button class="btn ghost" id="more">' + (cnt('Mid') ? 'Mid ' + cnt('Mid') + '편 · ' : '') + 'Low ' + cnt('Low') + '편 · 전체 ' + full.length + '편 펼치기 ⌄</button></div>' +
+    '<div id="moreBox" style="display:none"></div><div id="watchRun"></div>' + metaLine(w || S.base);
+  if (S.project.as_of) $('win').outerHTML = '<span class="small mut">과거 기준 시점 연구는 왼쪽 아래 “데모: T+개월” 버튼으로 시간을 앞당겨 감시해 보세요.</span>';
+  out.querySelectorAll('[data-cid]').forEach(function (c) { c.onclick = function () { S.claimSel = S.claimSel === c.dataset.cid ? null : c.dataset.cid; renderWatch(); }; });
+  if ($('clrSel')) $('clrSel').onclick = function () { S.claimSel = null; renderWatch(); };
+  var pick = { dec: S.decided[dKey] || null, rate: 0 };
+  out.querySelectorAll('[data-dec]').forEach(function (b) { b.onclick = function () { pick.dec = b.dataset.dec; out.querySelectorAll('[data-dec]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+  out.querySelectorAll('[data-rate]').forEach(function (b) { b.onclick = function () { pick.rate = +b.dataset.rate; out.querySelectorAll('[data-rate]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+  $('saveDec').onclick = function () {
+    if (!pick.dec) { toast('Go · Modify · Drop 중 하나를 골라 주세요.', 'warn'); return; }
+    var secs = S.started ? Math.round((Date.now() - S.started) / 1000) : 0;
+    call({ action: 'decide', project_id: S.project.id, decision: pick.dec, rating: pick.rate, memo: $('decMemo').value, seconds: secs }).then(function (x) {
+      if (x.ok) { S.decided[dKey] = pick.dec; saveCache(); toast('<b>' + pick.dec + '</b> 결정을 기록했어요 (n8n 실행 #' + esc(x.exec_id) + ').', 'ok'); S.started = null; save(); } else toast(esc(x.error), 'err');
+    });
+  };
+  $('runWatch').onclick = function () { runWatch({ window: $('win') ? $('win').value : 'since_last' }); };
+  $('more').onclick = function () {
+    var box = $('moreBox'); if (box.style.display === 'none') { box.style.display = 'block'; box.innerHTML = '<div class="card mt"><div class="row"><h3 style="margin:0">전체 ' + full.length + '편</h3><span class="mut small">상위 10편에 관련/무관을 눌러 주면 Precision@10 측정에 쓰여요.</span><span class="sp"></span><button class="btn sm" id="saveLabels">표시 저장</button></div>' + paperTable(full) + '<h3 class="mt2">Gap Map (연도 × 위협)</h3><div class="svgbox" id="gapSvg"></div>' + searchLog((w || S.base || {}).search_log) + '</div>'; drawMap($('gapSvg'), full); bindTable(box); $('saveLabels').onclick = saveLabels; } else box.style.display = 'none';
+  };
+}
+function pcard(g) {
+  var ax = g.axes || {};
+  return '<div class="pcard ' + esc(g.level) + '"><div><div class="row" style="gap:8px"><a class="ptitle" target="_blank" rel="noopener" href="https://doi.org/' + esc(g.doi) + '">' + esc(g.title.length > 90 ? g.title.slice(0, 90) + '…' : g.title) + ' (' + (g.year || '?') + ')</a></div>' +
+    '<div class="row mt" style="gap:6px">' + (g.verified !== false ? '<span class="badge info">DOI 확인</span>' : '') + '<span class="badge rule2">' + esc(g.level) + ' · 규칙 ' + g.threat + '점</span>' + (g.claim ? '<span class="chip">' + esc(claimName(g.claim)) + '</span>' : '') + '<span class="mut small">' + esc(authors(g)) + (g.venue ? ' · ' + esc(g.venue) : '') + '</span></div>' +
+    (g.quote ? '<div class="qt">겹치는 구절 “' + esc(g.quote) + '”</div>' : '') +
+    (g.why ? '<div class="small"><span class="tagai">AI 의견</span>' + esc(g.why) + '</div>' : '') + (g.tldr ? '<div class="small mut mt">요약: ' + esc(g.tldr) + '</div>' : '') + '</div>' +
+    '<div><div class="row small mut" style="margin-bottom:4px">5축 겹침 <span class="tagai">AI 판단</span></div>' + AX.map(function (k) { var v = ax[k] || 0; return '<div class="axrow"><span>' + AXK[k] + '</span><span><i class="' + (v >= 1 ? 'on' : '') + '"></i><i class="' + (v >= 2 ? 'on' : '') + '"></i></span></div>'; }).join('') + '</div></div>';
+}
+function matrix(list) {
+  var st = (S.profile && S.profile.streams) || (S.base && S.base.streams) || (S.watch && S.watch.streams);
+  if (!st || !st.a) return '<div class="empty mt small">연구 흐름 정보가 없어요. 새로 등록한 연구부터 표시됩니다.</div>';
+  var cell = { AB: [], A: [], B: [], none: [] }; list.forEach(function (g) { if (cell[g.stream]) cell[g.stream].push(g); });
+  var box = function (k, title) {
+    var arr = cell[k].sort(function (a, b) { return (b.threat || 0) - (a.threat || 0); });
+    var cls = k === 'AB' ? ' ours' : (!arr.length ? ' gap' : '');
+    return '<div class="cell' + cls + '"><b>' + esc(title) + ' · ' + arr.length + '편</b>' + (k === 'AB' ? '<div style="color:#2550c2;margin-bottom:4px">우리 연구 위치: ' + esc(st.ours || '') + '</div>' : '') +
+      (arr.length ? arr.slice(0, 2).map(function (g) { return '<div>• <a target="_blank" rel="noopener" href="https://doi.org/' + esc(g.doi) + '">' + esc(g.title.slice(0, 54)) + '…</a> ' + (g.level !== 'Unrated' ? lv(g.level) : '') + '</div>'; }).join('') : '<div style="color:#2f9e63;font-weight:700">비어 있음 → 연구 공백 후보</div>') + '</div>';
+  };
+  var ab = cell.AB.filter(function (g) { return g.level === 'High'; }).length;
+  return '<div class="mx"><div></div><div class="hd">A 다룸: ' + esc(st.a) + '</div><div class="hd">A 안 다룸</div>' +
+    '<div class="hd">B 다룸:<br>' + esc(st.b) + '</div>' + box('AB', 'A × B 교차') + box('B', 'B만') +
+    '<div class="hd">B 안 다룸</div>' + box('A', 'A만') + box('none', '그 외') + '</div>' +
+    '<div class="small mt ' + (ab ? '' : 'mut') + '">' + (ab ? '교차 칸에 High 위협 ' + ab + '편이 있어요. 같은 교차라도 <b>맥락(국가·대상)·방법</b>이 다르면 차별점이 될 수 있어요.' : cell.AB.length ? '교차 칸 논문은 있지만 High 위협은 없어요.' : '교차 칸이 비어 있어요. 이 칸이 연구 공백 후보예요.') + ' 분류된 논문 ' + (cell.AB.length + cell.A.length + cell.B.length + cell.none.length) + '편 (미평가 제외).</div>';
+}
+function runWatch(extra) {
+  var out = $('watchRun'); var stop = loader(out, 'watch', '지난번 이후 새 논문을 찾고 비교하는 중');
+  call(Object.assign({ action: 'watch', project_id: S.project.id }, extra)).then(function (r) {
+    stop(); if (!r.ok) { out.innerHTML = errBox(r); return; }
+    S.watch = r; if (r.streams && S.profile) S.profile.streams = r.streams; S.claimSel = null; saveCache(); loadProjects(); renderWatch(); chatFor('watch');
+    addMsg((r.delta || {}).brief || '감시를 마쳤어요.');
+  });
+}
+function demoWatch(n, btn) {
+  if (!S.project.as_of) return;
+  var d = new Date(S.project.as_of + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); var until = d.toISOString().slice(0, 10);
+  document.querySelectorAll('#demoRow .qchip').forEach(function (x) { x.classList.toggle('on', x === btn); x.style.background = x === btn ? '#e8f0ff' : ''; });
+  addMsg('T+' + n + '개월(' + until + ')까지 시간을 앞당겨 감시해요. 이전 단계에서 본 논문은 빼고 새 논문만 비교해요.');
+  runWatch({ window: 'backtest', until: until });
+}
+function paperTable(list) {
+  if (!list.length) return '<div class="empty mt">표시할 논문이 없습니다.</div>';
+  return '<div style="overflow:auto"><table class="t mt"><thead><tr><th>#</th><th>논문</th><th>위협</th><th>5축</th><th>흐름</th><th>관련?</th></tr></thead><tbody>' +
+    list.map(function (p, i) { var lab = S.labels[p.doi];
+      return '<tr><td class="mut">' + (i + 1) + '</td><td style="min-width:300px"><a class="ptitle" target="_blank" rel="noopener" href="https://doi.org/' + esc(p.doi) + '">' + esc(p.title) + '</a><div class="pmeta">' + esc(authors(p)) + (p.year ? ' · ' + p.year : '') + (p.venue ? ' · ' + esc(p.venue) : '') + ' · ' + (p.verified !== false ? '<span class="badge ok">DOI 확인</span>' : '<span class="badge gray">DOI 미확인</span>') + (p.oa ? ' <a class="badge info" target="_blank" rel="noopener" href="' + esc(p.oa_url || ('https://doi.org/' + p.doi)) + '">무료 열람</a>' : '') + '</div>' + (p.tldr ? '<div class="tldr">' + esc(p.tldr) + '</div>' : '') + '</td>' +
+        '<td>' + lv(p.level) + (p.threat != null ? '<span class="thr">' + p.threat + '</span>' : '') + '</td><td><div class="axes">' + AX.map(function (k) { var v = p.axes ? p.axes[k] : null; return '<i class="' + (v == null ? 'na' : 'a' + v) + '" title="' + AXK[k] + '">' + AXK[k][0] + '</i>'; }).join('') + '</div></td><td>' + esc({ AB: 'A×B', A: 'A', B: 'B', none: '그 외' }[p.stream] || '-') + '</td>' +
+        '<td class="lab">' + (i < 10 ? '<button data-l="relevant" data-d="' + esc(p.doi) + '" data-r="' + (i + 1) + '" class="r ' + (lab === 'relevant' ? 'on' : '') + '">관련</button> <button data-l="irrelevant" data-d="' + esc(p.doi) + '" data-r="' + (i + 1) + '" class="x ' + (lab === 'irrelevant' ? 'on' : '') + '">무관</button>' : '') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+function bindTable(root) { root.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { S.labels[b.dataset.d] = b.dataset.l; S.labelRank[b.dataset.d] = b.dataset.r; b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; }); }
+function saveLabels() {
+  var ks = Object.keys(S.labels); if (!ks.length) { toast('상위 10편 중 관련/무관을 먼저 눌러 주세요.', 'warn'); return; }
+  call({ action: 'decide', project_id: S.project.id, labels: ks.map(function (d) { return { doi: d, value: S.labels[d], rank: S.labelRank[d] || 10 }; }) }).then(function (r) { if (r.ok) toast('관련/무관 ' + ks.length + '건을 저장했어요.', 'ok'); else toast(esc(r.error), 'err'); });
+}
+function searchLog(log) { if (!log || !log.length) return ''; return '<details class="log mt"><summary>어떻게 찾았나요? (검색 기록 ' + log.length + '건)</summary><table class="t"><tbody>' + log.map(function (l) { return '<tr><td>' + esc(l.source) + '</td><td>' + esc(l.query) + '</td><td>' + esc(l.hits) + '건</td><td>' + (l.ok ? '<span class="badge ok">정상</span>' : '<span class="badge no">실패</span>') + '</td></tr>'; }).join('') + '</tbody></table></details>'; }
+function drawMap(el, list) {
+  var pts = list.filter(function (p) { return p.year; }); if (!pts.length) { el.innerHTML = '<div class="empty">연도 정보가 없습니다.</div>'; return; }
+  var W = 640, H = 280, L = 44, R = 36, T = 18, B = 34; var ys = pts.map(function (p) { return p.year; }); var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys); if (y0 === y1) { y0 -= 1; y1 += 1; }
+  var cmax = Math.max.apply(null, pts.map(function (p) { return p.cited || 0; }).concat([1]));
+  var X = function (y) { return L + (W - L - R) * (y - y0) / (y1 - y0); }, Y = function (t) { return T + (H - T - B) * (1 - t / 100); };
+  var col = { High: '#e5484d', Mid: '#e8930c', Low: '#2f9e63', Unrated: '#98a2b3' };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block"><rect x="' + L + '" y="' + Y(100) + '" width="' + (W - L - R) + '" height="' + (Y(60) - Y(100)) + '" fill="#fdecec" opacity=".55"/><rect x="' + L + '" y="' + Y(60) + '" width="' + (W - L - R) + '" height="' + (Y(35) - Y(60)) + '" fill="#fff4e0" opacity=".55"/>';
+  [0, 35, 60, 100].forEach(function (t) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#e6e9f0"/><text x="' + (L - 6) + '" y="' + (Y(t) + 4) + '" font-size="10" text-anchor="end" fill="#8a94a6">' + t + '</text>'; });
+  for (var y = y0; y <= y1; y++) if ((y1 - y0) <= 12 || y % 2 === 0) s += '<text x="' + X(y) + '" y="' + (H - 12) + '" font-size="10" text-anchor="middle" fill="#8a94a6">' + y + '</text>';
+  s += '<text x="' + (L + 6) + '" y="' + (T - 6) + '" font-size="10" fill="#8a94a6">↑ 위협 점수</text>';
+  var jit = {};
+  pts.forEach(function (p, i) { var t = p.threat == null ? 3 : p.threat; var k = p.year + '_' + Math.round(t / 5); jit[k] = (jit[k] || 0) + 1; var n = jit[k] - 1; var cx = X(p.year) + (n === 0 ? 0 : (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 9); var r = 5 + 9 * Math.sqrt((p.cited || 0) / cmax); s += '<circle data-i="' + i + '" cx="' + cx + '" cy="' + Y(t) + '" r="' + r.toFixed(1) + '" fill="' + col[p.level || 'Unrated'] + '" fill-opacity=".72" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/>'; });
+  el.innerHTML = s + '</svg>';
+  var tip = $('tip');
+  el.querySelectorAll('circle').forEach(function (c) { var p = pts[+c.dataset.i]; c.onmousemove = function (e) { tip.style.display = 'block'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; tip.innerHTML = '<b>' + esc(p.title) + '</b><br>' + p.year + ' · 위협 ' + (p.threat == null ? '미평가' : p.threat); }; c.onmouseleave = function () { tip.style.display = 'none'; }; c.onclick = function () { window.open('https://doi.org/' + p.doi, '_blank', 'noopener'); }; });
+}
+
+/* ---------- Validation ---------- */
+function runReview(auto) {
+  var text = $('ms').value.trim(); if (text.length < 40) { if (!auto) toast('원고 문단을 40자 이상 넣어 주세요.', 'warn'); return; }
+  var out = $('reviewOut'); var stop = loader(out, 'review', '규칙 점검 + 심사위원 스파링 (약 15초)');
+  call({ action: 'review', text: text, focus: $('focus').value }).then(function (r) {
+    stop(); if (!r.ok) { out.innerHTML = errBox(r); return; }
+    r._text = text; S.review = r; saveCache(); renderReview(r);
+    if (auto) toast('원고 Validation도 마쳤어요. 홈에서 남은 과제를 확인하세요.', 'ok');
+    if (S.view === 'valid') chatFor('valid'); if (S.view === 'home') renderHome();
+  });
+}
+function renderReview(r) {
+  var out = $('reviewOut'); var text = r._text || $('ms').value;
+  var hl = esc(text); var cl = (r.claims || []).slice().sort(function (a, b) { return b.quote.length - a.quote.length; });
+  cl.forEach(function (c) { var q = esc(c.quote); var i = hl.indexOf(q); if (i >= 0) hl = hl.slice(0, i) + '<mark class="q" data-a="' + c.id + '">' + q + '</mark><sup class="mut">' + c.id + '</sup>' + hl.slice(i + q.length); });
+  var rs = r.rule_score || { passed: 0, applied: 0 }; var fails = (r.rules || []).filter(function (x) { return x.pass === false; }).length;
+  out.innerHTML = '<div class="tiles"><div class="tile' + (fails + (r.claims || []).length ? ' High' : '') + '"><span>남은 과제</span><b>' + (fails + (r.claims || []).length) + '</b></div><div class="tile"><span>규칙 통과 (코드)</span><b>' + rs.passed + ' / ' + rs.applied + '</b></div><div class="tile"><span>AI가 짚은 문장</span><b>' + (r.claims || []).length + '</b></div></div>' +
+    '<div class="grid g2 mt"><div class="card"><div class="row"><h3 style="margin:0">규칙 점검</h3><span class="badge gray">코드 판정 · AI 아님</span></div>' +
+      (r.rules || []).map(function (x) { return '<div class="rule"><span class="st ' + (x.pass == null ? 'na">해당 없음' : x.pass ? 'ok">통과' : 'no">미흡') + '</span><div><b>' + esc(x.name) + '</b>' + (x.evidence ? '<div class="mut small">근거: ' + esc(String(x.evidence).slice(0, 120)) + '</div>' : '') + (x.pass === false ? '<div class="small">→ ' + esc(x.fix) + '</div>' : '') + '</div></div>'; }).join('') +
+      ((r.doi_checks || []).length ? '<h3 class="mt">원고 속 DOI (Crossref)</h3>' + r.doi_checks.map(function (d) { return '<div class="small" style="margin:6px 0">' + (d.found ? '<span class="badge ok">실재</span> ' : '<span class="badge no">찾을 수 없음</span> ') + '<code>' + esc(d.doi) + '</code>' + (d.found ? ' · ' + esc(d.title) + ' (' + (d.year || '?') + ')' : '') + '</div>'; }).join('') : '') +
+      '<h3 class="mt">원고 (약한 문장 표시)</h3><div style="white-space:pre-wrap;font-size:14px;line-height:1.85">' + hl + '</div><div class="notice info mt small">' + esc(r.note || '') + '</div></div>' +
+    '<div class="card"><div class="row"><h3 style="margin:0">심사위원 스파링</h3><span class="tagai">AI 의견</span></div>' + (r.summary ? '<div class="ai mt">' + esc(r.summary) + '</div>' : '') +
+      '<div class="grid mt">' + (r.claims || []).map(function (c) { return '<div class="qcard" data-card="' + c.id + '"><div class="row"><b>' + c.id + '</b><span class="chip">' + esc(c.kind) + '</span></div><blockquote>' + esc(c.quote) + '</blockquote><div class="small"><b>문제:</b> ' + esc(c.issue) + '</div>' + (c.easy ? '<div class="small mut">쉽게: ' + esc(c.easy) + '</div>' : '') + '<div class="small mt"><b>예상 질문:</b> ' + esc(c.question) + '</div><div class="small mt"><b>수정 예시:</b> ' + esc(c.fix) + '</div></div>'; }).join('') + '</div>' +
+      ((r.reviewer_questions || []).length ? '<h3 class="mt">심사위원이 물을 만한 질문</h3><ol class="small" style="padding-left:18px">' + r.reviewer_questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '') + '</div></div>' + metaLine(r);
+  out.querySelectorAll('mark[data-a]').forEach(function (m) { m.style.cursor = 'pointer'; m.onclick = function () { var c = out.querySelector('[data-card="' + m.dataset.a + '"]'); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.style.boxShadow = '0 0 0 3px #ffd666'; setTimeout(function () { c.style.boxShadow = ''; }, 1500); } }; });
+}
+
+/* ---------- Journal Fit ---------- */
+var JW = { fit: 40, author: 25, impact: 20, trend: 15 };
+var JWL = { fit: ['주제 적합도', '내 주제와 가까운 논문이 많이 실린 정도'], author: ['교신저자', '유사 논문 교신저자 h-index 중앙값'], impact: ['저널 영향력', '2년 평균 피인용 + 저널 h-index'], trend: ['최근 흐름', '최근 2년 유사 논문 비율'] };
+var JF = { doaj: false, apc: false };
+function runJournal(cb) {
+  var out = $('journalOut'); var stop = loader(out, 'journal', '투고 후보 점수 계산 중 (AI 없음)');
+  call({ action: 'journal', project_id: S.project.id, jweights: JW, filters: { doaj_only: JF.doaj, apc_max: JF.apc ? 2000 : 0 } }).then(function (r) {
+    stop(); if (!r.ok) { out.innerHTML = errBox(r); return; }
+    S.journal = r; S.jsel = 0; var t3 = (r.journals || []).slice(0, 3); var a = t3.findIndex(function (j) { return j.tier === '적정'; }); if (a >= 0) S.jsel = a;
+    saveCache(); renderJournal(r); if (cb) cb(r);
+  });
+}
+function renderJournal(r) {
+  var out = $('journalOut'); var js = r.journals || []; var top = js.slice(0, 3); var sel = top[S.jsel] || top[0];
+  var sw = Object.keys(JW).reduce(function (s, k) { return s + JW[k]; }, 0) || 100;
+  out.innerHTML = '<div class="row"><h2 style="margin:0">투고 후보 Top 3 · 유사 논문 ' + (curMap().length) + '편 기준</h2><span class="sp"></span><span class="badge info">점수 계산 · 코드</span></div>' +
+    '<div class="jfil mt">필터 <button class="pillb' + (JF.doaj ? ' on' : '') + '" data-jf="doaj">DOAJ 확인</button><button class="pillb' + (JF.apc ? ' on' : '') + '" data-jf="apc">APC $2,000 이하</button><button class="pillb" disabled title="무료 데이터로는 등재 여부를 알 수 없어요. 학교 기준으로 직접 확인하세요." style="opacity:.55">SSCI · 직접 확인</button><button class="pillb" disabled title="KCI는 무료 API로 연동되지 않아요 (향후 과제)" style="opacity:.55">KCI · 준비 중</button></div>' +
+    (top.length ? top.map(function (j, i) { return '<div class="jrow' + (j === sel ? ' sel' : '') + '" data-j="' + i + '"><span class="tierp">' + esc(j.tier || '후보') + '</span><span class="nm">' + esc(j.name) + '</span><span class="why">유사 논문 ' + j.n + '편 게재' + (j.recent ? ' · 최근 2년 ' + j.recent + '편' : '') + (j.corr_h_median != null ? ' · 교신저자 h ' + j.corr_h_median : '') + (j.doaj ? ' · DOAJ' : '') + (j.apc_usd != null ? ' · APC $' + j.apc_usd : '') + '</span><span class="sc">' + j.score + '</span></div>'; }).join('') : '<div class="empty mt">조건에 맞는 학술지가 없어요. 필터를 풀어 보세요.</div>') +
+    (sel ? '<div class="jbreak"><div class="row"><span class="mut">' + esc(sel.name) + ' 점수 구성 · 가중치 조정 가능</span><span class="sp"></span><button class="btn sm" id="jRe">이 가중치로 다시 계산</button></div>' +
+      Object.keys(JW).map(function (k) { return '<div class="brk"><span>' + JWL[k][0] + ' <input type="number" min="0" max="80" step="5" value="' + JW[k] + '" data-jw="' + k + '" style="width:58px;padding:2px 6px">%</span><div class="bar"><i style="width:' + (sel.parts[k] || 0) + '%"></i></div><span>' + (sel.parts[k] || 0) + '</span></div>'; }).join('') +
+      '<div class="small mut">가중치 합 ' + sw + ' (자동으로 100에 맞춰 계산) · 막대 = 후보 안 백분위</div>' +
+      ((sel.papers || []).length ? '<div class="small mt"><b>여기 실린 비슷한 논문</b>' + sel.papers.map(function (p) { return '<div>• <a target="_blank" rel="noopener" href="https://doi.org/' + esc(p.doi) + '">' + esc(p.title) + '</a> ' + (p.year || '') + '</div>'; }).join('') + '</div>' : '') +
+      '<div class="row mt"><button class="btn sm pri" id="jFit">이 저널에 맞추려면 무엇을 강조할까? (AI)</button><span class="small mut">공식 Aims & Scope는 저널 홈페이지에서 꼭 확인하세요.</span>' + (sel.homepage ? '<a class="small" target="_blank" rel="noopener" href="' + esc(sel.homepage) + '">홈페이지</a>' : '') + '</div></div>' : '') +
+    (js.length > 3 ? '<details class="log mt"><summary>그 외 후보 ' + (js.length - 3) + '곳</summary><table class="t"><tbody>' + js.slice(3).map(function (j) { return '<tr><td>' + esc(j.name) + '</td><td><b>' + j.score + '</b></td><td>' + j.n + '편</td><td>' + (j.doaj ? 'DOAJ' : '') + '</td></tr>'; }).join('') + '</tbody></table></details>' : '') +
+    '<div class="notice warn mt small">' + (r.notes || []).map(esc).join('<br>') + '</div>' + metaLine(r);
+  out.querySelectorAll('[data-j]').forEach(function (d) { d.onclick = function () { S.jsel = +d.dataset.j; renderJournal(r); }; });
+  out.querySelectorAll('[data-jf]').forEach(function (b) { b.onclick = function () { JF[b.dataset.jf] = !JF[b.dataset.jf]; runJournal(); }; });
+  out.querySelectorAll('[data-jw]').forEach(function (i) { i.onchange = function () { JW[i.dataset.jw] = Math.max(0, Math.min(80, +i.value || 0)); }; });
+  if ($('jRe')) $('jRe').onclick = function () { runJournal(); };
+  if ($('jFit')) $('jFit').onclick = function () { sendChat(sel.name + '에 투고하려면 내 연구에서 무엇을 강조하면 좋을까?'); };
+}
+
+/* ---------- 성과 ---------- */
+var kscope = 'all';
+function runKpi() {
+  var out = $('kpiOut'); out.innerHTML = '<div class="loading"><div class="row"><span class="spin"></span>n8n 기록에서 지표 계산 중</div></div>';
+  call({ action: 'kpi', scope: kscope }).then(function (r) {
+    if (!r.ok) { out.innerHTML = errBox(r); return; }
+    var o = r.ops || {}; var pa = o.per_action || {};
+    out.innerHTML = '<div class="grid g5">' + (r.kpis || []).map(function (k) { return '<div class="kpi"><div class="row"><b class="small">' + esc(k.name) + '</b><span class="sp"></span>' + (k.pass == null ? '<span class="badge gray">데이터 부족</span>' : k.pass ? '<span class="badge ok">목표 달성</span>' : '<span class="badge no">미달</span>') + '</div><div class="v">' + (k.value == null ? '-' : k.value + '<span style="font-size:14px">' + esc(k.unit) + '</span>') + '</div><div class="tg">목표 ' + esc(k.target) + '</div><div class="small mut mt">' + esc(k.detail) + '</div></div>'; }).join('') + '</div>' +
+      '<div class="grid g2 mt"><div class="card"><h3>운영 · 비용</h3><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>' + o.runs + '</b><span>총 실행</span></div><div class="stat"><b>' + (o.ok_rate == null ? '-' : o.ok_rate + '%') + '</b><span>성공률</span></div><div class="stat"><b>' + o.total_krw + '원</b><span>누적 AI 비용</span></div></div>' +
+      '<table class="t mt"><thead><tr><th>단계</th><th>실행</th><th>평균 시간</th><th>평균 비용</th></tr></thead><tbody>' + Object.keys(pa).map(function (k) { var a = pa[k]; return '<tr><td>' + esc({ claims: '주장 정리', baseline: '기준선', watch: 'Novelty Watch', backtest: '과거 시점 검증', journal: 'Journal Fit', review: 'Validation', ask: '대화 질문' }[k] || k) + '</td><td>' + a.runs + '</td><td>' + (a.avg_sec == null ? '-' : a.avg_sec + '초') + '</td><td>' + (a.avg_usd == null ? '-' : '$' + a.avg_usd) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<div class="card"><h3>사람 결정</h3><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat lo"><b>' + r.decisions.Go + '</b><span>Go</span></div><div class="stat mid"><b>' + r.decisions.Modify + '</b><span>Modify</span></div><div class="stat hi"><b>' + r.decisions.Drop + '</b><span>Drop</span></div></div>' +
+      '<h3 class="mt">최근 실행</h3><table class="t"><tbody>' + (r.recent || []).map(function (x) { return '<tr><td><a target="_blank" rel="noopener" href="' + N8N_EXEC + esc(x.run_id) + '">#' + esc(x.run_id) + '</a></td><td>' + esc(x.action) + '</td><td>' + (x.ok ? '<span class="badge ok">성공</span>' : '<span class="badge no">실패</span>') + '</td><td>' + x.sec + '초</td><td class="mut small">' + esc(String(x.note || '').slice(0, 40)) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' + metaLine(r);
+  });
+}
+function runBacktest() {
+  var out = $('btOut'); if (!S.profile || !S.profile.claims) { out.innerHTML = '<div class="notice warn small">먼저 연구를 등록해 주세요.</div>'; return; }
+  var T = $('btDate').value, ans = $('btDois').value.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(T) || !/10\.\d{4,9}\//.test(ans)) { toast('기준 시점과 정답 DOI를 넣어 주세요.', 'warn'); return; }
+  var stop = loader(out, 'backtest', '과거 시점 검증 중 (약 35초)'); $('runBacktest').disabled = true;
+  var prof = JSON.parse(JSON.stringify(S.profile)); delete prof.streams;
+  call({ action: 'baseline', profile: prof, confirmed: true, as_of: T }).then(function (b) {
+    if (!b.ok) { stop(); $('runBacktest').disabled = false; out.innerHTML = errBox(b); return; }
+    return call({ action: 'watch', project_id: b.project_id, window: 'backtest', answer_dois: ans }).then(function (w) {
+      stop(); $('runBacktest').disabled = false; if (!w.ok) { out.innerHTML = errBox(w); return; }
+      var bt = w.backtest || {};
+      out.innerHTML = '<div class="notice ' + (bt.recall >= 80 ? 'ok' : 'warn') + '"><b>Recall ' + bt.recall + '%</b> · ' + esc(bt.explain) + '</div>' + (bt.leaked ? '<div class="notice err small mt">정답 ' + bt.leaked + '편이 기준선에 이미 들어 있었어요. 정답 목록을 다시 확인하세요.</div>' : '') + ((bt.missed_dois || []).length ? '<div class="small mt">놓친 논문: ' + bt.missed_dois.map(esc).join(', ') + '</div>' : '') + metaLine(w);
+      runKpi(); loadProjects();
+    });
+  });
+}
+function tickTime() { var t = S.started ? Math.round((Date.now() - S.started) / 1000) : 0; if ($('toolTime')) $('toolTime').textContent = S.started ? Math.floor(t / 60) + '분 ' + (t % 60) + '초' : '-'; }
+
+/* ---------- 프로젝트 ---------- */
+function loadProjects() {
+  call({ action: 'projects' }).then(function (r) {
+    if (!r.ok) return; var ps = r.projects || []; var sel = $('projSel');
+    sel.innerHTML = (ps.length ? '' : '<option value="">등록된 연구 없음</option>') + ps.map(function (p) { return '<option value="' + esc(p.project_id) + '"' + (S.project && S.project.id === p.project_id ? ' selected' : '') + '>내 연구: ' + esc((p.title || p.project_id).slice(0, 22)) + (p.as_of ? ' (기준 ' + esc(p.as_of.slice(0, 7)) + ')' : '') + '</option>'; }).join('') + '<option value="__new">+ 새 연구 등록</option>';
+  });
+}
+function openProject(pid, silent) {
+  call({ action: 'projects', project_id: pid }).then(function (r) {
+    if (!r.ok || !r.detail) { toast('연구를 불러오지 못했어요.', 'err'); return; }
+    var d = r.detail; S.project = { id: d.project_id, title: d.title, as_of: d.as_of || '' }; S.profile = d.profile; S.confirmed = true; S.labels = {}; S.claimSel = null;
+    S.base = { project_id: d.project_id, gapmap: d.gapmap || [], as_of: d.as_of, streams: d.profile && d.profile.streams, exec_id: r.exec_id, ms: r.ms, cost: r.cost, model: r.model };
+    loadCache(); if (S.watch) S.watch.gapmap = d.gapmap || S.watch.gapmap;
+    save(); unlock(); loadProjects();
+    if (!silent) go('home'); else if (S.view === 'start') go('home');
+  });
+}
+function newResearch() { S.project = null; S.profile = null; S.base = null; S.watch = null; S.review = null; S.journal = null; S.manuscript = ''; S.started = null; save(); unlock(); $('claimsOut').innerHTML = ''; $('rq').value = ''; document.querySelectorAll('.cd').forEach(function (i) { i.value = ''; }); $('dropT').textContent = '원고 파일을 끌어다 놓으세요'; $('dropS').innerHTML = 'PDF · TXT · MD 1개 · 60,000자 이하<br>(눌러서 고르기도 됩니다)'; $('runMs').disabled = true; go('start'); loadProjects(); }
+
+/* ---------- 연결 ---------- */
+document.querySelectorAll('.tabbtn, #tabKpi').forEach(function (b) { b.onclick = function () { if (!b.disabled) go(b.dataset.v); }; });
+$('projSel').onchange = function () { var v = this.value; if (v === '__new') newResearch(); else if (v) openProject(v); };
+var drop = $('drop');
+drop.onclick = function () { $('file').click(); };
+$('clip').onclick = function () { if (S.project) { toast('새 원고로 등록하려면 “새 연구 등록”을 눌러 주세요. 지금 연구의 원고 점검은 Validation 탭에 붙여 넣으면 돼요.', 'info'); go('valid'); return; } $('file').click(); };
+$('file').onchange = function () { readFile(this.files[0]); };
+['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('over'); }); });
+['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.remove('over'); }); });
+drop.addEventListener('drop', function (ev) { var f = ev.dataTransfer && ev.dataTransfer.files[0]; readFile(f); });
+$('runMs').onclick = function () { if (!S.manuscript) return; runClaimsWith({ manuscript: S.manuscript.slice(0, 8000), as_of: $('asOf').value }, '원고에서'); };
+$('runRq').onclick = function () {
+  var rq = $('rq').value.trim(); var cds = [].map.call(document.querySelectorAll('.cd'), function (i) { return i.value.trim(); }).filter(Boolean);
+  if (rq.length < 5) { toast('연구 질문을 적어 주세요.', 'warn'); $('rq').focus(); return; }
+  runClaimsWith({ rq: rq, claims_draft: cds, as_of: $('asOf').value }, '연구 질문에서');
+};
+$('tryExample').onclick = function () { $('rq').value = EX.rq; var cds = document.querySelectorAll('.cd'); EX.claims.forEach(function (c, i) { if (cds[i]) cds[i].value = c; }); $('asOf').value = EX.asOf; S.field = 'information_systems'; drawFields(); addMsg('예시 연구를 채웠어요. 기준 시점을 2025-06으로 두어서, 등록 뒤 “데모: T+개월”로 감시를 시연할 수 있어요.'); $('runRq').click(); };
+$('send').onclick = function () { sendChat($('chatIn').value); };
+$('chatIn').onkeydown = function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); sendChat(this.value); } };
+$('runReview').onclick = function () { runReview(false); };
+$('exMs').onclick = function () { $('ms').value = EX_MS; $('focus').value = '인과 주장과 기여 표현'; };
+$('runKpi').onclick = runKpi; $('runBacktest').onclick = runBacktest;
+$('saveMan').onclick = function () { var m = +$('manMin').value; if (!(m > 0)) { toast('기존 방식에 걸린 시간(분)을 숫자로 적어 주세요.', 'warn'); return; } call({ action: 'decide', project_id: S.project ? S.project.id : '', manual_minutes: m, task: 'search' }).then(function (r) { $('manMsg').textContent = r.ok ? '저장됨 (n8n #' + r.exec_id + ')' : r.error; if (r.ok) runKpi(); }); };
+document.querySelectorAll('#kscope button').forEach(function (b) { b.onclick = function () { kscope = b.dataset.s; document.querySelectorAll('#kscope button').forEach(function (x) { x.classList.toggle('act', x === b); }); runKpi(); }; });
+$('openGloss').onclick = function () { $('gloss').classList.add('on'); };
+document.querySelectorAll('.drawer').forEach(function (d) { d.onclick = function (e) { if (e.target === d || e.target.hasAttribute('data-close')) d.classList.remove('on'); }; });
+call({ action: 'ping' }).then(function (r) { $('status').innerHTML = r.ok ? '<span class="dot ok"></span>n8n 연결됨' : '<span class="dot bad"></span>연결 실패'; if (r.quota && $('quota')) $('quota').textContent = '오늘 AI 사용 ' + r.quota.used + '/' + r.quota.limit + '회'; });
+setInterval(tickTime, 1000);
+drawFields(); unlock(); go('start'); loadProjects();
+if (S.project && S.project.id) openProject(S.project.id, true);
+})();
+</script>
+</body></html>
