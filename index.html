@@ -214,6 +214,33 @@ body.lang-en .ptitle .t-en{font-weight:700}
 .mx .cell.ours.mx-gap{border-color:#2f9e63;background:#f2fbf6}
 .mx .cell.ours.mx-overlap{border-color:#d9485f}
 .jp .t-ko,.jp .t-en,.jp .t-only{display:inline}.jp .t-en{margin-left:6px}
+
+/* ---- v11: 친절함 보강 ---- */
+.jbar{height:8px;background:#eef1f7;border-radius:9px;overflow:hidden}.jbar i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.nextbar .tg{white-space:nowrap;flex:none}.nextbar .nx{flex:1;min-width:0}.nextbar .btn{flex:none;white-space:nowrap}
+.nw{white-space:nowrap}.badge{white-space:nowrap}
+.kpihow{margin-top:8px;background:#f6f8ff;border-radius:8px;padding:6px 8px;color:#2550c2;line-height:1.5}
+.axrow{grid-template-columns:70px 64px 36px}.axt{font-size:11.5px;color:var(--ink3)}
+.flow{font-size:12.5px;color:var(--ink3);margin-top:12px}
+@media(max-width:760px){
+  .app>.bar{padding:6px 10px;gap:2px;min-height:auto;height:auto;overflow:visible}
+  .nextbar .nx{flex:1 1 100%}
+  .bar .brand{width:100%;font-size:16px;margin:4px 0}
+  .bar .tabbtn{padding:10px 8px 8px;font-size:13.5px}
+  .bar .right{margin-left:0;width:100%;flex-wrap:wrap;gap:6px;padding:4px 0 8px}
+  .bar .right .btn{padding:5px 9px}
+  .projsel{max-width:none;flex:1 1 100%}
+  .split{display:flex;flex-direction:column}
+  .split>main,.split>.pane{order:1}
+  .split>.chat{order:2;border-top:1px solid var(--line);border-bottom:0}
+  .chat .msgs{max-height:220px}
+  .pcard{grid-template-columns:1fr!important}
+  .mods{grid-template-columns:1fr!important}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .tile span{font-size:12px}
+  .nextbar{flex-wrap:wrap}
+  .mx{grid-template-columns:64px 1fr 1fr}
+}
 </style></head><body>
 <div class="app">
 <div class="bar">
@@ -247,8 +274,8 @@ body.lang-en .ptitle .t-en{font-weight:700}
       <div class="reg">
         <div class="regcard pri">
           <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15l3-3 3 3"/></svg>원고가 있어요</h3>
-          <div class="drop" id="drop"><div><b id="dropT">원고 파일을 끌어다 놓으세요</b><span class="mut" id="dropS">PDF · TXT · MD 1개 · 60,000자 이하<br>(눌러서 고르기도 됩니다)</span></div></div>
-          <input type="file" id="file" accept=".pdf,.txt,.md,text/plain,application/pdf" style="display:none">
+          <div class="drop" id="drop"><div><b id="dropT">원고 파일을 끌어다 놓으세요</b><span class="mut" id="dropS">PDF · DOCX · TXT · MD 1개 · 60,000자 이하<br>(눌러서 고르기도 됩니다 · HWP는 PDF로 저장해 올려 주세요)</span></div></div>
+          <input type="file" id="file" accept=".pdf,.docx,.txt,.md,.hwp,.hwpx,.doc,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none">
           <div class="small mut mt">AI가 기여 주장을 뽑아 오면 확인만 하세요.</div>
           <div class="row mt"><span class="small mut">→ Validation 바로 실행 · 감시 시작</span><span class="sp"></span><button class="btn pri" id="runMs" disabled>기여 주장 뽑기</button></div>
         </div>
@@ -258,7 +285,7 @@ body.lang-en .ptitle .t-en{font-weight:700}
           <div class="lbl">기여 주장 1~3개 <span class="help" data-t="“내 연구가 기존 연구에 더하는 한 가지”를 짧게. 예: 신뢰 → 구매 의도, 실시간 소통의 조절 효과, 한국 시장 맥락">?</span></div>
           <div id="cdraft"><input type="text" class="cd" placeholder="① 신뢰 → 구매 의도"><input type="text" class="cd mt" placeholder="② + 추가 (선택)"><input type="text" class="cd mt" placeholder="③ + 추가 (선택)"></div>
           <div class="lbl">분야 · 기준 시점 <span class="help" data-t="기준 시점은 ‘내 연구를 구상한 때’입니다. 그 이전 논문으로 기준선을 만들고, 이후 나온 논문을 감시합니다. 비워 두면 이번 달입니다.">?</span></div>
-          <div class="row"><div class="pills" id="fieldPills"></div><input type="month" id="asOf" style="width:150px"></div>
+          <div class="row"><div class="pills" id="fieldPills"></div><input type="month" id="asOf" style="width:150px"><span class="small mut">비워 두면 이번 달 기준</span></div>
           <div class="row mt"><span class="small mut">→ Novelty Watch 기준선부터</span><span class="sp"></span><button class="btn pri" id="runRq">기여 주장 정리하기</button></div>
         </div>
       </div>
@@ -275,7 +302,7 @@ body.lang-en .ptitle .t-en{font-weight:700}
     <!-- Validation -->
     <section class="view" id="v-valid">
       <div class="row"><h2 style="margin:0">충분히 뒷받침되나?</h2><span class="sp"></span><span class="badge info">규칙 점검 = 코드 · 스파링 = AI</span></div>
-      <p class="small mut">원고 문단을 넣으면 ① 코드가 규칙 6개(표본·통계·인과·과장·DOI·한계)를 먼저 판정하고 ② AI가 심사위원처럼 약한 문장을 원문 그대로 짚습니다. 원문에 없는 인용은 코드가 버립니다.</p>
+      <p class="small mut">원고 문단을 넣으면 ① 코드가 규칙 7개(표본·통계·인과·과장·DOI 실재·저자/연도·한계)를 먼저 판정하고 ② 참고문헌 DOI가 있으면 인용 논문 초록과 내 문장을 대조하며 ③ AI가 심사위원처럼 약한 문장을 원문 그대로 짚습니다. 원문·초록에 없는 구절은 코드가 버립니다. DOI를 함께 붙여 넣으면 인용 대조까지 됩니다.</p>
       <textarea id="ms" rows="7" placeholder="초록·결과·결론 문단을 붙여 넣으세요 (최대 6,000자)."></textarea>
       <div class="row mt"><input type="text" id="focus" placeholder="특히 봐 줬으면 하는 점 (선택)" style="flex:1"><button class="btn" id="exMs">예시 문단</button><button class="btn pri" id="runReview">점검하기</button></div>
       <div id="reviewOut" class="mt"></div>
@@ -292,7 +319,7 @@ body.lang-en .ptitle .t-en{font-weight:700}
         <div class="card"><h3>과거 시점 검증 (High-risk Recall)</h3>
           <p class="small mut">기준 시점 T 이전 논문으로 기준선을 만들고, T 이후 실제로 나온 유사 논문(정답)을 숨긴 채 감시를 돌려 잡아내는지 봅니다. 정답은 도구를 만들지 않은 팀원이 미리 고릅니다.</p>
           <div class="grid g2"><div><label class="f">기준 시점 T</label><input type="date" id="btDate" value="2024-06-30"></div><div><label class="f">정답 논문 DOI</label><textarea id="btDois" rows="2" placeholder="10.xxxx/...."></textarea></div></div>
-          <div class="row mt"><span class="mut small">지금 등록된 연구의 주장으로 실행합니다.</span><span class="sp"></span><button class="btn pri" id="runBacktest">검증 실행</button></div>
+          <div class="row mt"><span class="mut small">지금 등록된 연구의 주장으로 실행합니다.</span><button class="btn sm ghost" id="btEx" type="button">예시 채우기</button><span class="sp"></span><button class="btn pri" id="runBacktest">검증 실행</button></div>
           <div id="btOut" class="mt"></div></div>
         <div class="card"><h3>기존 방식 시간 기록 (탐색 시간 단축)</h3>
           <p class="small mut">같은 주제를 기존 방식(구글 스칼라·DB 검색 후 정리)으로 했을 때 걸린 시간을 적어 주세요. 도구 사용 시간은 등록부터 Go/Modify/Drop 저장까지 자동으로 잽니다.</p>
@@ -313,7 +340,14 @@ body.lang-en .ptitle .t-en{font-weight:700}
 <dt>Validation</dt><dd>원고가 주장을 충분히 뒷받침하는지 점검. 규칙은 코드가, 심사위원 스파링은 AI가 합니다.</dd>
 <dt>Journal Fit</dt><dd>유사 논문이 실린 학술지를 모아 주제 적합도·교신저자·저널 영향력·최근 흐름으로 점수화.</dd>
 <dt>Research Stream · 2×2 매트릭스</dt><dd>내 연구가 걸친 두 연구 흐름(A, B)을 가로·세로로 놓고 선행연구를 4칸에 나눕니다. 비어 있는 칸이 연구 공백(Research Gap) 후보입니다.</dd>
-<dt>5축 · 위협 점수</dt><dd>연구질문·변수·맥락·방법·기여가 0(다름)·1(일부)·2(거의 같음)인지 AI가 매기고, 코드가 가중합으로 0~100 점수를 냅니다. 60 이상 High, 35 이상 Mid.</dd>
+<dt>5축 · 위협 점수</dt><dd>연구질문·변수·맥락·방법·기여가 0(다름)·1(일부)·2(거의 같음)인지 AI가 매기고, 코드가 가중합으로 0~100 점수를 냅니다. 60 이상 High(단, 연구질문·기여 축이 둘 다 겹칠 때만), 35 이상 Mid.</dd>
+<dt>Go · Modify · Drop</dt><dd>위협 논문을 읽은 뒤 사람이 고르는 결정. Go = 지금 주장 그대로 진행, Modify = 범위·맥락을 고쳐서 진행, Drop = 이 주장은 접고 다른 방향 검토. AI는 제안만 합니다.</dd>
+<dt>High · Mid · Low</dt><dd>위협 점수 60 이상이면서 연구질문·기여 축이 둘 다 겹치면 High(바로 읽어 보기), 35 이상이면 Mid(차별점 확인), 그 아래는 Low(참고). 초록이 없으면 “잠정”으로 표시합니다.</dd>
+<dt>매트릭스 상태</dt><dd>우리 칸(A×B) 기준. 공백 후보 = 가까운 연구가 안 보임, 부분 겹침 = Mid만 있음, 선행연구 겹침 = High 있음, 판단 보류 = 분류된 논문이 6편 미만. 모두 이번 검색 표본 안의 결과입니다.</dd>
+<dt>인용 대조 (Validation)</dt><dd>원고 속 DOI로 논문이 실제로 있는지, 연도·첫 저자가 맞는지 Crossref로 확인하고, 인용 논문 초록에서 내 문장과 맞닿는 구절을 찾아 원문과 글자 단위로 대조합니다. 지지 후보 / 범위 차이 / 반대 후보 / 관련 약함으로 표시.</dd>
+<dt>기준선 · Delta Brief</dt><dd>기준선 = 처음 만든 선행연구 지도(가까운 논문 20편). Delta Brief = 그 뒤 새로 나온 논문만 비교한 주간 요약.</dd>
+<dt>한·영 병기</dt><dd>논문 제목·구절을 한글 번역(위)과 영어 원문(아래)으로 함께 보여 줍니다. 번역은 AI 결과이므로 인용할 때는 영어 원문을 쓰세요. 오른쪽 위 버튼으로 한글만 / English 전환.</dd>
+<dt>도전 · 적정 · 안정</dt><dd>투고 후보 Top 3의 성격. 도전 = 영향력이 높아 어려운 곳, 적정 = 주제·수준이 가장 맞는 곳, 안정 = 상대적으로 붙기 쉬운 곳.</dd>
 <dt>DOI</dt><dd>논문의 고유 주소(10.으로 시작). 이 도구는 Crossref에 등록된 DOI가 있는 논문만 보여 줍니다.</dd>
 <dt>교신저자 · h-index</dt><dd>교신저자는 논문을 대표해 연락을 맡는 저자. h-index는 h번 이상 인용된 논문이 h편 있다는 뜻.</dd>
 <dt>APC · DOAJ · SSCI · KCI</dt><dd>APC는 오픈액세스 게재료, DOAJ는 검증된 오픈액세스 학술지 목록. SSCI·KCI 등재 여부는 학교 기준으로 직접 확인하세요.</dd>
@@ -389,7 +423,7 @@ function metaLine(r) {
   return '<div class="meta"><a class="badge info" href="' + N8N_EXEC + encodeURIComponent(r.exec_id) + '" target="_blank" rel="noopener">n8n 실행 #' + esc(r.exec_id) + '</a>' +
     '<span>' + ((r.ms || 0) / 1000).toFixed(1) + '초</span>' + (c.tokens_in ? '<span>· AI 약 <b>' + c.krw + '원</b> ($' + c.usd + ')</span>' : '<span>· AI 호출 없음 (0원)</span>') + (r.model ? '<span>· <code>' + esc(r.model) + '</code></span>' : '') + '</div>';
 }
-function errBox(r) { return '<div class="notice err">' + esc(r.error || '알 수 없는 오류') + '</div>' + metaLine(r); }
+function errBox(r) { var e = String(r.error || '알 수 없는 오류'); var tip = /오래|timeout|Abort/i.test(e) ? '서버가 바빠 응답이 늦었어요. 1분쯤 뒤 같은 버튼을 다시 눌러 주세요. 결과가 이미 저장됐다면 바로 다시 보여요.' : /한도|quota|limit/i.test(e) ? '오늘 AI 사용 한도에 닿았어요. 내일 다시 쓰거나 팀 설정에서 한도를 올려 주세요.' : /연결|fetch|network/i.test(e) ? '인터넷이나 n8n 서버 연결이 끊겼어요. 위쪽 연결 표시가 초록색인지 확인한 뒤 다시 시도해 주세요.' : '잠시 후 다시 시도해 주세요. 계속 안 되면 아래 n8n 실행 번호를 팀에 알려 주세요.'; return '<div class="notice err"><b>처리하지 못했어요.</b> ' + esc(e) + '<div class="small mt">' + tip + '</div></div>' + metaLine(r); }
 var PLAN = {
   claims: [['원고 · 연구 질문 읽기', 1], ['연구질문 · 변수 정리', 2], ['기여 주장 다듬기', 2], ['영어 검색어 만들기', 2]],
   baseline: [['Crossref에서 검색어 3개로 찾기', 4], ['중복 제거 · DOI 확인', 2], ['OpenAlex로 초록 · 학술지 보강', 3], ['AI가 상위 8편을 5축 · 연구 흐름으로 비교', 7], ['위협 점수 계산(코드) · 저장', 3]],
@@ -416,7 +450,9 @@ function TT(en, ko, n) { en = String(en || ''); var e = n && en.length > n ? en.
 function pick(en, ko, n) { var t = (LANG === 'en' || !ko) ? String(en || '') : ko; return n && t.length > n ? t.slice(0, n) + '…' : t; }
 function lv(l) { return '<span class="lv ' + esc(l || 'Unrated') + '">' + esc(!l || l === 'Unrated' ? '미평가' : l) + '</span>'; }
 function authors(p) { var a = p.authors || []; if (typeof a === 'string') return a; return a.length ? (a[0] + (a.length > 1 ? ' 외' : '')) : ''; }
-function claimName(id) { var c = (S.profile && S.profile.claims || []).filter(function (x) { return x.id === id; })[0]; if (!c) return ''; var i = c ? (S.profile.claims.indexOf(c)) : -1; return (NUM[i] || id) + ' ' + (c ? (c.label || c.text) : ''); }
+function shortClaim(c) { if (!c) return ''; var t = String(c.label || c.text || '').trim(); if (t.length <= 18) return t; var cut = t.slice(0, 18); var sp = cut.lastIndexOf(' '); return (sp > 8 ? cut.slice(0, sp) : cut) + '…'; }
+function claimName(id) { var cs = (S.profile && S.profile.claims) || []; for (var i = 0; i < cs.length; i++) if (cs[i].id === id) return (NUM[i] || id) + ' ' + shortClaim(cs[i]); return ''; }
+function claimFull(id) { var c = ((S.profile && S.profile.claims) || []).filter(function (x) { return x.id === id; })[0]; return c ? c.text : ''; }
 function rank(l) { return { High: 3, Mid: 2, Low: 1 }[l] || 0; }
 function curMap() { if (S.watch && S.watch.gapmap && S.watch.gapmap.length) return S.watch.gapmap; return S.base ? (S.base.gapmap || []) : []; }
 
@@ -463,12 +499,12 @@ function chatFor(v) {
   }
   if (v === 'home') {
     var top = topThreat(); 
-    addMsg(top ? '이번 요약이에요. 기여 주장 ' + claimName(top.claim) + '에 ' + top.level + ' 위협 논문이 있어요.' : '등록한 연구의 요약이에요. 아직 High 위협 논문은 없어요.');
+    addMsg(top ? '요약: 기여 주장 ' + claimName(top.claim) + ' 쪽에 ' + top.level + ' 위협 논문이 있어요. 오른쪽 “다음 할 일”부터 보시면 돼요.' : '요약: 아직 위협이 큰(High·Mid) 논문은 없어요. 원고 점검이나 투고 후보를 먼저 보셔도 좋아요.');
     setChips([['위협 논문 보여 줘', function () { go('watch'); }], ['원고 다시 검토', function () { go('valid'); }], ['투고 후보 비교', function () { go('journal'); }]]); return;
   }
   if (v === 'watch') {
     var t = topThreat();
-    addMsg(t ? '가장 가까운 논문은 “' + t.title.slice(0, 50) + '”이에요. 궁금한 점을 물어보세요.' : '감시 결과에 대해 물어보세요.');
+    var wb = S.watch && (S.watch.papers || []).filter(function (g) { return g.threat != null; }).sort(function (a, b) { return b.threat - a.threat; })[0]; var tt = wb || t; addMsg(tt ? (wb ? '이번 감시에서 ' : '지금까지 ') + '가장 가까운 논문은 “' + pick(tt.title, tt.title_ko, 50) + '”(' + tt.level + ')이에요. 무엇이 다른지 물어보세요.' : '감시 결과에 대해 물어보세요.');
     setChips([askChip('가장 위협적인 논문이랑 내 연구 뭐가 달라?'), askChip('Modify 하면 뭘 바꿔야 해?'), askChip('비어 있는 연구 공백을 쉽게 설명해 줘')]);
     if (S.project && S.project.as_of) {
       var d = $('demoRow'); d.style.display = 'flex'; d.innerHTML = '<span>데모:</span>';
@@ -519,6 +555,23 @@ function drawFields() {
   $('fieldPills').innerHTML = FIELDS.map(function (f) { return '<button class="pillb' + (S.field === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('');
   $('fieldPills').querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { S.field = b.dataset.f; drawFields(); }; });
 }
+function docxText(buf) {
+  var u = new Uint8Array(buf), dv = new DataView(buf), i = u.length - 22;
+  while (i >= 0 && dv.getUint32(i, true) !== 0x06054b50) i--;
+  if (i < 0) return Promise.reject(new Error('zip 형식 아님'));
+  var n = dv.getUint16(i + 10, true), p = dv.getUint32(i + 16, true), td = new TextDecoder();
+  for (var k = 0; k < n; k++) {
+    var meth = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    var name = td.decode(u.subarray(p + 46, p + 46 + nl));
+    if (name === 'word/document.xml') {
+      var ds = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), data = u.subarray(ds, ds + csz);
+      var raw = meth === 0 ? Promise.resolve(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength)) : new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+      return raw.then(function (ab) { var x = td.decode(ab); return x.replace(/<w:tab\/>/g, '\t').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&'); });
+    }
+    p += 46 + nl + el + cl;
+  }
+  return Promise.reject(new Error('본문을 찾지 못함'));
+}
 function readFile(f) {
   if (!f) return;
   var name = f.name || '원고'; var ext = (name.split('.').pop() || '').toLowerCase();
@@ -531,6 +584,9 @@ function readFile(f) {
     $('runMs').disabled = false; $('ms').value = S.manuscript.slice(0, 6000);
     addMsg('“' + name + '”을 읽었어요. “기여 주장 뽑기”를 누르면 AI가 주장을 뽑아 와요. 원문은 논문 검색에 쓰지 않아요.');
   };
+  if (ext === 'hwp' || ext === 'hwpx') { $('dropS').textContent = '한글(HWP) 파일은 바로 못 읽어요. 한글에서 “PDF로 저장” 후 올려 주세요.'; return; }
+  if (ext === 'doc') { $('dropS').textContent = '예전 Word(.doc)는 못 읽어요. Word에서 .docx나 PDF로 저장해 올려 주세요.'; return; }
+  if (ext === 'docx') { f.arrayBuffer().then(docxText).then(done).catch(function (e) { $('dropS').textContent = 'Word 파일을 읽지 못했어요 (' + e.message + '). PDF로 저장해 올려 주세요.'; }); return; }
   if (ext === 'pdf') {
     var url = URL.createObjectURL(f);
     import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs').then(function (pdfjs) {
@@ -612,7 +668,7 @@ function claimChips(list, clickable) {
   var lv0 = claimLevels(list);
   return (S.profile && S.profile.claims || []).map(function (c, i) {
     var l = lv0[c.id]; var cls = l === 'High' ? 'High' : l === 'Mid' ? 'Mid' : 'empty';
-    return '<span class="cchip ' + cls + (S.claimSel === c.id ? ' sel' : '') + '"' + (clickable ? ' data-cid="' + esc(c.id) + '" style="cursor:pointer"' : '') + ' title="' + esc(c.text) + '">' + NUM[i] + ' ' + esc(c.label || c.text.slice(0, 16)) + (clickable ? ' · ' + (l || '비어 있음') : '') + '</span>';
+    return '<span class="cchip ' + cls + (S.claimSel === c.id ? ' sel' : '') + '"' + (clickable ? ' data-cid="' + esc(c.id) + '" style="cursor:pointer"' : '') + ' title="' + esc(c.text) + '">' + NUM[i] + ' ' + esc(shortClaim(c)) + (clickable ? ' · ' + (l || '비어 있음') : '') + '</span>';
   }).join('');
 }
 function renderHome() {
@@ -622,16 +678,16 @@ function renderHome() {
   var rv = S.review; var rvFail = rv ? (rv.rules || []).filter(function (r) { return r.pass === false; }).length + (rv.claims || []).length : null;
   var jt = S.journal ? (S.journal.journals || [])[0] : null; var tiers = S.journal ? (S.journal.journals || []).slice(0, 3).map(function (j) { return j.tier; }).filter(Boolean) : [];
   var dKey = S.project ? S.project.id + '|' + (w ? w.version : 'base') : '';
-  var next = top && !S.decided[dKey] ? ['기여 주장 ' + claimName(top.claim) + ' ' + top.level + ' 위협 확인 → Go / Modify / Drop 결정', 'watch'] : !rv ? ['원고 문단을 넣고 Validation 점검하기', 'valid'] : !S.journal ? ['투고 후보 Top 3 보기', 'journal'] : ['매주 월요일 08:00 자동 감시가 돌아요. 새 논문이 오면 여기 표시됩니다.', 'watch'];
+  var next = top && !S.decided[dKey] ? ['기여 주장 ' + claimName(top.claim) + '에 ' + top.level + ' 위협 논문이 있어요. 읽어 보고 계속 갈지(Go)·고칠지(Modify)·접을지(Drop) 정해 주세요.', 'watch'] : !rv ? ['원고 문단을 넣고 Validation 점검하기', 'valid'] : !S.journal ? ['투고 후보 Top 3 보기', 'journal'] : ['매주 월요일 08:00 자동 감시가 돌아요. 새 논문이 오면 여기 표시됩니다.', 'watch'];
   var lastRun = w ? (new Date().getMonth() + 1) + '/' + new Date().getDate() : (S.base && S.base.as_of ? '기준 ' + S.base.as_of : '');
   $('homeOut').innerHTML = '<div class="mine"><div class="k">내 연구</div><div class="t">' + esc(p.research_question || p.title || (S.project && S.project.title) || '') + '</div>' + claimChips(m, false) + '</div>' +
     '<div class="mods">' +
-      '<button class="mod' + (hi ? ' hot' : '') + '" data-go="watch"><div class="h">Novelty Watch</div><div class="q">여전히 새로운가?</div><div class="v">High ' + hi + ' · Mid ' + mid + '</div><div class="s">' + (w ? '새 논문 ' + ((w.delta || {}).new_count || 0) + '편 · ' + lastRun + ' 실행' : '기준선 ' + m.length + '편' + (lastRun ? ' · ' + lastRun : '')) + '</div></button>' +
+      '<button class="mod' + (hi ? ' hot' : '') + '" data-go="watch"><div class="h">Novelty Watch</div><div class="q">여전히 새로운가?</div><div class="v">High ' + hi + ' · Mid ' + mid + '</div><div class="s">지금까지 모은 ' + m.length + '편 기준' + (w ? ' · 이번 감시 새 논문 ' + ((w.delta || {}).new_count || 0) + '편 (High ' + ((w.delta || {}).high || 0) + ')' : (lastRun ? ' · ' + lastRun : '')) + '</div></button>' +
       '<button class="mod" data-go="valid"><div class="h">Validation</div><div class="q">충분히 뒷받침되나?</div><div class="v">' + (rv ? '남은 과제 ' + rvFail : '점검 전') + '</div><div class="s">' + (rv ? (S.msName ? esc(S.msName.slice(0, 18)) + ' · ' : '') + '규칙 ' + (rv.rule_score ? rv.rule_score.passed + '/' + rv.rule_score.applied : '-') + ' 통과' : '원고 문단을 넣어 주세요') + '</div></button>' +
       '<button class="mod" data-go="journal"><div class="h">Journal Fit</div><div class="q">어디에 투고하나?</div><div class="v">' + (jt ? esc(jt.name.length > 16 ? jt.name.slice(0, 16) + '…' : jt.name) + ' · ' + jt.score : '계산 전') + '</div><div class="s">' + (tiers.length ? tiers.map(function (t) { return t + ' 1'; }).join(' · ') : '검색 결과 재사용 (추가 검색 0회)') + '</div></button>' +
     '</div>' +
-    '<div class="nextbar"><span class="tg">다음 할 일</span><span>' + esc(next[0]) + '</span><span class="sp"></span><button class="btn sm" data-go="' + next[1] + '" style="background:#e8f0ff;border-color:#b7cdf5;color:#2550c2">보기</button></div>' +
-    '<div class="flow">⇄ 원고 주장 → 감시 대상 · 유사 논문 → 저널 후보 (검색 1회, 세 모듈 재사용)</div>' +
+    '<div class="nextbar"><span class="tg">다음 할 일</span><span class="nx">' + esc(next[0]) + '</span><button class="btn sm" data-go="' + next[1] + '" style="background:#e8f0ff;border-color:#b7cdf5;color:#2550c2">' + (next[1] === 'watch' ? '위협 논문 보기' : next[1] === 'valid' ? '원고 점검하기' : '투고 후보 보기') + ' →</button></div>' +
+    '<div class="flow">세 모듈은 한 번 검색한 결과를 같이 써요: 내 기여 주장 → 비슷한 논문 감시 → 그 논문들이 실린 학술지 추천</div>' +
     '<div class="row mt2"><button class="btn sm" id="newResearch">새 연구 등록</button><span class="mut small">등록한 연구는 오른쪽 위 “내 연구”에서 바꿀 수 있어요.</span></div>';
   $('homeOut').querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
   $('newResearch').onclick = newResearch;
@@ -646,15 +702,15 @@ function renderWatch() {
   var cnt = function (l) { return rated.filter(function (g) { return g.level === l; }).length; };
   var ai = (w && w.ai) || (S.base && S.base.ai) || {};
   var shown = rated.filter(function (g) { return !S.claimSel || g.claim === S.claimSel; });
-  var head = w ? weekLabel() + ' Delta Brief · 새 논문 ' + ((w.delta || {}).new_count || 0) + '편' : '기준선 · 가까운 논문 ' + full.length + '편';
+  var head = w ? '이번 감시 결과 · 새 논문 ' + ((w.delta || {}).new_count || 0) + '편' : '처음 지도(기준선) · 가까운 논문 ' + full.length + '편';
   var dKey = S.project.id + '|' + (w ? w.version : 'base');
   out.innerHTML = '<div class="row"><h2 style="margin:0">' + esc(head) + '</h2><span class="sp"></span><span class="mut small">' + (w ? '지난번 대비' : (S.project.as_of ? '기준 시점 ' + esc(S.project.as_of) : '오늘 기준')) + '</span></div>' +
-    (w ? '<p class="small" style="margin:8px 0 12px">' + esc((w.delta || {}).brief) + '</p>' : '<p class="small mut" style="margin:8px 0 12px">처음 만든 지도예요. “지금 감시 실행”을 누르면 그 뒤 새 논문만 비교해요.</p>') +
-    '<div class="tiles"><div class="tile High"><span>High</span><b>' + cnt('High') + '</b></div><div class="tile"><span>Mid</span><b>' + cnt('Mid') + '</b></div><div class="tile"><span>Low</span><b>' + cnt('Low') + '</b></div></div>' +
+    (w ? '<p class="small" style="margin:8px 0 12px">' + esc(String((w.delta || {}).brief || '').replace('이며  축에서 일부만 겹칩니다.', '이며 일부 축이 겹칩니다.')) + '</p>' : '<p class="small mut" style="margin:8px 0 12px">처음 만든 지도예요. “지금 감시 실행”을 누르면 그 뒤 새 논문만 비교해요.</p>') +
+    '<div class="tiles"><div class="tile' + (cnt('High') ? ' High' : '') + '"><span>High · 바로 읽어 보기</span><b>' + cnt('High') + '</b></div><div class="tile"><span>Mid · 차별점 확인</span><b>' + cnt('Mid') + '</b></div><div class="tile"><span>Low · 참고만</span><b>' + cnt('Low') + '</b></div></div>' + (w ? '<div class="small mut mt">' + weekLabel() + ' 감시 (Delta Brief: 지난번 이후 새로 나온 논문만 비교한 요약)</div>' : '') +
     '<div class="mt">' + claimChips(list, true) + (S.claimSel ? '<button class="btn sm ghost" id="clrSel">전체 보기</button>' : '') + '</div>' +
     (shown.length ? shown.slice(0, 3).map(pcard).join('') : '<div class="empty mt">' + (w && !(w.delta || {}).new_count ? '새 논문이 없어요. 기준선에 이미 들어간 논문은 다시 보여 주지 않아요.' : '이 주장에 겹치는 논문이 없어요 (비어 있음).') + '</div>') +
     (ai.ok && ai.suggest ? '<div class="ai mt"><div class="tag">AI 제안 · 판정 아님</div><span class="sug ' + ai.suggest + '">' + ai.suggest + ' 검토</span> <span class="small">' + esc(ai.suggest_reason) + '</span></div>' : '') +
-    '<div class="decrow">사람 결정 ' + ['Go', 'Modify', 'Drop'].map(function (d) { return '<button class="decbtn' + (S.decided[dKey] === d ? ' on' : '') + '" data-dec="' + d + '">' + d + '</button>'; }).join('') +
+    '<div class="small mut mt2">읽어 본 뒤 직접 정해 주세요. <b>Go</b> 지금 주장 그대로 진행 · <b>Modify</b> 주장 범위나 맥락을 고쳐서 진행 · <b>Drop</b> 이 주장은 접고 다른 방향 검토</div><div class="decrow">사람 결정 ' + ['Go', 'Modify', 'Drop'].map(function (d) { return '<button class="decbtn' + (S.decided[dKey] === d ? ' on' : '') + '" data-dec="' + d + '">' + d + '</button>'; }).join('') +
       '<span class="small" style="margin-left:10px">도움 점수</span>' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="decbtn" data-rate="' + n + '" style="padding:4px 10px">' + n + '</button>'; }).join('') +
       '<input type="text" id="decMemo" placeholder="메모 (선택)" style="flex:1;min-width:160px"><button class="btn pri sm" id="saveDec">결정 저장</button></div>' +
     '<div class="card mt2"><div class="row"><h3 style="margin:0">연구 흐름 2×2 매트릭스</h3><span class="help" data-t="교수님 피드백 반영: 내 연구가 걸친 두 연구 흐름(A·B)을 가로·세로로 두고 선행연구를 4칸에 나눕니다. 비어 있는 칸이 연구 공백 후보입니다. 흐름 분류는 AI 판단입니다.">?</span><span class="sp"></span><span class="badge gray">분류: AI · 개수: 코드</span></div>' + matrix(full) + '</div>' +
@@ -683,11 +739,11 @@ function pcard(g) {
   return '<div class="pcard ' + esc(g.level) + '"><div><a class="ptitle" target="_blank" rel="noopener" href="https://doi.org/' + esc(g.doi) + '">' + TT(g.title, g.title_ko, 120) + '</a>' +
     '<div class="row mt" style="gap:6px">' + (g.verified !== false ? '<span class="badge info">DOI 확인</span>' : '') + '<span class="badge rule2">' + esc(g.level) + ' ' + lvTxt + ' · 규칙 ' + g.threat + '점</span>' +
     (g.capped ? '<span class="badge gray" title="점수는 60점 이상이지만 연구질문·기여 축이 겹치지 않아 Mid로 낮췄어요">핵심 축 안 겹침 → Mid</span>' : '') + (g.tentative ? '<span class="badge gray" title="초록이 없어 제목만 보고 비교했어요">초록 없음 · 잠정</span>' : '') +
-    (g.claim ? '<span class="chip">' + esc(claimName(g.claim)) + '</span>' : '') + '<span class="mut small">' + esc(authors(g)) + (g.year ? ' · ' + g.year : '') + (g.venue ? ' · ' + esc(g.venue) : '') + '</span></div>' +
+    (g.claim ? '<span class="chip" title="' + esc(claimFull(g.claim)) + '">' + esc(claimName(g.claim)) + '</span>' : '') + '<span class="mut small">' + esc(authors(g)) + (g.year ? ' · ' + g.year : '') + (g.venue ? ' · ' + esc(g.venue) : '') + '</span></div>' +
     (g.tldr ? '<div class="small mt"><b>한 줄 요약</b> ' + esc(g.tldr) + '</div>' : '') +
     (g.quote ? '<div class="qt"><span class="qlab">겹치는 구절</span>' + (g.quote_ko ? '<span class="t-ko">' + esc(g.quote_ko) + '</span><span class="t-en">“' + esc(g.quote) + '”</span>' : '<span class="t-only">“' + esc(g.quote) + '”</span>') + '</div>' : '') +
     (g.why ? '<div class="small"><span class="tagai">AI 의견</span>' + esc(g.why) + '</div>' : '') + '</div>' +
-    '<div><div class="row small mut" style="margin-bottom:4px">5축 겹침 <span class="tagai">AI 판단</span></div>' + AX.map(function (k) { var v = ax[k] || 0; return '<div class="axrow"><span>' + AXK[k] + '</span><span><i class="' + (v >= 1 ? 'on' : '') + '"></i><i class="' + (v >= 2 ? 'on' : '') + '"></i></span></div>'; }).join('') + '</div></div>';
+    '<div><div class="row small mut" style="margin-bottom:4px" title="두 칸 모두 칠해짐 = 거의 같음, 한 칸 = 일부 겹침, 빈칸 = 다름">5축 겹침 <span class="tagai">AI 판단</span></div>' + AX.map(function (k) { var v = ax[k] || 0; return '<div class="axrow"><span>' + AXK[k] + '</span><span><i class="' + (v >= 1 ? 'on' : '') + '"></i><i class="' + (v >= 2 ? 'on' : '') + '"></i></span><span class="axt">' + ['다름', '일부', '같음'][v] + '</span></div>'; }).join('') + '</div></div>';
 }
 function mxStatus(cell, total) {
   var hi = cell.AB.filter(function (g) { return g.level === 'High'; }).length, mid = cell.AB.filter(function (g) { return g.level === 'Mid'; }).length;
@@ -820,11 +876,11 @@ function renderJournal(r) {
   var out = $('journalOut'); var js = r.journals || []; var top = js.slice(0, 3); var sel = top[S.jsel] || top[0];
   var sw = Object.keys(JW).reduce(function (s, k) { return s + JW[k]; }, 0) || 100;
   out.innerHTML = '<div class="row"><h2 style="margin:0">투고 후보 Top 3 · 유사 논문 ' + (curMap().length) + '편 기준</h2><span class="sp"></span><span class="badge info">점수 계산 · 코드</span></div>' +
-    '<div class="jfil mt">필터 <button class="pillb' + (JF.doaj ? ' on' : '') + '" data-jf="doaj">DOAJ 확인</button><button class="pillb' + (JF.apc ? ' on' : '') + '" data-jf="apc">APC $2,000 이하</button><button class="pillb" disabled title="무료 데이터로는 등재 여부를 알 수 없어요. 학교 기준으로 직접 확인하세요." style="opacity:.55">SSCI · 직접 확인</button><button class="pillb" disabled title="KCI는 무료 API로 연동되지 않아요 (향후 과제)" style="opacity:.55">KCI · 준비 중</button></div>' +
-    (top.length ? top.map(function (j, i) { return '<div class="jrow' + (j === sel ? ' sel' : '') + '" data-j="' + i + '"><span class="tierp">' + esc(j.tier || '후보') + '</span><span class="nm">' + esc(j.name) + '</span><span class="why">유사 논문 ' + j.n + '편 게재' + (j.recent ? ' · 최근 2년 ' + j.recent + '편' : '') + (j.corr_h_median != null ? ' · 교신저자 h ' + j.corr_h_median : '') + (j.doaj ? ' · DOAJ' : '') + (j.apc_usd != null ? ' · APC $' + j.apc_usd : '') + '</span><span class="sc">' + j.score + '</span></div>'; }).join('') : '<div class="empty mt">조건에 맞는 학술지가 없어요. 필터를 풀어 보세요.</div>') +
+    '<div class="small mut mt">비슷한 논문이 실린 학술지를 점수순으로 3곳 골랐어요. <b>도전</b> 영향력이 높아 붙기 어려운 곳 · <b>적정</b> 주제와 수준이 가장 맞는 곳 · <b>안정</b> 상대적으로 붙기 쉬운 곳. 행을 누르면 점수 구성을 볼 수 있어요.</div>' + '<div class="jfil mt">필터 <button class="pillb' + (JF.doaj ? ' on' : '') + '" data-jf="doaj">DOAJ 확인</button><button class="pillb' + (JF.apc ? ' on' : '') + '" data-jf="apc">APC $2,000 이하</button><button class="pillb" disabled title="무료 데이터로는 등재 여부를 알 수 없어요. 학교 기준으로 직접 확인하세요." style="opacity:.55">SSCI · 직접 확인</button><button class="pillb" disabled title="KCI는 무료 API로 연동되지 않아요 (향후 과제)" style="opacity:.55">KCI · 준비 중</button></div>' +
+    (top.length ? top.map(function (j, i) { return '<div class="jrow' + (j === sel ? ' sel' : '') + '" data-j="' + i + '"><span class="tierp">' + esc(j.tier || '후보') + '</span><span class="nm">' + esc(j.name) + '</span><span class="why">' + (j.n <= 1 ? '<span class="badge gray" title="비슷한 논문이 1편만 실려 있어 추천 근거가 약해요">근거 1편 · 참고용</span> ' : '') + '유사 논문 ' + j.n + '편 게재' + (j.recent ? ' · 최근 2년 ' + j.recent + '편' : '') + (j.corr_h_median != null ? ' · 교신저자 h ' + j.corr_h_median : '') + (j.doaj ? ' · DOAJ' : '') + (j.apc_usd != null ? ' · APC $' + j.apc_usd : '') + '</span><span class="sc">' + j.score + '</span></div>'; }).join('') : '<div class="empty mt">조건에 맞는 학술지가 없어요. 필터를 풀어 보세요.</div>') +
     (sel ? '<div class="jbreak"><div class="row"><span class="mut">' + esc(sel.name) + ' 점수 구성 · 가중치 조정 가능</span><span class="sp"></span><button class="btn sm" id="jRe">이 가중치로 다시 계산</button></div>' +
-      Object.keys(JW).map(function (k) { return '<div class="brk"><span>' + JWL[k][0] + ' <input type="number" min="0" max="80" step="5" value="' + JW[k] + '" data-jw="' + k + '" style="width:58px;padding:2px 6px">%</span><div class="bar"><i style="width:' + (sel.parts[k] || 0) + '%"></i></div><span>' + (sel.parts[k] || 0) + '</span></div>'; }).join('') +
-      '<div class="small mut">가중치 합 ' + sw + ' (자동으로 100에 맞춰 계산) · 막대 = 후보 안 백분위</div>' +
+      Object.keys(JW).map(function (k) { return '<div class="brk"><span>' + JWL[k][0] + ' <input type="number" min="0" max="80" step="5" value="' + JW[k] + '" data-jw="' + k + '" style="width:58px;padding:2px 6px">%</span><div class="jbar"><i style="width:' + (sel.parts[k] || 0) + '%"></i></div><span>' + (sel.parts[k] || 0) + '</span></div>'; }).join('') +
+      '<div class="small mut">가중치 합 ' + sw + ' (자동으로 100에 맞춰 계산) · 막대 길이 = 후보 학술지들 사이에서의 상대 위치(100이면 1등)</div>' +
       ((sel.papers || []).length ? '<div class="small mt"><b>여기 실린 비슷한 논문</b>' + sel.papers.map(function (p) { return '<div class="jp">• <a target="_blank" rel="noopener" href="https://doi.org/' + esc(p.doi) + '">' + TT(p.title, p.title_ko || koOf(p.doi)) + '</a> <span class="mut">' + (p.year || '') + '</span></div>'; }).join('') + '</div>' : '') +
       '<div class="row mt"><button class="btn sm pri" id="jFit">이 저널에 맞추려면 무엇을 강조할까? (AI)</button><span class="small mut">공식 Aims & Scope는 저널 홈페이지에서 꼭 확인하세요.</span>' + (sel.homepage ? '<a class="small" target="_blank" rel="noopener" href="' + esc(sel.homepage) + '">홈페이지</a>' : '') + '</div></div>' : '') +
     (js.length > 3 ? '<details class="log mt"><summary>그 외 후보 ' + (js.length - 3) + '곳</summary><table class="t"><tbody>' + js.slice(3).map(function (j) { return '<tr><td>' + esc(j.name) + '</td><td><b>' + j.score + '</b></td><td>' + j.n + '편</td><td>' + (j.doaj ? 'DOAJ' : '') + '</td></tr>'; }).join('') + '</tbody></table></details>' : '') +
@@ -838,18 +894,22 @@ function renderJournal(r) {
 
 /* ---------- 성과 ---------- */
 var kscope = 'all';
+var KPIKO = { 'Precision@10': '상위 10편 정확도 (Precision@10)', 'High-risk Recall': '위협 논문 놓치지 않기 (Recall)', '인용 실존율': '인용 실존율 (DOI 실재)', '탐색 시간 단축': '탐색 시간 단축', '판단에 도움됐나': '판단에 도움됐나 (5점)' };
+var KPIHOW = { 'Precision@10': 'Novelty Watch → “전체 펼치기” → 상위 10편에 관련/무관 표시 → 표시 저장', 'High-risk Recall': '아래 “과거 시점 검증”에서 “예시 채우기” 후 검증 실행 (약 35초)', '탐색 시간 단축': '아래 “기존 방식 시간 기록”에 구글 스칼라로 찾을 때 걸린 분을 적기', '판단에 도움됐나': 'Novelty Watch에서 Go/Modify/Drop과 도움 점수를 골라 저장' };
+var ACTKO = { claims: '주장 정리', baseline: '처음 지도', watch: '감시', backtest: '과거 검증', journal: '투고 후보', review: '원고 점검', ask: '대화', decide: '결정 저장', kpi: '성과 조회', label: '관련 표시', projects: '연구 목록', ping: '연결 확인', time: '시간 기록', job: '결과 다시 받기' };
 function runKpi() {
   var out = $('kpiOut'); out.innerHTML = '<div class="loading"><div class="row"><span class="spin"></span>n8n 기록에서 지표 계산 중</div></div>';
   call({ action: 'kpi', scope: kscope }).then(function (r) {
     if (!r.ok) { out.innerHTML = errBox(r); return; }
     var o = r.ops || {}; var pa = o.per_action || {};
-    out.innerHTML = '<div class="grid g5">' + (r.kpis || []).map(function (k) { return '<div class="kpi"><div class="row"><b class="small">' + esc(k.name) + '</b><span class="sp"></span>' + (k.pass == null ? '<span class="badge gray">데이터 부족</span>' : k.pass ? '<span class="badge ok">목표 달성</span>' : '<span class="badge no">미달</span>') + '</div><div class="v">' + (k.value == null ? '-' : k.value + '<span style="font-size:14px">' + esc(k.unit) + '</span>') + '</div><div class="tg">목표 ' + esc(k.target) + '</div><div class="small mut mt">' + esc(k.detail) + '</div></div>'; }).join('') + '</div>' +
+    out.innerHTML = '<div class="grid g5">' + (r.kpis || []).map(function (k) { return '<div class="kpi"><div class="row"><b class="small">' + esc(KPIKO[k.name] || k.name) + '</b><span class="sp"></span>' + (k.pass == null ? '<span class="badge gray">데이터 부족</span>' : k.pass ? '<span class="badge ok">목표 달성</span>' : '<span class="badge no">미달</span>') + '</div><div class="v">' + (k.value == null ? '-' : k.value + '<span style="font-size:14px">' + esc(k.unit) + '</span>') + '</div><div class="tg">목표 ' + esc(k.target) + '</div><div class="small mut mt">' + esc(k.detail) + '</div>' + (k.pass == null && KPIHOW[k.name] ? '<div class="kpihow small">채우는 법: ' + KPIHOW[k.name] + '</div>' : '') + '</div>'; }).join('') + '</div>' +
       '<div class="grid g2 mt"><div class="card"><h3>운영 · 비용</h3><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>' + o.runs + '</b><span>총 실행</span></div><div class="stat"><b>' + (o.ok_rate == null ? '-' : o.ok_rate + '%') + '</b><span>성공률</span></div><div class="stat"><b>' + o.total_krw + '원</b><span>누적 AI 비용</span></div></div>' +
-      '<table class="t mt"><thead><tr><th>단계</th><th>실행</th><th>평균 시간</th><th>평균 비용</th></tr></thead><tbody>' + Object.keys(pa).map(function (k) { var a = pa[k]; return '<tr><td>' + esc({ claims: '주장 정리', baseline: '기준선', watch: 'Novelty Watch', backtest: '과거 시점 검증', journal: 'Journal Fit', review: 'Validation', ask: '대화 질문' }[k] || k) + '</td><td>' + a.runs + '</td><td>' + (a.avg_sec == null ? '-' : a.avg_sec + '초') + '</td><td>' + (a.avg_usd == null ? '-' : '$' + a.avg_usd) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<table class="t mt"><thead><tr><th>단계</th><th>실행</th><th>평균 시간</th><th>평균 비용</th></tr></thead><tbody>' + Object.keys(pa).map(function (k) { var a = pa[k]; return '<tr><td>' + esc({ claims: '주장 정리', baseline: '기준선', watch: 'Novelty Watch', backtest: '과거 시점 검증', journal: 'Journal Fit', review: 'Validation', ask: '대화 질문' }[k] || k) + '</td><td>' + a.runs + '</td><td>' + (a.avg_sec == null ? '-' : a.avg_sec + '초') + '</td><td>' + (a.avg_usd == null ? '-' : '약 ' + (Math.round(a.avg_usd * 1450 * 100) / 100) + '원') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
       '<div class="card"><h3>사람 결정</h3><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat lo"><b>' + r.decisions.Go + '</b><span>Go</span></div><div class="stat mid"><b>' + r.decisions.Modify + '</b><span>Modify</span></div><div class="stat hi"><b>' + r.decisions.Drop + '</b><span>Drop</span></div></div>' +
-      '<h3 class="mt">최근 실행</h3><table class="t"><tbody>' + (r.recent || []).map(function (x) { return '<tr><td><a target="_blank" rel="noopener" href="' + N8N_EXEC + esc(x.run_id) + '">#' + esc(x.run_id) + '</a></td><td>' + esc(x.action) + '</td><td>' + (x.ok ? '<span class="badge ok">성공</span>' : '<span class="badge no">실패</span>') + '</td><td>' + x.sec + '초</td><td class="mut small">' + esc(String(x.note || '').slice(0, 40)) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' + metaLine(r);
+      '<h3 class="mt">최근 실행</h3><table class="t"><tbody>' + (r.recent || []).map(function (x) { return '<tr><td><a target="_blank" rel="noopener" href="' + N8N_EXEC + esc(x.run_id) + '">#' + esc(x.run_id) + '</a></td><td class="nw">' + esc(ACTKO[x.action] || x.action) + '</td><td class="nw">' + (x.ok ? '<span class="badge ok">성공</span>' : '<span class="badge no">실패</span>') + '</td><td class="nw">' + x.sec + '초</td><td class="mut small">' + esc(String(x.note || '').replace('AI 미응답', '새 논문 없음·AI 호출 안 함').slice(0, 48)) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' + metaLine(r);
   });
 }
+function fillBacktestExample() { $('btDate').value = '2024-06-30'; $('btDois').value = '10.1108/imds-09-2023-0633\n10.1080/10447318.2024.2423332'; toast('예시 정답 2편을 넣었어요. 실제 측정 때는 도구를 만들지 않은 팀원이 정답을 골라야 공정해요.', 'info'); }
 function runBacktest() {
   var out = $('btOut'); if (!S.profile || !S.profile.claims) { out.innerHTML = '<div class="notice warn small">먼저 연구를 등록해 주세요.</div>'; return; }
   var T = $('btDate').value, ans = $('btDois').value.trim();
@@ -869,10 +929,11 @@ function runBacktest() {
 function tickTime() { var t = S.started ? Math.round((Date.now() - S.started) / 1000) : 0; if ($('toolTime')) $('toolTime').textContent = S.started ? Math.floor(t / 60) + '분 ' + (t % 60) + '초' : '-'; }
 
 /* ---------- 프로젝트 ---------- */
+function fmtUpd(s) { var d = new Date(s); if (isNaN(d)) return ''; return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function loadProjects() {
   call({ action: 'projects' }).then(function (r) {
     if (!r.ok) return; var ps = r.projects || []; var sel = $('projSel');
-    sel.innerHTML = (ps.length ? '' : '<option value="">등록된 연구 없음</option>') + ps.map(function (p) { return '<option value="' + esc(p.project_id) + '"' + (S.project && S.project.id === p.project_id ? ' selected' : '') + '>내 연구: ' + esc((p.title || p.project_id).slice(0, 22)) + (p.as_of ? ' (기준 ' + esc(p.as_of.slice(0, 7)) + ')' : '') + '</option>'; }).join('') + '<option value="__new">+ 새 연구 등록</option>';
+    sel.innerHTML = (ps.length ? '' : '<option value="">등록된 연구 없음</option>') + ps.map(function (p) { return '<option value="' + esc(p.project_id) + '"' + (S.project && S.project.id === p.project_id ? ' selected' : '') + '>' + esc((p.title || p.project_id).slice(0, 22)) + (p.as_of ? ' · 기준 ' + esc(p.as_of.slice(0, 7)) : '') + (p.updated_at ? ' · ' + esc(fmtUpd(p.updated_at)) + ' 수정' : '') + '</option>'; }).join('') + '<option value="__new">+ 새 연구 등록</option>';
   });
 }
 function openProject(pid, silent) {
@@ -885,7 +946,7 @@ function openProject(pid, silent) {
     if (!silent) go('home'); else go(S.view === 'start' || !S.view ? 'home' : S.view);
   });
 }
-function newResearch() { S.project = null; S.profile = null; S.base = null; S.watch = null; S.review = null; S.journal = null; S.manuscript = ''; S.started = null; save(); unlock(); $('claimsOut').innerHTML = ''; $('rq').value = ''; document.querySelectorAll('.cd').forEach(function (i) { i.value = ''; }); $('dropT').textContent = '원고 파일을 끌어다 놓으세요'; $('dropS').innerHTML = 'PDF · TXT · MD 1개 · 60,000자 이하<br>(눌러서 고르기도 됩니다)'; $('runMs').disabled = true; go('start'); loadProjects(); }
+function newResearch() { var prev = S.project && S.project.id; S.project = null; S.profile = null; S.base = null; S.watch = null; S.review = null; S.journal = null; S.manuscript = ''; S.started = null; save(); unlock(); $('claimsOut').innerHTML = ''; $('rq').value = ''; document.querySelectorAll('.cd').forEach(function (i) { i.value = ''; }); $('dropT').textContent = '원고 파일을 끌어다 놓으세요'; $('dropS').innerHTML = 'PDF · DOCX · TXT · MD 1개 · 60,000자 이하<br>(눌러서 고르기도 됩니다 · HWP는 PDF로 저장해 올려 주세요)'; $('runMs').disabled = true; go('start'); loadProjects(); if (prev) setChips([['← 이전 연구로 돌아가기', function () { openProject(prev); }]]); }
 
 /* ---------- 연결 ---------- */
 document.querySelectorAll('.tabbtn, #tabKpi').forEach(function (b) { b.onclick = function () { if (!b.disabled) go(b.dataset.v); }; });
@@ -916,6 +977,9 @@ document.querySelectorAll('.drawer').forEach(function (d) { d.onclick = function
 call({ action: 'ping' }).then(function (r) { $('status').innerHTML = r.ok ? '<span class="dot ok"></span>n8n 연결됨' : '<span class="dot bad"></span>연결 실패'; if (r.quota && $('quota')) $('quota').textContent = '오늘 AI 사용 ' + r.quota.used + '/' + r.quota.limit + '회'; });
 /* ---------- 한·영 표시 ---------- */
 (function () { var b = $('langBtn'); if (!b) return; applyLang(); b.onclick = function () { LANG = { both: 'ko', ko: 'en', en: 'both' }[LANG]; store.set('rgr_lang', LANG); applyLang(); toast('논문 제목·구절 표시: ' + b.textContent, 'info'); if (S.view) go(S.view); }; })();
+if ($('btEx')) $('btEx').onclick = fillBacktestExample;
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.drawer.on').forEach(function (d) { d.classList.remove('on'); }); });
+document.querySelectorAll('.drawer').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) d.classList.remove('on'); }); });
 setInterval(tickTime, 1000);
 drawFields(); unlock(); go('start'); loadProjects();
 if (S.project && S.project.id) openProject(S.project.id, true);
