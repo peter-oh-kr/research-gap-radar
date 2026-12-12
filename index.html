@@ -562,7 +562,7 @@ function renderWatch(r) {
     '<div class="row"><h3 style="margin:0">Delta Brief · v' + esc(r.version) + '</h3><span class="chip">' + esc(winTxt) + '</span>' + (r.scheduled ? '<span class="chip">자동 실행</span>' : '') + '<span class="sp"></span>' + (d.before_top && d.after_top ? '<span class="small mut">최고 위협 ' + d.before_top.threat + ' → ' + d.after_top.threat + '</span>' : '') + '</div>' +
     '<p style="font-size:15.5px;margin:10px 0">' + esc(d.brief) + '</p>' +
     '<div class="stats"><div class="stat"><b>' + (d.new_count || 0) + '</b><span>새 논문</span></div><div class="stat hi"><b>' + (d.high || 0) + '</b><span>High</span></div><div class="stat mid"><b>' + (d.mid || 0) + '</b><span>Mid</span></div><div class="stat lo"><b>' + (d.low || 0) + '</b><span>Low</span></div><div class="stat"><b>' + (touched.length ? touched.join(', ') : '-') + '</b><span>건드려진 주장</span></div></div>' +
-    (!d.new_count ? '<div class="notice info mt small">기준선을 만든 직후라면 새 논문이 없는 것이 정상입니다. 매주 월요일 8시 자동 감시가 새 논문을 기다립니다. 시연은 감시 기간을 <b>최근 12개월</b>로 바꾸거나 ⑥의 <b>과거 시점 검증</b>을 써 보세요. 위 기간에 나온 논문 중 기준선에 이미 들어간 논문은 다시 보여 주지 않습니다.</div>' : '') + (d.new_count && (d.open_axes || []).length ? '<div class="notice ok mt small">아직 비어 있는 축: <b>' + d.open_axes.map(esc).join(' · ') + '</b> → 이 부분이 차별점 후보입니다.</div>' : '') +
+    (!d.new_count ? '<div class="notice info mt small">기준선을 만든 직후라면 새 논문이 없는 것이 정상입니다. 매주 월요일 8시 자동 감시가 새 논문을 기다립니다. 기준선에 이미 들어간 논문은 다시 보여 주지 않기 때문입니다. 변화를 바로 보고 싶으면 ⑥의 <b>과거 시점 검증</b>을 써 보세요.</div>' : '') + (d.new_count && (d.open_axes || []).length ? '<div class="notice ok mt small">아직 비어 있는 축: <b>' + d.open_axes.map(esc).join(' · ') + '</b> → 이 부분이 차별점 후보입니다.</div>' : '') +
     (ai.ok ? '<div class="ai mt"><div class="tag">AI 제안 · 판정 아님</div>' + (ai.suggest ? '<div class="row" style="margin:4px 0"><span class="sug ' + ai.suggest + '">' + ai.suggest + ' 검토</span><span class="small">' + esc(ai.suggest_reason) + '</span></div>' : '') + (ai.easy_explain ? '<p style="margin:4px 0" class="small">' + esc(ai.easy_explain) + '</p>' : '') + (ai.direction ? '<p style="margin:4px 0" class="small"><b>방향:</b> ' + esc(ai.direction) + '</p>' : '') + '</div>' : '') +
     paperTable(r.papers || [], false, news) + searchLog(r.search_log) + metaLine(r) + '</div>' +
     '<div class="card mt"><h3>사람 판단 기록 <span class="badge info">사람 확인 지점 ②</span></h3><p class="small mut">AI 제안과 다르게 골라도 됩니다. 기록은 n8n rgr_feedback 표에 남고 ⑥ 성과 지표에 쓰입니다.</p>' +
@@ -576,7 +576,7 @@ function renderWatch(r) {
     if (!dec) { toast('Go · Modify · Drop 중 하나를 골라 주세요.', 'warn'); return; }
     var secs = S.started ? Math.round((Date.now() - S.started) / 1000) : 0;
     call({ action: 'decide', project_id: S.project.id, decision: dec, rating: rate ? +rate : 0, memo: $('decMemo').value, seconds: secs }).then(function (x) {
-      if (x.ok) { toast('결정 <b>' + dec + '</b>을 기록했습니다. (n8n 실행 #' + esc(x.exec_id) + ')', 'ok'); S.started = null; save(); }
+      if (x.ok) { toast('<b>' + dec + '</b> 결정을 기록했습니다. (n8n 실행 #' + esc(x.exec_id) + ')', 'ok'); S.started = null; save(); }
       else toast(esc(x.error), 'err');
     });
   };

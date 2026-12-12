@@ -20,56 +20,56 @@
       "webhookId": "a7d3c2e1-5b4f-4c6d-9e8f-0123456789ab",
       "notes": "배포 화면의 모든 버튼이 여기로",
       "notesInFlow": true,
-      "id": "831f5144-ef96-4cb3-a7a4-b9d4f2210c69"
+      "id": "38af83f9-d1c5-4db0-809c-b4eed4c58011"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "235cb149-5e36-4ccc-a5f8-9fe4f3f3d955",
+              "id": "233dd638-f7a1-4c74-a6ae-fd86ed2be4d4",
               "name": "model",
               "value": "gpt-6-luna",
               "type": "string"
             },
             {
-              "id": "ac5e8453-1257-401e-81cf-8676bd1fde75",
+              "id": "4ebc7eef-2a04-4c82-94a5-3d2782aa8fb1",
               "name": "daily_llm_limit",
               "value": 200,
               "type": "number"
             },
             {
-              "id": "b949053a-7f51-4608-b70f-1db2707e097e",
+              "id": "bfe6ba3c-11b0-4163-acb6-e3c432d910d1",
               "name": "mailto",
               "value": "your-email@example.com",
               "type": "string"
             },
             {
-              "id": "fd08d671-632c-4217-8cb6-f0f539bf8955",
+              "id": "43c8b5b6-6f63-46d5-9d05-8c8bcc0fa213",
               "name": "openalex_key",
               "value": "",
               "type": "string"
             },
             {
-              "id": "a64cf4db-f73b-406d-905c-3a7872aa5d24",
+              "id": "7267445e-3b3f-4b9b-b658-250ab96335f8",
               "name": "price_in",
               "value": 0.1,
               "type": "number"
             },
             {
-              "id": "e9e49553-1c81-483b-8ba6-dc997c0d6c9a",
+              "id": "bb6c1951-379c-47a8-9783-80f355ff549d",
               "name": "price_out",
               "value": 0.5,
               "type": "number"
             },
             {
-              "id": "07c25292-02ef-42e6-9cf5-6a79387da395",
+              "id": "dcf75acd-ebd0-4173-9a5e-cb3dc7a8f37e",
               "name": "krw_per_usd",
               "value": 1450,
               "type": "number"
             },
             {
-              "id": "2135f70e-bac4-498e-961b-c4bf8b673bda",
+              "id": "d5af9ffc-e577-443b-9e0b-f84c482d9e75",
               "name": "api_url",
               "value": "https://n8n-production-d26b.up.railway.app/webhook/rgr-api",
               "type": "string"
@@ -88,7 +88,7 @@
       "name": "⚙ 팀 설정",
       "notes": "모델·하루 한도·단가는 여기만 수정",
       "notesInFlow": true,
-      "id": "7acaaaf3-a92b-4400-b00b-d31a68a3abbf"
+      "id": "03adf225-3879-4fc5-ba45-557fb407fde2"
     },
     {
       "parameters": {
@@ -101,7 +101,7 @@
         400
       ],
       "name": "요청 정리·한도 확인",
-      "id": "82b54337-fedc-4f4a-a527-5d4e062f41c0"
+      "id": "6e5f9abe-fdc3-4ef2-ac40-03357a666ee0"
     },
     {
       "parameters": {
@@ -117,7 +117,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "40aaf500-49f4-459f-abb7-50bb7ea5d670",
+                    "id": "d5b2a395-ce51-4bb8-9a41-748b86609113",
                     "leftValue": "={{ $json.error }}",
                     "rightValue": "",
                     "operator": {
@@ -142,7 +142,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "6c3103c3-b33f-4292-b320-fa494bb5d019",
+                    "id": "19636a7e-44df-46d0-b903-8d00c9d59332",
                     "leftValue": "={{ $json.action }}",
                     "rightValue": "claims",
                     "operator": {
@@ -166,7 +166,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "ae4f06c3-d37f-442c-a2d0-837cd586c795",
+                    "id": "2d2f92de-9c59-499d-9fe1-124dbb6171e9",
                     "leftValue": "={{ $json.action }}",
                     "rightValue": "baseline",
                     "operator": {
@@ -190,7 +190,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "47f38e1c-a056-4240-a962-fde0d4b220ac",
+                    "id": "48927733-e0e0-4314-b534-1631577a08ad",
                     "leftValue": "={{ $json.action }}",
                     "rightValue": "watch",
                     "operator": {
@@ -214,7 +214,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "9453dfdf-204a-4b6d-b5c4-c3865c4dcffa",
+                    "id": "e96f7e50-e114-45db-af5f-2d46f9d134b2",
                     "leftValue": "={{ $json.action }}",
                     "rightValue": "journal",
                     "operator": {
@@ -238,7 +238,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "16d81d98-ccbe-46b8-b19d-c7030b63ed9e",
+                    "id": "0056f00b-ccad-4bcd-94dd-e481feb69ac5",
                     "leftValue": "={{ $json.action }}",
                     "rightValue": "review",
                     "operator": {
@@ -262,7 +262,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "4f1e4901-1ef7-4372-88dd-e30e2c80c37a",
+                    "id": "aff4f0f3-1d5b-40c8-bcc6-e2900328e14d",
                     "leftValue": "={{ $json.action }}",
                     "rightValue": "decide",
                     "operator": {
@@ -286,7 +286,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "682b6955-2397-47e6-8ff2-219298e586a3",
+                    "id": "4af2d3a9-be22-4ff9-9865-543b2875cd27",
                     "leftValue": "={{ $json.action }}",
                     "rightValue": "kpi",
                     "operator": {
@@ -310,7 +310,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "325567f8-0888-483f-bbba-ebcedc553718",
+                    "id": "454e71fc-8811-4aa9-beec-d3d4d59adbdd",
                     "leftValue": "={{ $json.action }}",
                     "rightValue": "projects",
                     "operator": {
@@ -338,7 +338,7 @@
         336
       ],
       "name": "어떤 작업?",
-      "id": "dac6ec9a-86ea-4ca5-82f9-3f635c443113"
+      "id": "847b3865-15f5-4e16-bcd1-ddbf87cc2328"
     },
     {
       "parameters": {
@@ -351,7 +351,7 @@
         -560
       ],
       "name": "오류 응답 만들기",
-      "id": "bb2aa22d-9895-47f0-8d53-5b7be7fc3c4a"
+      "id": "abffc0f2-03b4-472a-9ef4-5cd4aee69374"
     },
     {
       "parameters": {
@@ -364,7 +364,7 @@
         -340
       ],
       "name": "① 주장 정리 요청",
-      "id": "e5d0d191-9593-4164-b7bd-319087dfd410"
+      "id": "a47b0a2b-575b-4d6e-925d-334b9639ce50"
     },
     {
       "parameters": {
@@ -400,7 +400,7 @@
       "onError": "continueRegularOutput",
       "notes": "gpt-6-luna · 100만 토큰당 입력 $0.10 / 출력 $0.50",
       "notesInFlow": true,
-      "id": "671ee69d-c55c-4ea0-85ad-f921f5949dbd"
+      "id": "4bd3cb3e-0183-425d-a9b3-55c849763149"
     },
     {
       "parameters": {
@@ -413,7 +413,7 @@
         -340
       ],
       "name": "① 주장 정리 완성",
-      "id": "76290967-d332-4c8c-8fb2-5f1780ac9d3a"
+      "id": "bcee7a88-e3f7-46c7-8b53-1fd3268163f5"
     },
     {
       "parameters": {
@@ -426,7 +426,7 @@
         -120
       ],
       "name": "② 기준선 준비",
-      "id": "24258302-19db-4e09-9c7e-ce889d906cc5"
+      "id": "4df9b8f2-3726-4565-981f-d6b310dbc4bb"
     },
     {
       "parameters": {
@@ -455,7 +455,7 @@
       ],
       "name": "③ 프로젝트 불러오기",
       "alwaysOutputData": true,
-      "id": "db175094-a159-49ee-a74d-1f128a91597d"
+      "id": "8d7ce265-23e3-4d88-8192-ba87e78da95e"
     },
     {
       "parameters": {
@@ -468,7 +468,7 @@
         120
       ],
       "name": "③ 감시 준비",
-      "id": "15cee383-bb68-4c1d-845f-764f7334ffef"
+      "id": "1c8feb60-64fc-4dbc-b8d7-ebc8623f78a8"
     },
     {
       "parameters": {
@@ -481,7 +481,7 @@
           },
           "conditions": [
             {
-              "id": "e51994ee-cab5-4f5e-98b4-6a350baae67b",
+              "id": "61a84a26-efd2-4c65-ad3e-422700e1ebdf",
               "leftValue": "={{ !$json.error }}",
               "rightValue": "",
               "operator": {
@@ -503,7 +503,7 @@
         120
       ],
       "name": "③ 준비 OK?",
-      "id": "5d611f62-5e34-43b7-a139-2290463f6843"
+      "id": "b1a8bab2-3dd0-4405-aa14-affe54811590"
     },
     {
       "parameters": {
@@ -516,7 +516,7 @@
         0
       ],
       "name": "②③ 검색어 만들기",
-      "id": "5763b6a6-3321-4dab-af9f-c2dbe8a50ac3"
+      "id": "e9716c3b-055d-4363-a14c-81a982a9c36a"
     },
     {
       "parameters": {
@@ -546,7 +546,7 @@
       "onError": "continueRegularOutput",
       "notes": "무료 · 키 없음 · 검색어별 1회",
       "notesInFlow": true,
-      "id": "a470e0f4-6d79-4d83-ab30-17cd642206c1",
+      "id": "23b2f192-4449-4f03-88d8-5ef6b7118452",
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 1500
@@ -562,7 +562,7 @@
         0
       ],
       "name": "②③ 후보 합치기·중복 제거",
-      "id": "e629150f-510f-431c-bcfb-f413d1ca0a77"
+      "id": "c026afaf-bd08-4a8a-a1f1-d77403d4c3fa"
     },
     {
       "parameters": {
@@ -575,7 +575,7 @@
           },
           "conditions": [
             {
-              "id": "1503eb82-b81e-417f-8096-cc9d868fdf41",
+              "id": "431edd55-c715-491e-a74d-70a345446da1",
               "leftValue": "={{ $json.has }}",
               "rightValue": "",
               "operator": {
@@ -597,7 +597,7 @@
         0
       ],
       "name": "후보 있나?",
-      "id": "05b2ba73-9b70-4182-8cdb-93e0c846249c"
+      "id": "aa3fd4a7-38fd-44cd-ab4a-53479f774fa3"
     },
     {
       "parameters": {
@@ -627,7 +627,7 @@
       "onError": "continueRegularOutput",
       "notes": "DOI 묶음 조회 1회 ≈ $0.0001",
       "notesInFlow": true,
-      "id": "f8c8e5f1-930d-4e63-8c49-4ae7f5a4dfd0",
+      "id": "45a429a7-0c4d-4b82-976c-13ba073d2060",
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 1500
@@ -643,7 +643,7 @@
         -120
       ],
       "name": "②③ 5축 비교 요청",
-      "id": "36b055bf-973d-45ad-8a85-283ff7f60b3c"
+      "id": "f9a44f85-7d7b-48f8-a8f7-c6647bf96b3c"
     },
     {
       "parameters": {
@@ -679,7 +679,7 @@
       "onError": "continueRegularOutput",
       "notes": "gpt-6-luna · 100만 토큰당 입력 $0.10 / 출력 $0.50",
       "notesInFlow": true,
-      "id": "7071478a-60de-4be6-aa1e-3a9038761860"
+      "id": "e9ed1a10-8d10-4a42-8882-c9f26a527913"
     },
     {
       "parameters": {
@@ -692,7 +692,7 @@
         0
       ],
       "name": "②③ Gap Map·Delta Brief 완성",
-      "id": "a8d504d3-0f2b-4b70-bb29-9e95457d29e2"
+      "id": "006bd043-bf44-4899-803c-02fe9f0e3e7e"
     },
     {
       "parameters": {
@@ -721,7 +721,7 @@
       ],
       "name": "④ 프로젝트 불러오기",
       "alwaysOutputData": true,
-      "id": "e80094a7-a806-40e2-94b6-2b71882bd52e"
+      "id": "0adc4363-b010-4d11-8f01-9d34a382f6bb"
     },
     {
       "parameters": {
@@ -734,7 +734,7 @@
         560
       ],
       "name": "④ 저널 후보 모으기",
-      "id": "44598dd0-b8ca-41c0-a174-86255d4d01de"
+      "id": "540ebab2-ea9a-4596-aeac-f9fc56b5d513"
     },
     {
       "parameters": {
@@ -764,7 +764,7 @@
       "onError": "continueRegularOutput",
       "notes": "학술지 묶음 조회 1회",
       "notesInFlow": true,
-      "id": "1041af5c-eff9-4dc2-81a9-d0ddf8a21edc",
+      "id": "717f2977-363f-4dd4-afa5-178c5dd2e973",
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 1500
@@ -797,7 +797,7 @@
       "onError": "continueRegularOutput",
       "notes": "저자 묶음 조회 1회",
       "notesInFlow": true,
-      "id": "ced7f2ec-47b8-43b0-a95a-ce3fbac00b5d",
+      "id": "ec27035f-de76-427d-a763-6173d5573d00",
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 1500
@@ -813,7 +813,7 @@
         560
       ],
       "name": "④ 저널 점수 계산",
-      "id": "bfa5e4ca-bd55-4f68-9dee-f880850af321"
+      "id": "d93a0ad3-5644-4aa8-a781-caf9b20dc4ae"
     },
     {
       "parameters": {
@@ -826,7 +826,7 @@
         820
       ],
       "name": "⑤ 원고 점검 요청",
-      "id": "08862498-e523-4c17-84d6-b17973940f5f"
+      "id": "2147ea50-451a-49ee-956a-7351bad544b7"
     },
     {
       "parameters": {
@@ -862,7 +862,7 @@
       "onError": "continueRegularOutput",
       "notes": "gpt-6-luna · 100만 토큰당 입력 $0.10 / 출력 $0.50",
       "notesInFlow": true,
-      "id": "c0473cb2-b772-4cab-9f80-43414ee7acb3"
+      "id": "7142072e-fdb1-4481-9312-0422f6ed95c4"
     },
     {
       "parameters": {
@@ -875,7 +875,7 @@
         820
       ],
       "name": "⑤ 인용 DOI 찾기",
-      "id": "c289f509-ec84-4206-861e-9fcefb12f02a"
+      "id": "1859fe15-0878-4e28-a7bc-d139d5b71193"
     },
     {
       "parameters": {
@@ -888,7 +888,7 @@
           },
           "conditions": [
             {
-              "id": "5e0dbab3-7214-4898-9a19-b16d7ab6a9f6",
+              "id": "9dbda5b9-335c-4b6e-adc9-c430fb1c724f",
               "leftValue": "={{ $json.has }}",
               "rightValue": "",
               "operator": {
@@ -910,7 +910,7 @@
         820
       ],
       "name": "DOI 있나?",
-      "id": "87d04688-a8e4-4d86-95a3-f1f8b6fb75a2"
+      "id": "e6019bf8-0734-49e5-8040-95ac82b190e4"
     },
     {
       "parameters": {
@@ -923,7 +923,7 @@
         740
       ],
       "name": "⑤ DOI 하나씩",
-      "id": "945805f4-5940-4949-956f-04a1cd51ede8"
+      "id": "b47f7eef-e7ea-46eb-aa3f-13e1362eed3f"
     },
     {
       "parameters": {
@@ -953,7 +953,7 @@
       "onError": "continueRegularOutput",
       "notes": "DOI 실존 확인",
       "notesInFlow": true,
-      "id": "8d94361f-fe8c-49a4-b870-5e55d3dda008",
+      "id": "1ee75ded-475d-4d4b-8730-344e18b154da",
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 1500
@@ -969,7 +969,7 @@
         820
       ],
       "name": "⑤ 원고 점검 완성",
-      "id": "3dff5f04-74b0-4641-942f-ffb6f0151fee"
+      "id": "c448697c-1484-4c0c-aee8-5f6a99de98f1"
     },
     {
       "parameters": {
@@ -982,7 +982,7 @@
         1060
       ],
       "name": "⑥ 사람 판단 정리",
-      "id": "ca0cc7fa-8128-4f1f-a4f8-c57b2e96ef67"
+      "id": "9b67a213-2059-429a-ba00-ab6945c5a35a"
     },
     {
       "parameters": {
@@ -1009,7 +1009,7 @@
       ],
       "name": "사람 판단 저장",
       "onError": "continueRegularOutput",
-      "id": "24992237-4932-4c13-ac11-dfbb2c49f398"
+      "id": "8d3b1fdd-9415-4f29-9287-a823ff74bde3"
     },
     {
       "parameters": {
@@ -1022,7 +1022,7 @@
         1060
       ],
       "name": "⑥ 저장 확인",
-      "id": "82960e72-ecae-44e6-b88d-0e2149a9fa08"
+      "id": "438b8643-36bd-4a0a-97e9-b28d68f23dbc"
     },
     {
       "parameters": {
@@ -1042,7 +1042,7 @@
       ],
       "name": "⑦ 실행 기록 읽기",
       "alwaysOutputData": true,
-      "id": "fa80a848-1f8d-41fb-99fa-16cbdd754aa1"
+      "id": "27430aa7-7dde-4225-801b-43b86a60dd15"
     },
     {
       "parameters": {
@@ -1063,11 +1063,11 @@
       "name": "⑦ 사람 판단 읽기",
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "5f813897-eea2-4291-a46a-1a82b9140b0c"
+      "id": "1c606178-b7f4-4566-8f61-b16fa4c6a86c"
     },
     {
       "parameters": {
-        "jsCode": "// ===== 공통 도구 (모든 단계 Code 노드 맨 위에 같은 내용) =====\nconst CFG = $('⚙ 팀 설정').first().json;\nconst REQ = $('요청 정리·한도 확인').first().json;\nfunction llmText(r) {\n  if (!r || typeof r !== 'object') return '';\n  if (typeof r.output_text === 'string') return r.output_text;\n  const msg = (r.output || []).find(o => o && o.type === 'message');\n  const c = msg && (msg.content || []).find(x => x && x.type === 'output_text');\n  return c ? String(c.text || '') : '';\n}\nfunction parseJSON(t) {\n  try { return JSON.parse(String(t || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '')); } catch (e) { return null; }\n}\nfunction money(r) {\n  const u = (r && r.usage) || {};\n  const tin = Number(u.input_tokens || 0), tout = Number(u.output_tokens || 0);\n  const usd = tin * Number(CFG.price_in) / 1e6 + tout * Number(CFG.price_out) / 1e6;\n  return { tokens_in: tin, tokens_out: tout, usd: Math.round(usd * 1e6) / 1e6, krw: Math.round(usd * Number(CFG.krw_per_usd) * 100) / 100 };\n}\nfunction strip(x) { return String(x || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim(); }\nfunction nowISO() { return new Date().toISOString(); }\nfunction kstDate(d) { return new Date((d ? new Date(d) : new Date()).getTime() + 9 * 3600e3).toISOString().slice(0, 10); }\nfunction J(x, fb) { try { const v = JSON.parse(x || 'null'); return v == null ? fb : v; } catch (e) { return fb; } }\nfunction baseLog(extra) {\n  return Object.assign({ run_id: String($execution.id), project_id: '', owner: REQ.owner, action: REQ.action, ok: 1, ms: Date.now() - REQ.started,\n    tokens_in: 0, tokens_out: 0, cost_usd: 0, n_found: 0, n_new: 0, n_high: 0, doi_shown: 0, doi_verified: 0, recall: -1, note: '', created_at: nowISO() }, extra || {});\n}\nfunction meta(cost) { return { exec_id: String($execution.id), ms: Date.now() - REQ.started, cost: cost || { tokens_in: 0, tokens_out: 0, usd: 0, krw: 0 }, quota: REQ.quota, model: CFG.model }; }\n// ===== 여기부터 이 노드의 일 =====\n// ⑦ 성과 지표: 중간발표의 성공 기준 5개를 n8n 기록(Data Table)으로 직접 계산합니다. (AI 호출 없음)\nlet runs = $('⑦ 실행 기록 읽기').all().map(i => i.json).filter(r => r && r.run_id);\nlet fb = $('⑦ 사람 판단 읽기').all().map(i => i.json).filter(r => r && r.kind);\nif (REQ.body.scope === 'me') { runs = runs.filter(r => r.owner === REQ.owner); fb = fb.filter(r => r.owner === REQ.owner); }\nconst avg = a => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);\nconst med = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };\nconst r1 = x => (x == null ? null : Math.round(x * 10) / 10);\nconst by = k => runs.filter(r => r.action === k && Number(r.ok) === 1);\nconst actions = ['claims', 'baseline', 'watch', 'backtest', 'journal', 'review'];\nconst perAction = {}; actions.forEach(k => { const a = by(k); perAction[k] = { runs: a.length, avg_sec: r1(avg(a.map(r => Number(r.ms) / 1000))), avg_usd: a.length ? Math.round(1e6 * avg(a.map(r => Number(r.cost_usd || 0)))) / 1e6 : null }; });\nconst totalUsd = runs.reduce((s, r) => s + Number(r.cost_usd || 0), 0);\nconst shown = runs.reduce((s, r) => s + Number(r.doi_shown || 0), 0), ver = runs.reduce((s, r) => s + Number(r.doi_verified || 0), 0);\nconst recalls = runs.filter(r => r.action === 'backtest' && Number(r.recall) >= 0).map(r => Number(r.recall));\nconst labels = fb.filter(r => r.kind === 'label');\nconst lastLabel = new Map(); labels.forEach(l => lastLabel.set(l.project_id + '|' + l.doi, l));\nconst ll = [...lastLabel.values()].filter(l => Number(l.memo || 99) <= 10);\nconst rel = ll.filter(l => l.value === 'relevant').length;\nconst decisions = fb.filter(r => r.kind === 'decision');\nconst ratings = decisions.map(d => Number(d.rating)).filter(x => x >= 1);\nconst tool = decisions.map(d => Number(d.seconds)).filter(x => x > 0);\nconst manual = fb.filter(r => r.kind === 'baseline_time').map(r => Number(r.seconds)).filter(x => x > 0);\nconst tTool = med(tool), tMan = med(manual);\nconst kpis = [\n  { key: 'time', name: '탐색 시간 단축', target: '-70%', value: tTool && tMan ? Math.round(100 * (tTool - tMan) / tMan) : null, unit: '%', detail: tTool && tMan ? '기존 방식 중앙값 ' + Math.round(tMan / 60) + '분 → Gap Radar ' + Math.round(tTool / 60 * 10) / 10 + '분 (각 ' + manual.length + '·' + tool.length + '건)' : '기존 방식 시간(분)과 도구 사용 시간을 둘 다 기록하면 계산됩니다.', pass: tTool && tMan ? (tTool - tMan) / tMan <= -0.7 : null },\n  { key: 'precision', name: 'Precision@10', target: '80% 이상', value: ll.length ? Math.round(1000 * rel / ll.length) / 10 : null, unit: '%', detail: '사람이 표시한 상위 10편 ' + ll.length + '건 중 관련 ' + rel + '건', pass: ll.length ? rel / ll.length >= 0.8 : null },\n  { key: 'doi', name: '인용 실존율', target: '100%', value: shown ? Math.round(1000 * ver / shown) / 10 : null, unit: '%', detail: '화면에 보여 준 논문 ' + shown + '건 중 Crossref 등록 DOI 확인 ' + ver + '건', pass: shown ? ver === shown : null },\n  { key: 'recall', name: 'High-risk Recall', target: '80% 이상', value: recalls.length ? r1(avg(recalls)) : null, unit: '%', detail: '과거 시점 검증 ' + recalls.length + '회 평균 (숨긴 정답 논문을 High·Mid로 잡은 비율)', pass: recalls.length ? avg(recalls) >= 80 : null },\n  { key: 'help', name: '판단에 도움됐나', target: '4.0 / 5', value: ratings.length ? r1(avg(ratings)) : null, unit: '/5', detail: '결정 기록 ' + ratings.length + '건의 평균 점수', pass: ratings.length ? avg(ratings) >= 4 : null }\n];\nconst dec = { Go: 0, Modify: 0, Drop: 0 }; decisions.forEach(d => { if (dec[d.value] != null) dec[d.value] += 1; });\nreturn [{ json: { response: Object.assign({ ok: true, action: 'kpi', scope: REQ.body.scope === 'me' ? 'me' : 'all', kpis, decisions: dec,\n  ops: { runs: runs.length, ok_rate: runs.length ? Math.round(1000 * runs.filter(r => Number(r.ok) === 1).length / runs.length) / 10 : null, total_usd: Math.round(totalUsd * 1e6) / 1e6, total_krw: Math.round(totalUsd * Number(CFG.krw_per_usd)), per_action: perAction,\n    tokens_in: runs.reduce((s, r) => s + Number(r.tokens_in || 0), 0), tokens_out: runs.reduce((s, r) => s + Number(r.tokens_out || 0), 0) },\n  recent: runs.slice(-8).reverse().map(r => ({ run_id: r.run_id, action: r.action, ok: Number(r.ok), sec: r1(Number(r.ms) / 1000), usd: Number(r.cost_usd || 0), note: r.note, at: r.created_at })) }, meta()), log: null } }];\n"
+        "jsCode": "// ===== 공통 도구 (모든 단계 Code 노드 맨 위에 같은 내용) =====\nconst CFG = $('⚙ 팀 설정').first().json;\nconst REQ = $('요청 정리·한도 확인').first().json;\nfunction llmText(r) {\n  if (!r || typeof r !== 'object') return '';\n  if (typeof r.output_text === 'string') return r.output_text;\n  const msg = (r.output || []).find(o => o && o.type === 'message');\n  const c = msg && (msg.content || []).find(x => x && x.type === 'output_text');\n  return c ? String(c.text || '') : '';\n}\nfunction parseJSON(t) {\n  try { return JSON.parse(String(t || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '')); } catch (e) { return null; }\n}\nfunction money(r) {\n  const u = (r && r.usage) || {};\n  const tin = Number(u.input_tokens || 0), tout = Number(u.output_tokens || 0);\n  const usd = tin * Number(CFG.price_in) / 1e6 + tout * Number(CFG.price_out) / 1e6;\n  return { tokens_in: tin, tokens_out: tout, usd: Math.round(usd * 1e6) / 1e6, krw: Math.round(usd * Number(CFG.krw_per_usd) * 100) / 100 };\n}\nfunction strip(x) { return String(x || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim(); }\nfunction nowISO() { return new Date().toISOString(); }\nfunction kstDate(d) { return new Date((d ? new Date(d) : new Date()).getTime() + 9 * 3600e3).toISOString().slice(0, 10); }\nfunction J(x, fb) { try { const v = JSON.parse(x || 'null'); return v == null ? fb : v; } catch (e) { return fb; } }\nfunction baseLog(extra) {\n  return Object.assign({ run_id: String($execution.id), project_id: '', owner: REQ.owner, action: REQ.action, ok: 1, ms: Date.now() - REQ.started,\n    tokens_in: 0, tokens_out: 0, cost_usd: 0, n_found: 0, n_new: 0, n_high: 0, doi_shown: 0, doi_verified: 0, recall: -1, note: '', created_at: nowISO() }, extra || {});\n}\nfunction meta(cost) { return { exec_id: String($execution.id), ms: Date.now() - REQ.started, cost: cost || { tokens_in: 0, tokens_out: 0, usd: 0, krw: 0 }, quota: REQ.quota, model: CFG.model }; }\n// ===== 여기부터 이 노드의 일 =====\n// ⑦ 성과 지표: 중간발표의 성공 기준 5개를 n8n 기록(Data Table)으로 직접 계산합니다. (AI 호출 없음)\nlet runs = $('⑦ 실행 기록 읽기').all().map(i => i.json).filter(r => r && r.run_id);\nlet fb = $('⑦ 사람 판단 읽기').all().map(i => i.json).filter(r => r && r.kind);\nif (REQ.body.scope === 'me') { runs = runs.filter(r => r.owner === REQ.owner); fb = fb.filter(r => r.owner === REQ.owner); }\nconst avg = a => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);\nconst med = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };\nconst r1 = x => (x == null ? null : Math.round(x * 10) / 10);\nconst by = k => runs.filter(r => r.action === k && Number(r.ok) === 1);\nconst actions = ['claims', 'baseline', 'watch', 'backtest', 'journal', 'review'];\nconst perAction = {}; actions.forEach(k => { const a = by(k); perAction[k] = { runs: a.length, avg_sec: r1(avg(a.map(r => Number(r.ms) / 1000))), avg_usd: a.length ? Math.round(1e6 * avg(a.map(r => Number(r.cost_usd || 0)))) / 1e6 : null }; });\nconst totalUsd = runs.reduce((s, r) => s + Number(r.cost_usd || 0), 0);\nconst paperRuns = runs.filter(r => ['baseline', 'watch', 'backtest'].includes(r.action));\nconst shown = paperRuns.reduce((s, r) => s + Number(r.doi_shown || 0), 0), ver = paperRuns.reduce((s, r) => s + Number(r.doi_verified || 0), 0);\nconst recalls = runs.filter(r => r.action === 'backtest' && Number(r.recall) >= 0).map(r => Number(r.recall));\nconst labels = fb.filter(r => r.kind === 'label');\nconst lastLabel = new Map(); labels.forEach(l => lastLabel.set(l.project_id + '|' + l.doi, l));\nconst ll = [...lastLabel.values()].filter(l => Number(l.memo || 99) <= 10);\nconst rel = ll.filter(l => l.value === 'relevant').length;\nconst decisions = fb.filter(r => r.kind === 'decision');\nconst ratings = decisions.map(d => Number(d.rating)).filter(x => x >= 1);\nconst tool = decisions.map(d => Number(d.seconds)).filter(x => x > 0);\nconst manual = fb.filter(r => r.kind === 'baseline_time').map(r => Number(r.seconds)).filter(x => x > 0);\nconst tTool = med(tool), tMan = med(manual);\nconst kpis = [\n  { key: 'time', name: '탐색 시간 단축', target: '-70%', value: tTool && tMan ? Math.round(100 * (tTool - tMan) / tMan) : null, unit: '%', detail: tTool && tMan ? '기존 방식 중앙값 ' + Math.round(tMan / 60) + '분 → Gap Radar ' + Math.round(tTool / 60 * 10) / 10 + '분 (각 ' + manual.length + '·' + tool.length + '건)' : '기존 방식 시간(분)과 도구 사용 시간을 둘 다 기록하면 계산됩니다.', pass: tTool && tMan ? (tTool - tMan) / tMan <= -0.7 : null },\n  { key: 'precision', name: 'Precision@10', target: '80% 이상', value: ll.length ? Math.round(1000 * rel / ll.length) / 10 : null, unit: '%', detail: '사람이 표시한 상위 10편 ' + ll.length + '건 중 관련 ' + rel + '건', pass: ll.length ? rel / ll.length >= 0.8 : null },\n  { key: 'doi', name: '인용 실존율', target: '100%', value: shown ? Math.round(1000 * ver / shown) / 10 : null, unit: '%', detail: '화면에 보여 준 논문 ' + shown + '건 중 Crossref 등록 DOI 확인 ' + ver + '건', pass: shown ? ver === shown : null },\n  { key: 'recall', name: 'High-risk Recall', target: '80% 이상', value: recalls.length ? r1(avg(recalls)) : null, unit: '%', detail: '과거 시점 검증 ' + recalls.length + '회 평균 (숨긴 정답 논문을 High·Mid로 잡은 비율)', pass: recalls.length ? avg(recalls) >= 80 : null },\n  { key: 'help', name: '판단에 도움됐나', target: '4.0 / 5', value: ratings.length ? r1(avg(ratings)) : null, unit: '/5', detail: '결정 기록 ' + ratings.length + '건의 평균 점수', pass: ratings.length ? avg(ratings) >= 4 : null }\n];\nconst dec = { Go: 0, Modify: 0, Drop: 0 }; decisions.forEach(d => { if (dec[d.value] != null) dec[d.value] += 1; });\nreturn [{ json: { response: Object.assign({ ok: true, action: 'kpi', scope: REQ.body.scope === 'me' ? 'me' : 'all', kpis, decisions: dec,\n  ops: { runs: runs.length, ok_rate: runs.length ? Math.round(1000 * runs.filter(r => Number(r.ok) === 1).length / runs.length) / 10 : null, total_usd: Math.round(totalUsd * 1e6) / 1e6, total_krw: Math.round(totalUsd * Number(CFG.krw_per_usd)), per_action: perAction,\n    tokens_in: runs.reduce((s, r) => s + Number(r.tokens_in || 0), 0), tokens_out: runs.reduce((s, r) => s + Number(r.tokens_out || 0), 0) },\n  recent: runs.slice(-8).reverse().map(r => ({ run_id: r.run_id, action: r.action, ok: Number(r.ok), sec: r1(Number(r.ms) / 1000), usd: Number(r.cost_usd || 0), note: r.note, at: r.created_at })) }, meta()), log: null } }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1076,7 +1076,7 @@
         1260
       ],
       "name": "⑦ 성과 지표 계산",
-      "id": "7a518488-48e7-468c-8395-27c4ae3f70f7"
+      "id": "95f49e59-2eef-447b-9863-fd95a50e8c97"
     },
     {
       "parameters": {
@@ -1105,7 +1105,7 @@
       ],
       "name": "내 프로젝트 읽기",
       "alwaysOutputData": true,
-      "id": "286ac1c2-54e2-4a22-9342-456129d75277"
+      "id": "3e4fc481-17ae-4d51-9291-8ba11b3a4597"
     },
     {
       "parameters": {
@@ -1118,7 +1118,7 @@
         1460
       ],
       "name": "프로젝트 목록 만들기",
-      "id": "a631b62c-509b-43da-aca3-41f40f97a7e7"
+      "id": "2b87881e-91d8-49c1-bbae-b3aa56eb39a4"
     },
     {
       "parameters": {
@@ -1131,7 +1131,7 @@
         1660
       ],
       "name": "연결 확인 응답",
-      "id": "11fb2666-9acc-4394-9308-7928935e0176"
+      "id": "4008c1e3-0429-44a8-a2da-f88f91c60be2"
     },
     {
       "parameters": {
@@ -1157,7 +1157,7 @@
       "name": "응답 보내기",
       "notes": "화면으로 결과 JSON 반환",
       "notesInFlow": true,
-      "id": "d34ccc86-9f8c-4644-9821-e7601db2a517"
+      "id": "90371b82-c963-41c8-a510-5597f4d5d373"
     },
     {
       "parameters": {
@@ -1170,7 +1170,7 @@
         640
       ],
       "name": "기록 칸 맞추기",
-      "id": "5a8caf42-ccd1-4328-bfd6-3dae0f29a612"
+      "id": "616cc5c9-db35-4a9b-984e-7aab7ae83a81"
     },
     {
       "parameters": {
@@ -1197,7 +1197,7 @@
       ],
       "name": "실행 기록 저장",
       "onError": "continueRegularOutput",
-      "id": "84566627-24bc-4c22-9463-3edc052a8e5a"
+      "id": "9156e88a-70bc-45ad-be2b-374e7a9e2cd0"
     },
     {
       "parameters": {
@@ -1210,7 +1210,7 @@
           },
           "conditions": [
             {
-              "id": "f3c3434e-0a7e-4e65-b6d1-e14fa4a1d0eb",
+              "id": "1ae424c2-1594-4a4c-85ae-697bbcc66a45",
               "leftValue": "={{ $json.save === true }}",
               "rightValue": "",
               "operator": {
@@ -1232,7 +1232,7 @@
         160
       ],
       "name": "저장할 프로젝트?",
-      "id": "52eb44f1-6c12-418f-9e85-d9df1c10abc8"
+      "id": "324c081d-7c16-422d-aa9f-6531fe23bdf3"
     },
     {
       "parameters": {
@@ -1245,7 +1245,7 @@
         160
       ],
       "name": "저장 칸 맞추기",
-      "id": "0b450ee8-0d5e-483b-b9ca-e689e7eb409b"
+      "id": "3774ddb3-279d-4130-b145-15eeec7527e0"
     },
     {
       "parameters": {
@@ -1272,7 +1272,7 @@
       ],
       "name": "프로젝트 저장",
       "onError": "continueRegularOutput",
-      "id": "686374d4-7751-4a04-b936-bc4d3423bb46"
+      "id": "71e16837-4bee-430e-8542-b8510b3cdf2b"
     },
     {
       "parameters": {
@@ -1295,7 +1295,7 @@
         2000
       ],
       "name": "매주 월요일 8시",
-      "id": "aa22ba97-5bbf-4e5a-a99a-4aea8340fdb5"
+      "id": "04980652-3a1a-4ee3-9102-b13e456c4ddd"
     },
     {
       "parameters": {
@@ -1324,7 +1324,7 @@
       ],
       "name": "감시 켜진 프로젝트 읽기",
       "alwaysOutputData": true,
-      "id": "1dacc8d7-c289-4269-b3d5-0f575f5d55bc"
+      "id": "1e3d6154-9cbc-43f4-8959-8eb5252cb5dd"
     },
     {
       "parameters": {
@@ -1337,7 +1337,7 @@
         2000
       ],
       "name": "감시 요청 만들기",
-      "id": "df952a1c-5eaa-495f-87f2-507a83bd3db7"
+      "id": "897c423f-869d-4028-9f88-b574670ed298"
     },
     {
       "parameters": {
@@ -1364,7 +1364,7 @@
       ],
       "name": "내 API로 감시 실행",
       "onError": "continueRegularOutput",
-      "id": "8a214c2c-fcb4-4b1e-8c8d-1ea78c6038ae"
+      "id": "6913d04a-6cad-425d-9c52-31c4b44bf5a0"
     },
     {
       "parameters": {
@@ -1381,7 +1381,7 @@
       ],
       "name": "화면 받기",
       "webhookId": "b8e4d3f2-6c5a-4d7e-8f90-123456789abc",
-      "id": "b5896dc6-c4d3-45cf-ad5a-a5ace548d828"
+      "id": "6e121eb3-b646-42e7-a3ec-1c3e2fc5d463"
     },
     {
       "parameters": {
@@ -1411,7 +1411,7 @@
       "name": "화면 보내기",
       "notes": "배포 화면 HTML (GitHub Pages와 같은 파일)",
       "notesInFlow": true,
-      "id": "48ba3745-6cd8-4bfd-927a-15aafea244ae"
+      "id": "22da61db-0b0a-4bea-b936-a836202e18d8"
     },
     {
       "parameters": {},
@@ -1422,7 +1422,7 @@
         2320
       ],
       "name": "⓪ 표 준비 (처음 1회)",
-      "id": "8ab7697e-e374-4b38-8a1c-92767695f993"
+      "id": "446b6e41-9bd2-466c-bbaf-1568fdbc0db4"
     },
     {
       "parameters": {
@@ -1480,7 +1480,7 @@
         2320
       ],
       "name": "표 만들기: 프로젝트",
-      "id": "867c4463-a743-46dd-9b5b-bc13102c04f1"
+      "id": "eb69bad9-96c5-4cf8-939e-7cee8568e92e"
     },
     {
       "parameters": {
@@ -1564,7 +1564,7 @@
         2320
       ],
       "name": "표 만들기: 실행 기록",
-      "id": "23798b4c-f9b9-420d-b692-e4d5f9ba1e36"
+      "id": "132b1e2e-2cf6-4c4f-8826-b3fd84b40dbe"
     },
     {
       "parameters": {
@@ -1615,7 +1615,7 @@
         2320
       ],
       "name": "표 만들기: 사람 판단",
-      "id": "660655d2-93f2-49a1-b4b1-122f63e43c97"
+      "id": "af18498e-3d54-4d91-aa58-a986e02cf9ef"
     },
     {
       "parameters": {
@@ -1631,7 +1631,7 @@
         -520
       ],
       "name": "S0",
-      "id": "972818b1-75c1-4191-ba68-869dd0b9e15c"
+      "id": "38a3ea07-ae25-4d9f-bc8d-676b9eb33249"
     },
     {
       "parameters": {
@@ -1647,7 +1647,7 @@
         220
       ],
       "name": "S1",
-      "id": "ee29ea41-1294-4974-a8a4-a9f154973140"
+      "id": "6c2904dd-865c-4322-b957-82505910c5d2"
     },
     {
       "parameters": {
@@ -1663,7 +1663,7 @@
         -460
       ],
       "name": "S2",
-      "id": "1e6d3c2d-98ff-4651-a5a7-b2f6e9fd95c1"
+      "id": "4a08fa85-15ab-4dd0-914e-952130c6f083"
     },
     {
       "parameters": {
@@ -1679,7 +1679,7 @@
         -180
       ],
       "name": "S3",
-      "id": "f69039fb-a1e1-4acb-9351-b3def946c054"
+      "id": "785e6e66-a702-41da-b42a-aa4c334a0803"
     },
     {
       "parameters": {
@@ -1695,7 +1695,7 @@
         460
       ],
       "name": "S4",
-      "id": "ce2fece8-6982-430f-86c5-b61104ccc2c7"
+      "id": "515230c5-5666-4a0b-acb7-d23c7ff47e4c"
     },
     {
       "parameters": {
@@ -1711,7 +1711,7 @@
         720
       ],
       "name": "S5",
-      "id": "70cdae09-d13f-48bc-844c-773dab5d1cf6"
+      "id": "84d40cc4-18d6-4e31-a9b3-9c2d9c831091"
     },
     {
       "parameters": {
@@ -1727,7 +1727,7 @@
         980
       ],
       "name": "S6",
-      "id": "5d0f3b77-d4a6-42d9-943a-3af3648a0c23"
+      "id": "5ad493e7-988f-4967-a42b-d5575270896a"
     },
     {
       "parameters": {
@@ -1743,7 +1743,7 @@
         1200
       ],
       "name": "S7",
-      "id": "8e558361-1c85-43ce-8e97-b2349a7a0455"
+      "id": "6af0227a-8e84-4e27-9ee9-3dbb484edc7b"
     },
     {
       "parameters": {
@@ -1759,7 +1759,7 @@
         40
       ],
       "name": "S8",
-      "id": "e618237d-728c-403a-867f-6e0abbe34c75"
+      "id": "4b3e0409-a6dc-4c56-900e-6ce8f2a885df"
     },
     {
       "parameters": {
@@ -1775,7 +1775,7 @@
         1900
       ],
       "name": "S9",
-      "id": "a374d428-3a09-48ce-8693-475fae97380e"
+      "id": "9946f4de-1c5f-412b-a6eb-370d76167090"
     },
     {
       "parameters": {
@@ -1791,7 +1791,7 @@
         2220
       ],
       "name": "S10",
-      "id": "98b36766-585a-4140-a4d4-ba661bb38739"
+      "id": "06d8c29b-485b-45a7-a446-ba576b58aacf"
     }
   ],
   "connections": {
