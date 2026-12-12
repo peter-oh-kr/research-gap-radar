@@ -329,7 +329,7 @@ var AX = ['question', 'variable', 'context', 'method', 'contribution'];
 var AXK = { question: '연구질문', variable: '변수', context: '맥락', method: '방법', contribution: '기여' };
 var NUM = ['①', '②', '③'];
 var $ = function (id) { return document.getElementById(id); };
-var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/&(amp|lt|gt|quot|#39);/g, function (m, k) { return { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[k]; }).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 var mem = {};
 var store = {
   get: function (k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] == null ? null : mem[k]; } },

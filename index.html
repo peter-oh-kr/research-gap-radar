@@ -184,6 +184,36 @@ body{background:#f3f4f7}
 .badge.rule2{background:#fdf3dc;color:#8a5a00}
 .pane .loading{margin-top:12px}
 .footer{max-width:1440px}
+
+/* ---- v10: 한·영 병기, 인용 대조, 매트릭스 상태 ---- */
+.t-ko,.t-en,.t-only{display:block}
+.ptitle .t-ko,.ptitle .t-only{font-weight:700}
+.t-en{font-size:12.5px;color:var(--ink3);font-weight:500;margin-top:2px;line-height:1.45}
+body.lang-ko .t-en{display:none}
+body.lang-en .t-ko{display:none}
+body.lang-en .t-en{font-size:inherit;color:inherit;margin-top:0}
+body.lang-en .ptitle .t-en{font-weight:700}
+.qt{background:#f7f8fa;border-radius:10px;padding:8px 12px}
+.qt .t-ko{color:var(--ink);font-weight:500}
+.qt .t-en,.qt .t-only{font-style:italic}
+.qlab{display:inline-block;font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:.02em;margin-bottom:3px}
+.badge.warn{background:#fdf3dc;color:#8a5a00}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile small{display:block;font-size:12px;margin-top:2px}
+.cite{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff}
+.cite .link{border-top:1px dashed var(--line);padding-top:10px}
+.cite .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.cite .pair blockquote{margin:2px 0 0;padding:6px 10px;border-left:3px solid #c7d2fe;background:#f6f8ff;border-radius:0 8px 8px 0;font-size:13px}
+.cite .pair>div:first-child blockquote{border-left-color:#ffd666;background:#fffbea}
+.cite blockquote .t-en{font-style:italic}
+@media(max-width:900px){.cite .pair{grid-template-columns:1fr}}
+.qcard.main{border:2px solid #2550c2;background:#f6f9ff}
+.mainlab{font-size:12px;font-weight:800;color:#2550c2;margin-bottom:6px}
+.mxst{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 8px;margin-left:2px}
+.mxst.mx-gap{background:#e7f7ee;color:#1f7a4d}.mxst.mx-overlap{background:var(--hiS);color:var(--hi)}.mxst.mx-partial{background:#fdf3dc;color:#8a5a00}.mxst.mx-hold{background:var(--unS);color:var(--ink3)}
+.mx .cell.ours.mx-gap{border-color:#2f9e63;background:#f2fbf6}
+.mx .cell.ours.mx-overlap{border-color:#d9485f}
+.jp .t-ko,.jp .t-en,.jp .t-only{display:inline}.jp .t-en{margin-left:6px}
 </style></head><body>
 <div class="app">
 <div class="bar">
@@ -195,6 +225,7 @@ body{background:#f3f4f7}
   <div class="right">
     <span class="pill" id="status"><span class="dot wait"></span>확인 중</span>
     <button class="btn sm ghost" data-v="kpi" id="tabKpi">성과 · 검증</button>
+    <button class="btn sm ghost" id="langBtn" title="논문 제목·초록 구절을 어떤 언어로 볼지 바꿔요">한·영 병기</button>
     <button class="btn sm ghost" id="openGloss">용어 사전</button>
     <select class="projsel" id="projSel"><option value="">등록된 연구 없음</option></select>
   </div>
@@ -298,7 +329,7 @@ var AX = ['question', 'variable', 'context', 'method', 'contribution'];
 var AXK = { question: '연구질문', variable: '변수', context: '맥락', method: '방법', contribution: '기여' };
 var NUM = ['①', '②', '③'];
 var $ = function (id) { return document.getElementById(id); };
-var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/&(amp|lt|gt|quot|#39);/g, function (m, k) { return { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[k]; }).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 var mem = {};
 var store = {
   get: function (k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] == null ? null : mem[k]; } },
@@ -378,6 +409,11 @@ function loader(el, key, title) {
   }, 300);
   return function () { clearInterval(iv); };
 }
+var LANG = store.get('rgr_lang') || 'both';
+function applyLang() { document.body.classList.remove('lang-ko', 'lang-en'); if (LANG !== 'both') document.body.classList.add('lang-' + LANG); var b = $('langBtn'); if (b) b.textContent = { both: '한·영 병기', ko: '한글만', en: 'English' }[LANG]; }
+function koOf(doi) { var all = [].concat((S.base && S.base.gapmap) || [], (S.watch && S.watch.gapmap) || [], (S.watch && S.watch.papers) || []); for (var i = 0; i < all.length; i++) if (all[i].doi === doi && all[i].title_ko) return all[i].title_ko; return ''; }
+function TT(en, ko, n) { en = String(en || ''); var e = n && en.length > n ? en.slice(0, n) + '…' : en; if (!ko) return '<span class="t-only">' + esc(e) + '</span>'; return '<span class="t-ko">' + esc(ko) + '</span><span class="t-en">' + esc(e) + '</span>'; }
+function pick(en, ko, n) { var t = (LANG === 'en' || !ko) ? String(en || '') : ko; return n && t.length > n ? t.slice(0, n) + '…' : t; }
 function lv(l) { return '<span class="lv ' + esc(l || 'Unrated') + '">' + esc(!l || l === 'Unrated' ? '미평가' : l) + '</span>'; }
 function authors(p) { var a = p.authors || []; if (typeof a === 'string') return a; return a.length ? (a[0] + (a.length > 1 ? ' 외' : '')) : ''; }
 function claimName(id) { var c = (S.profile && S.profile.claims || []).filter(function (x) { return x.id === id; })[0]; if (!c) return ''; var i = c ? (S.profile.claims.indexOf(c)) : -1; return (NUM[i] || id) + ' ' + (c ? (c.label || c.text) : ''); }
@@ -454,7 +490,7 @@ function ctxFor(v) {
   }
   else c.top_threats = curMap().filter(function (g) { return g.level === 'High' || g.level === 'Mid'; }).sort(function (a, b) { return (b.threat || 0) - (a.threat || 0); }).slice(0, 3).map(function (g) { return { doi: g.doi, title: g.title, year: g.year, level: g.level, threat: g.threat, why: g.why }; });
   if (v === 'journal' && S.journal) c.journals = (S.journal.journals || []).slice(0, 5).map(function (j) { return { name: j.name, score: j.score, tier: j.tier, parts: j.parts, n_similar: j.n, two_year: j.two_year, apc_usd: j.apc_usd, doaj: j.doaj, similar_papers: (j.papers || []).map(function (x) { return x.title + ' (' + x.year + ', ' + x.doi + ')'; }) }; });
-  if (v === 'valid' && S.review) c.review = { summary: S.review.summary, rules: (S.review.rules || []).map(function (r) { return r.name + ': ' + (r.pass == null ? '해당 없음' : r.pass ? '통과' : '미흡') ; }), issues: (S.review.claims || []).map(function (x) { return { quote: x.quote, issue: x.issue, question: x.question }; }), reviewer_questions: S.review.reviewer_questions };
+  if (v === 'valid' && S.review) c.review = { summary: S.review.summary, rules: (S.review.rules || []).map(function (r) { return r.name + ': ' + (r.pass == null ? '해당 없음' : r.pass ? '통과' : '미흡') ; }), issues: (S.review.claims || []).map(function (x) { return { quote: x.quote, issue: x.issue, question: x.question }; }), citations: (S.review.links || []).map(function (l) { return { doi: l.doi, title: l.title_ko || l.title, relation: l.relation, analysis: l.analysis }; }), cite_checks: (S.review.doi_checks || []).map(function (c) { return { doi: c.doi, found: c.found, year_match: c.year_match, author_match: c.author_match }; }), reviewer_questions: S.review.reviewer_questions };
   var s = JSON.stringify(c); return s.length > 6900 ? s.slice(0, 6900) : s;
 }
 function sendChat(text) {
@@ -643,28 +679,38 @@ function renderWatch() {
   };
 }
 function pcard(g) {
-  var ax = g.axes || {};
-  return '<div class="pcard ' + esc(g.level) + '"><div><div class="row" style="gap:8px"><a class="ptitle" target="_blank" rel="noopener" href="https://doi.org/' + esc(g.doi) + '">' + esc(g.title.length > 90 ? g.title.slice(0, 90) + '…' : g.title) + ' (' + (g.year || '?') + ')</a></div>' +
-    '<div class="row mt" style="gap:6px">' + (g.verified !== false ? '<span class="badge info">DOI 확인</span>' : '') + '<span class="badge rule2">' + esc(g.level) + ' · 규칙 ' + g.threat + '점</span>' + (g.claim ? '<span class="chip">' + esc(claimName(g.claim)) + '</span>' : '') + '<span class="mut small">' + esc(authors(g)) + (g.venue ? ' · ' + esc(g.venue) : '') + '</span></div>' +
-    (g.quote ? '<div class="qt">겹치는 구절 “' + esc(g.quote) + '”</div>' : '') +
-    (g.why ? '<div class="small"><span class="tagai">AI 의견</span>' + esc(g.why) + '</div>' : '') + (g.tldr ? '<div class="small mut mt">요약: ' + esc(g.tldr) + '</div>' : '') + '</div>' +
+  var ax = g.axes || {}; var lvTxt = { High: '위협 높음', Mid: '위협 중간', Low: '위협 낮음' }[g.level] || '';
+  return '<div class="pcard ' + esc(g.level) + '"><div><a class="ptitle" target="_blank" rel="noopener" href="https://doi.org/' + esc(g.doi) + '">' + TT(g.title, g.title_ko, 120) + '</a>' +
+    '<div class="row mt" style="gap:6px">' + (g.verified !== false ? '<span class="badge info">DOI 확인</span>' : '') + '<span class="badge rule2">' + esc(g.level) + ' ' + lvTxt + ' · 규칙 ' + g.threat + '점</span>' +
+    (g.capped ? '<span class="badge gray" title="점수는 60점 이상이지만 연구질문·기여 축이 겹치지 않아 Mid로 낮췄어요">핵심 축 안 겹침 → Mid</span>' : '') + (g.tentative ? '<span class="badge gray" title="초록이 없어 제목만 보고 비교했어요">초록 없음 · 잠정</span>' : '') +
+    (g.claim ? '<span class="chip">' + esc(claimName(g.claim)) + '</span>' : '') + '<span class="mut small">' + esc(authors(g)) + (g.year ? ' · ' + g.year : '') + (g.venue ? ' · ' + esc(g.venue) : '') + '</span></div>' +
+    (g.tldr ? '<div class="small mt"><b>한 줄 요약</b> ' + esc(g.tldr) + '</div>' : '') +
+    (g.quote ? '<div class="qt"><span class="qlab">겹치는 구절</span>' + (g.quote_ko ? '<span class="t-ko">' + esc(g.quote_ko) + '</span><span class="t-en">“' + esc(g.quote) + '”</span>' : '<span class="t-only">“' + esc(g.quote) + '”</span>') + '</div>' : '') +
+    (g.why ? '<div class="small"><span class="tagai">AI 의견</span>' + esc(g.why) + '</div>' : '') + '</div>' +
     '<div><div class="row small mut" style="margin-bottom:4px">5축 겹침 <span class="tagai">AI 판단</span></div>' + AX.map(function (k) { var v = ax[k] || 0; return '<div class="axrow"><span>' + AXK[k] + '</span><span><i class="' + (v >= 1 ? 'on' : '') + '"></i><i class="' + (v >= 2 ? 'on' : '') + '"></i></span></div>'; }).join('') + '</div></div>';
+}
+function mxStatus(cell, total) {
+  var hi = cell.AB.filter(function (g) { return g.level === 'High'; }).length, mid = cell.AB.filter(function (g) { return g.level === 'Mid'; }).length;
+  if (total < 6) return { k: 'hold', t: '판단 보류', d: '분류된 논문이 ' + total + '편뿐이라 아직 판단하기 일러요. 검색어를 넓혀 다시 실행해 보세요.' };
+  if (hi) return { k: 'overlap', t: '선행연구 겹침', d: '우리 연구 칸(A×B)에 High 위협 ' + hi + '편이 있어요. 같은 교차라도 맥락(국가·대상)·방법이 다르면 차별점이 될 수 있어요.' };
+  if (!mid) return { k: 'gap', t: '공백 후보', d: cell.AB.length ? 'A×B 칸 논문이 모두 Low예요. 이번 표본에서는 가까운 연구가 보이지 않아요.' : 'A×B 칸이 비어 있어요. 이번 표본에서는 이 칸이 공백 후보예요.' };
+  return { k: 'partial', t: '부분 겹침', d: 'A×B 칸에 Mid ' + mid + '편이 있어요. 어느 축이 겹치는지 보고 기여 문장을 좁혀 보세요.' };
 }
 function matrix(list) {
   var st = (S.profile && S.profile.streams) || (S.base && S.base.streams) || (S.watch && S.watch.streams);
   if (!st || !st.a) return '<div class="empty mt small">연구 흐름 정보가 없어요. 새로 등록한 연구부터 표시됩니다.</div>';
-  var cell = { AB: [], A: [], B: [], none: [] }; list.forEach(function (g) { if (cell[g.stream]) cell[g.stream].push(g); });
+  var cell = { AB: [], A: [], B: [], none: [] }, hold = 0; list.forEach(function (g) { if (cell[g.stream]) cell[g.stream].push(g); else hold += 1; });
+  var total = cell.AB.length + cell.A.length + cell.B.length + cell.none.length; var s = mxStatus(cell, total);
   var box = function (k, title) {
     var arr = cell[k].sort(function (a, b) { return (b.threat || 0) - (a.threat || 0); });
-    var cls = k === 'AB' ? ' ours' : (!arr.length ? ' gap' : '');
-    return '<div class="cell' + cls + '"><b>' + esc(title) + ' · ' + arr.length + '편</b>' + (k === 'AB' ? '<div style="color:#2550c2;margin-bottom:4px">우리 연구 위치: ' + esc(st.ours || '') + '</div>' : '') +
-      (arr.length ? arr.slice(0, 2).map(function (g) { return '<div>• <a target="_blank" rel="noopener" href="https://doi.org/' + esc(g.doi) + '">' + esc(g.title.slice(0, 54)) + '…</a> ' + (g.level !== 'Unrated' ? lv(g.level) : '') + '</div>'; }).join('') : '<div style="color:#2f9e63;font-weight:700">비어 있음 → 연구 공백 후보</div>') + '</div>';
+    return '<div class="cell' + (k === 'AB' ? ' ours mx-' + s.k : '') + '"><b>' + esc(title) + ' · ' + arr.length + '편</b>' + (k === 'AB' ? '<span class="mxst mx-' + s.k + '">' + s.t + '</span><div style="color:#2550c2;margin:4px 0">우리 연구 위치: ' + esc(st.ours || '') + '</div>' : '') +
+      (arr.length ? arr.slice(0, 2).map(function (g) { return '<div>• <a target="_blank" rel="noopener" title="' + esc(LANG === 'en' || !g.title_ko ? (g.title_ko || '') : g.title) + '" href="https://doi.org/' + esc(g.doi) + '">' + esc(pick(g.title, g.title_ko, 48)) + '</a> ' + (g.level !== 'Unrated' ? lv(g.level) : '') + '</div>'; }).join('') : '<div class="mut small">이 칸에 들어온 논문이 없어요</div>') + '</div>';
   };
-  var ab = cell.AB.filter(function (g) { return g.level === 'High'; }).length;
   return '<div class="mx"><div></div><div class="hd">A 다룸: ' + esc(st.a) + '</div><div class="hd">A 안 다룸</div>' +
     '<div class="hd">B 다룸:<br>' + esc(st.b) + '</div>' + box('AB', 'A × B 교차') + box('B', 'B만') +
-    '<div class="hd">B 안 다룸</div>' + box('A', 'A만') + box('none', '그 외') + '</div>' +
-    '<div class="small mt ' + (ab ? '' : 'mut') + '">' + (ab ? '교차 칸에 High 위협 ' + ab + '편이 있어요. 같은 교차라도 <b>맥락(국가·대상)·방법</b>이 다르면 차별점이 될 수 있어요.' : cell.AB.length ? '교차 칸 논문은 있지만 High 위협은 없어요.' : '교차 칸이 비어 있어요. 이 칸이 연구 공백 후보예요.') + ' 분류된 논문 ' + (cell.AB.length + cell.A.length + cell.B.length + cell.none.length) + '편 (미평가 제외).</div>';
+    '<div class="hd">B 안 다룸</div>' + box('A', 'A만') + box('none', '두 흐름 밖') + '</div>' +
+    '<div class="small mt"><span class="mxst mx-' + s.k + '">' + s.t + '</span> ' + esc(s.d) + '</div>' +
+    '<div class="small mut mt">분류된 논문 ' + total + '편' + (hold ? ' · AI 비교 전이라 칸 배치를 보류한 논문 ' + hold + '편' : '') + '. 빈칸과 공백 후보는 이번에 검색한 논문 안에서의 결과예요. 학계 전체에 연구가 없다는 뜻은 아니에요.</div>';
 }
 function runWatch(extra) {
   var out = $('watchRun'); var stop = loader(out, 'watch', '지난번 이후 새 논문을 찾고 비교하는 중');
@@ -685,7 +731,7 @@ function paperTable(list) {
   if (!list.length) return '<div class="empty mt">표시할 논문이 없습니다.</div>';
   return '<div style="overflow:auto"><table class="t mt"><thead><tr><th>#</th><th>논문</th><th>위협</th><th>5축</th><th>흐름</th><th>관련?</th></tr></thead><tbody>' +
     list.map(function (p, i) { var lab = S.labels[p.doi];
-      return '<tr><td class="mut">' + (i + 1) + '</td><td style="min-width:300px"><a class="ptitle" target="_blank" rel="noopener" href="https://doi.org/' + esc(p.doi) + '">' + esc(p.title) + '</a><div class="pmeta">' + esc(authors(p)) + (p.year ? ' · ' + p.year : '') + (p.venue ? ' · ' + esc(p.venue) : '') + ' · ' + (p.verified !== false ? '<span class="badge ok">DOI 확인</span>' : '<span class="badge gray">DOI 미확인</span>') + (p.oa ? ' <a class="badge info" target="_blank" rel="noopener" href="' + esc(p.oa_url || ('https://doi.org/' + p.doi)) + '">무료 열람</a>' : '') + '</div>' + (p.tldr ? '<div class="tldr">' + esc(p.tldr) + '</div>' : '') + '</td>' +
+      return '<tr><td class="mut">' + (i + 1) + '</td><td style="min-width:300px"><a class="ptitle" target="_blank" rel="noopener" href="https://doi.org/' + esc(p.doi) + '">' + TT(p.title, p.title_ko) + '</a><div class="pmeta">' + esc(authors(p)) + (p.year ? ' · ' + p.year : '') + (p.venue ? ' · ' + esc(p.venue) : '') + ' · ' + (p.verified !== false ? '<span class="badge ok">DOI 확인</span>' : '<span class="badge gray">DOI 미확인</span>') + (p.oa ? ' <a class="badge info" target="_blank" rel="noopener" href="' + esc(p.oa_url || ('https://doi.org/' + p.doi)) + '">무료 열람</a>' : '') + '</div>' + (p.tldr ? '<div class="tldr">' + esc(p.tldr) + '</div>' : '') + '</td>' +
         '<td>' + lv(p.level) + (p.threat != null ? '<span class="thr">' + p.threat + '</span>' : '') + '</td><td><div class="axes">' + AX.map(function (k) { var v = p.axes ? p.axes[k] : null; return '<i class="' + (v == null ? 'na' : 'a' + v) + '" title="' + AXK[k] + '">' + AXK[k][0] + '</i>'; }).join('') + '</div></td><td>' + esc({ AB: 'A×B', A: 'A', B: 'B', none: '그 외' }[p.stream] || '-') + '</td>' +
         '<td class="lab">' + (i < 10 ? '<button data-l="relevant" data-d="' + esc(p.doi) + '" data-r="' + (i + 1) + '" class="r ' + (lab === 'relevant' ? 'on' : '') + '">관련</button> <button data-l="irrelevant" data-d="' + esc(p.doi) + '" data-r="' + (i + 1) + '" class="x ' + (lab === 'irrelevant' ? 'on' : '') + '">무관</button>' : '') + '</td></tr>';
     }).join('') + '</tbody></table></div>';
@@ -724,18 +770,36 @@ function runReview(auto) {
     if (S.view === 'valid') chatFor('valid'); if (S.view === 'home') renderHome();
   });
 }
+var RELC = { '지지 후보': 'ok', '범위 차이': 'warn', '반대 후보': 'no', '관련 약함': 'gray' };
+function citeCard(c, links) {
+  var l = links.filter(function (x) { return x.doi === c.doi; })[0];
+  var yr = c.year_match == null ? '' : '<span class="badge ' + (c.year_match ? 'ok' : 'no') + '">연도 ' + (c.year_match ? '일치' : '불일치') + '</span> <span class="mut">원고 ' + esc(c.claimed_year) + ' · 등록 ' + esc(c.year) + '</span>';
+  var au = c.author_match == null ? '' : '<span class="badge ' + (c.author_match ? 'ok' : 'no') + '">첫 저자 ' + (c.author_match ? '일치' : '불일치') + '</span> <span class="mut">원고 ' + esc(c.cited_author) + ' · 등록 ' + esc((c.authors || [])[0] || '?') + '</span>';
+  return '<div class="cite"><a class="ptitle" target="_blank" rel="noopener" href="https://doi.org/' + esc(c.doi) + '">' + TT(c.title || c.doi, c.title_ko) + '</a>' +
+    '<div class="small mut">' + esc((c.authors || []).join(', ')) + (c.year ? ' · ' + c.year : '') + (c.journal ? ' · ' + esc(c.journal) : '') + '</div>' +
+    '<div class="row small mt" style="gap:6px">' + (c.found ? '<span class="badge ok">DOI 실재</span>' : '<span class="badge no">DOI 찾을 수 없음</span>') + ' ' + yr + ' ' + au +
+      (c.found ? ' <span class="badge gray">초록 ' + (c.has_abstract ? esc(c.abstract_src || '있음') : '없음') + '</span>' : '') + '</div>' +
+    (l ? '<div class="link mt"><div class="row" style="gap:6px"><b class="small">이 인용이 주장을 뒷받침하나?</b><span class="badge ' + (RELC[l.relation] || 'gray') + '">' + esc(l.relation) + '</span><span class="tagai">AI 연결 · 구절은 코드가 원문 확인</span></div>' +
+      (l.claim_quote ? '<div class="pair"><div><span class="qlab">내 원고 문장</span><blockquote>' + esc(l.claim_quote) + '</blockquote></div>' : '<div class="pair"><div></div>') +
+      '<div><span class="qlab">인용한 논문 초록</span><blockquote>' + (l.excerpt_ko ? '<span class="t-ko">' + esc(l.excerpt_ko) + '</span><span class="t-en">“' + esc(l.excerpt) + '”</span>' : '<span class="t-only">“' + esc(l.excerpt) + '”</span>') + '</blockquote></div></div>' +
+      (l.analysis ? '<div class="small">' + esc(l.analysis) + '</div>' : '') + '</div>'
+      : (c.found && c.has_abstract ? '<div class="small mut mt">AI가 초록에서 원고 주장과 맞는 구절을 찾지 못했어요.</div>' : c.found ? '<div class="small mut mt">초록이 공개되지 않아 내용은 대조하지 못했어요. 원문을 직접 확인해 주세요.</div>' : '')) + '</div>';
+}
 function renderReview(r) {
   var out = $('reviewOut'); var text = r._text || $('ms').value;
   var hl = esc(text); var cl = (r.claims || []).slice().sort(function (a, b) { return b.quote.length - a.quote.length; });
   cl.forEach(function (c) { var q = esc(c.quote); var i = hl.indexOf(q); if (i >= 0) hl = hl.slice(0, i) + '<mark class="q" data-a="' + c.id + '">' + q + '</mark><sup class="mut">' + c.id + '</sup>' + hl.slice(i + q.length); });
   var rs = r.rule_score || { passed: 0, applied: 0 }; var fails = (r.rules || []).filter(function (x) { return x.pass === false; }).length;
-  out.innerHTML = '<div class="tiles"><div class="tile' + (fails + (r.claims || []).length ? ' High' : '') + '"><span>남은 과제</span><b>' + (fails + (r.claims || []).length) + '</b></div><div class="tile"><span>규칙 통과 (코드)</span><b>' + rs.passed + ' / ' + rs.applied + '</b></div><div class="tile"><span>AI가 짚은 문장</span><b>' + (r.claims || []).length + '</b></div></div>' +
+  var cs = r.cite_summary || null, links = r.links || [], checks = r.doi_checks || [];
+  var claims = (r.claims || []).slice(); var mi = claims.map(function (c) { return c.id; }).indexOf(r.main_id); if (mi > 0) claims.unshift(claims.splice(mi, 1)[0]);
+  out.innerHTML = '<div class="tiles"><div class="tile' + (fails + claims.length ? ' High' : '') + '"><span>남은 과제</span><b>' + (fails + claims.length) + '</b></div><div class="tile"><span>규칙 통과 (코드)</span><b>' + rs.passed + ' / ' + rs.applied + '</b></div>' +
+      (cs ? '<div class="tile"><span>인용 근거 연결</span><b>' + cs.linked + ' / ' + cs.with_abstract + '</b><small class="mut">초록 있는 인용 중 · 지지 ' + cs.supported + '</small></div>' : '') + '<div class="tile"><span>AI가 짚은 문장</span><b>' + claims.length + '</b></div></div>' +
     '<div class="grid g2 mt"><div class="card"><div class="row"><h3 style="margin:0">규칙 점검</h3><span class="badge gray">코드 판정 · AI 아님</span></div>' +
-      (r.rules || []).map(function (x) { return '<div class="rule"><span class="st ' + (x.pass == null ? 'na">해당 없음' : x.pass ? 'ok">통과' : 'no">미흡') + '</span><div><b>' + esc(x.name) + '</b>' + (x.evidence ? '<div class="mut small">근거: ' + esc(String(x.evidence).slice(0, 120)) + '</div>' : '') + (x.pass === false ? '<div class="small">→ ' + esc(x.fix) + '</div>' : '') + '</div></div>'; }).join('') +
-      ((r.doi_checks || []).length ? '<h3 class="mt">원고 속 DOI (Crossref)</h3>' + r.doi_checks.map(function (d) { return '<div class="small" style="margin:6px 0">' + (d.found ? '<span class="badge ok">실재</span> ' : '<span class="badge no">찾을 수 없음</span> ') + '<code>' + esc(d.doi) + '</code>' + (d.found ? ' · ' + esc(d.title) + ' (' + (d.year || '?') + ')' : '') + '</div>'; }).join('') : '') +
+      (r.rules || []).map(function (x) { return '<div class="rule"><span class="st ' + (x.pass == null ? 'na">해당 없음' : x.pass ? 'ok">통과' : 'no">미흡') + '</span><div><b>' + esc(x.name) + '</b>' + (x.evidence ? '<div class="mut small">근거: ' + esc(String(x.evidence).slice(0, 160)) + '</div>' : '') + (x.pass === false ? '<div class="small">→ ' + esc(x.fix) + '</div>' : '') + '</div></div>'; }).join('') +
+      (checks.length ? '<h3 class="mt">인용 논문 대조</h3><div class="small mut">출처가 실제로 있는 것과, 그 출처가 내 주장을 뒷받침하는 것은 달라요. DOI·연도·저자는 Crossref로, 초록 구절은 원문과 글자 단위로 대조했어요.</div>' + checks.map(function (c) { return citeCard(c, links); }).join('') : '<div class="small mut mt">원고에 DOI가 없어 인용 대조는 건너뛰었어요. 참고문헌에 DOI를 적으면 실재·연도·저자·초록 근거까지 확인해요.</div>') +
       '<h3 class="mt">원고 (약한 문장 표시)</h3><div style="white-space:pre-wrap;font-size:14px;line-height:1.85">' + hl + '</div><div class="notice info mt small">' + esc(r.note || '') + '</div></div>' +
     '<div class="card"><div class="row"><h3 style="margin:0">심사위원 스파링</h3><span class="tagai">AI 의견</span></div>' + (r.summary ? '<div class="ai mt">' + esc(r.summary) + '</div>' : '') +
-      '<div class="grid mt">' + (r.claims || []).map(function (c) { return '<div class="qcard" data-card="' + c.id + '"><div class="row"><b>' + c.id + '</b><span class="chip">' + esc(c.kind) + '</span></div><blockquote>' + esc(c.quote) + '</blockquote><div class="small"><b>문제:</b> ' + esc(c.issue) + '</div>' + (c.easy ? '<div class="small mut">쉽게: ' + esc(c.easy) + '</div>' : '') + '<div class="small mt"><b>예상 질문:</b> ' + esc(c.question) + '</div><div class="small mt"><b>수정 예시:</b> ' + esc(c.fix) + '</div></div>'; }).join('') + '</div>' +
+      '<div class="grid mt">' + claims.map(function (c, i) { var main = i === 0 && c.id === r.main_id; return '<div class="qcard' + (main ? ' main' : '') + '" data-card="' + c.id + '">' + (main ? '<div class="mainlab">처음이라면 이 문장부터 고쳐 보세요</div>' : '') + '<div class="row"><b>' + c.id + '</b><span class="chip">' + esc(c.kind) + '</span></div><blockquote>' + esc(c.quote) + '</blockquote><div class="small"><b>문제:</b> ' + esc(c.issue) + '</div>' + (c.easy ? '<div class="small mut">쉽게: ' + esc(c.easy) + '</div>' : '') + '<div class="small mt"><b>예상 질문:</b> ' + esc(c.question) + '</div><div class="small mt"><b>수정 예시:</b> ' + esc(c.fix) + '</div></div>'; }).join('') + '</div>' +
       ((r.reviewer_questions || []).length ? '<h3 class="mt">심사위원이 물을 만한 질문</h3><ol class="small" style="padding-left:18px">' + r.reviewer_questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '') + '</div></div>' + metaLine(r);
   out.querySelectorAll('mark[data-a]').forEach(function (m) { m.style.cursor = 'pointer'; m.onclick = function () { var c = out.querySelector('[data-card="' + m.dataset.a + '"]'); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.style.boxShadow = '0 0 0 3px #ffd666'; setTimeout(function () { c.style.boxShadow = ''; }, 1500); } }; });
 }
@@ -761,7 +825,7 @@ function renderJournal(r) {
     (sel ? '<div class="jbreak"><div class="row"><span class="mut">' + esc(sel.name) + ' 점수 구성 · 가중치 조정 가능</span><span class="sp"></span><button class="btn sm" id="jRe">이 가중치로 다시 계산</button></div>' +
       Object.keys(JW).map(function (k) { return '<div class="brk"><span>' + JWL[k][0] + ' <input type="number" min="0" max="80" step="5" value="' + JW[k] + '" data-jw="' + k + '" style="width:58px;padding:2px 6px">%</span><div class="bar"><i style="width:' + (sel.parts[k] || 0) + '%"></i></div><span>' + (sel.parts[k] || 0) + '</span></div>'; }).join('') +
       '<div class="small mut">가중치 합 ' + sw + ' (자동으로 100에 맞춰 계산) · 막대 = 후보 안 백분위</div>' +
-      ((sel.papers || []).length ? '<div class="small mt"><b>여기 실린 비슷한 논문</b>' + sel.papers.map(function (p) { return '<div>• <a target="_blank" rel="noopener" href="https://doi.org/' + esc(p.doi) + '">' + esc(p.title) + '</a> ' + (p.year || '') + '</div>'; }).join('') + '</div>' : '') +
+      ((sel.papers || []).length ? '<div class="small mt"><b>여기 실린 비슷한 논문</b>' + sel.papers.map(function (p) { return '<div class="jp">• <a target="_blank" rel="noopener" href="https://doi.org/' + esc(p.doi) + '">' + TT(p.title, p.title_ko || koOf(p.doi)) + '</a> <span class="mut">' + (p.year || '') + '</span></div>'; }).join('') + '</div>' : '') +
       '<div class="row mt"><button class="btn sm pri" id="jFit">이 저널에 맞추려면 무엇을 강조할까? (AI)</button><span class="small mut">공식 Aims & Scope는 저널 홈페이지에서 꼭 확인하세요.</span>' + (sel.homepage ? '<a class="small" target="_blank" rel="noopener" href="' + esc(sel.homepage) + '">홈페이지</a>' : '') + '</div></div>' : '') +
     (js.length > 3 ? '<details class="log mt"><summary>그 외 후보 ' + (js.length - 3) + '곳</summary><table class="t"><tbody>' + js.slice(3).map(function (j) { return '<tr><td>' + esc(j.name) + '</td><td><b>' + j.score + '</b></td><td>' + j.n + '편</td><td>' + (j.doaj ? 'DOAJ' : '') + '</td></tr>'; }).join('') + '</tbody></table></details>' : '') +
     '<div class="notice warn mt small">' + (r.notes || []).map(esc).join('<br>') + '</div>' + metaLine(r);
@@ -850,6 +914,8 @@ document.querySelectorAll('#kscope button').forEach(function (b) { b.onclick = f
 $('openGloss').onclick = function () { $('gloss').classList.add('on'); };
 document.querySelectorAll('.drawer').forEach(function (d) { d.onclick = function (e) { if (e.target === d || e.target.hasAttribute('data-close')) d.classList.remove('on'); }; });
 call({ action: 'ping' }).then(function (r) { $('status').innerHTML = r.ok ? '<span class="dot ok"></span>n8n 연결됨' : '<span class="dot bad"></span>연결 실패'; if (r.quota && $('quota')) $('quota').textContent = '오늘 AI 사용 ' + r.quota.used + '/' + r.quota.limit + '회'; });
+/* ---------- 한·영 표시 ---------- */
+(function () { var b = $('langBtn'); if (!b) return; applyLang(); b.onclick = function () { LANG = { both: 'ko', ko: 'en', en: 'both' }[LANG]; store.set('rgr_lang', LANG); applyLang(); toast('논문 제목·구절 표시: ' + b.textContent, 'info'); if (S.view) go(S.view); }; })();
 setInterval(tickTime, 1000);
 drawFields(); unlock(); go('start'); loadProjects();
 if (S.project && S.project.id) openProject(S.project.id, true);
