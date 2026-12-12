@@ -456,7 +456,7 @@ function renderGap(r) {
   var ai = r.ai || {};
   var heatRow = AX.map(function (k) {
     var v = sm.axis_heat ? sm.axis_heat[k] : 0;
-    var t = ['비어 있음 · 차별점 후보', '일부 겹침', '이미 다뤄짐'][v || 0];
+    var t = ['비어 있음', '일부', '겹침'][v || 0];
     return '<div class="stat ' + (v === 2 ? 'hi' : v === 1 ? 'mid' : 'lo') + '"><span>' + AXK[k] + '</span><b style="font-size:13.5px;letter-spacing:-.3px;line-height:1.35;margin-top:4px">' + t + '</b></div>';
   }).join('');
   out.innerHTML =
@@ -465,7 +465,7 @@ function renderGap(r) {
     '<div class="stats mt"><div class="stat"><b>' + (sm.found || 0) + '</b><span>찾은 후보 (중복 제거)</span></div><div class="stat hi"><b>' + sm.high + '</b><span>High 위협</span></div><div class="stat mid"><b>' + sm.mid + '</b><span>Mid 위협</span></div><div class="stat lo"><b>' + sm.low + '</b><span>Low</span></div><div class="stat"><b>' + sm.unrated + '</b><span>미평가 (비용 절약: AI는 상위 8편만 비교)</span></div></div>' +
     '<div class="grid g2 mt">' +
       '<div class="card"><h3>Gap Map <span class="help" data-t="점 하나가 논문 하나. 위로 갈수록 내 주장과 겹침(위협)이 크고, 오른쪽일수록 최근입니다. 점 크기는 피인용 수. 점에 마우스를 올리면 제목이 보입니다.">?</span></h3><div class="svgbox" id="gapSvg"></div></div>' +
-      '<div class="card"><h3>축별 겹침 (가장 가까운 3편 기준)</h3><div class="grid g5" style="grid-template-columns:repeat(5,1fr)">' + heatRow + '</div>' +
+      '<div class="card"><h3>축별 겹침 (가장 가까운 3편 기준)</h3><p class="small mut" style="margin:-4px 0 8px">비어 있음 = 차별점 후보 · 일부 = 부분적으로 다뤄짐 · 겹침 = 이미 거의 같은 연구가 있음</p><div class="grid g5" style="grid-template-columns:repeat(5,1fr)">' + heatRow + '</div>' +
       (ai.ok ? '<div class="ai mt"><div class="tag">AI 제안 · 판정 아님</div>' + (ai.easy_explain ? '<p style="margin:4px 0">' + esc(ai.easy_explain) + '</p>' : '') + (ai.direction ? '<p style="margin:4px 0"><b>차별화 방향:</b> ' + esc(ai.direction) + '</p>' : '') + '</div>' : '') +
       ((ai.open_gaps || []).length ? '<h3 class="mt">비어 있는 곳 (Gap 후보)</h3>' + ai.open_gaps.map(function (g) { return '<div class="small" style="margin:6px 0">• ' + esc(g.text) + (g.evidence && g.evidence.length ? ' <span class="mut">근거: ' + g.evidence.map(function (d) { return '<a target="_blank" rel="noopener" href="https://doi.org/' + esc(d) + '">' + esc(d) + '</a>'; }).join(', ') + '</span>' : '') + '</div>'; }).join('') : '') +
       '</div></div>' +
