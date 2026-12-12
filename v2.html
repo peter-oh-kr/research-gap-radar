@@ -220,10 +220,11 @@ body.lang-en .ptitle .t-en{font-weight:700}
 .nextbar .tg{white-space:nowrap;flex:none}.nextbar .nx{flex:1;min-width:0}.nextbar .btn{flex:none;white-space:nowrap}
 .nw{white-space:nowrap}.badge{white-space:nowrap}
 .kpihow{margin-top:8px;background:#f6f8ff;border-radius:8px;padding:6px 8px;color:#2550c2;line-height:1.5}
-.axrow{grid-template-columns:70px auto 34px}.axt{font-size:11.5px;color:var(--ink3)}
+.axrow{grid-template-columns:70px 64px 36px}.axt{font-size:11.5px;color:var(--ink3)}
 .flow{font-size:12.5px;color:var(--ink3);margin-top:12px}
 @media(max-width:760px){
-  .bar{padding:6px 10px;gap:2px;min-height:auto}
+  .app>.bar{padding:6px 10px;gap:2px;min-height:auto;height:auto;overflow:visible}
+  .nextbar .nx{flex:1 1 100%}
   .bar .brand{width:100%;font-size:16px;margin:4px 0}
   .bar .tabbtn{padding:10px 8px 8px;font-size:13.5px}
   .bar .right{margin-left:0;width:100%;flex-wrap:wrap;gap:6px;padding:4px 0 8px}
@@ -704,7 +705,7 @@ function renderWatch() {
   var head = w ? '이번 감시 결과 · 새 논문 ' + ((w.delta || {}).new_count || 0) + '편' : '처음 지도(기준선) · 가까운 논문 ' + full.length + '편';
   var dKey = S.project.id + '|' + (w ? w.version : 'base');
   out.innerHTML = '<div class="row"><h2 style="margin:0">' + esc(head) + '</h2><span class="sp"></span><span class="mut small">' + (w ? '지난번 대비' : (S.project.as_of ? '기준 시점 ' + esc(S.project.as_of) : '오늘 기준')) + '</span></div>' +
-    (w ? '<p class="small" style="margin:8px 0 12px">' + esc((w.delta || {}).brief) + '</p>' : '<p class="small mut" style="margin:8px 0 12px">처음 만든 지도예요. “지금 감시 실행”을 누르면 그 뒤 새 논문만 비교해요.</p>') +
+    (w ? '<p class="small" style="margin:8px 0 12px">' + esc(String((w.delta || {}).brief || '').replace('이며  축에서 일부만 겹칩니다.', '이며 일부 축이 겹칩니다.')) + '</p>' : '<p class="small mut" style="margin:8px 0 12px">처음 만든 지도예요. “지금 감시 실행”을 누르면 그 뒤 새 논문만 비교해요.</p>') +
     '<div class="tiles"><div class="tile' + (cnt('High') ? ' High' : '') + '"><span>High · 바로 읽어 보기</span><b>' + cnt('High') + '</b></div><div class="tile"><span>Mid · 차별점 확인</span><b>' + cnt('Mid') + '</b></div><div class="tile"><span>Low · 참고만</span><b>' + cnt('Low') + '</b></div></div>' + (w ? '<div class="small mut mt">' + weekLabel() + ' 감시 (Delta Brief: 지난번 이후 새로 나온 논문만 비교한 요약)</div>' : '') +
     '<div class="mt">' + claimChips(list, true) + (S.claimSel ? '<button class="btn sm ghost" id="clrSel">전체 보기</button>' : '') + '</div>' +
     (shown.length ? shown.slice(0, 3).map(pcard).join('') : '<div class="empty mt">' + (w && !(w.delta || {}).new_count ? '새 논문이 없어요. 기준선에 이미 들어간 논문은 다시 보여 주지 않아요.' : '이 주장에 겹치는 논문이 없어요 (비어 있음).') + '</div>') +
