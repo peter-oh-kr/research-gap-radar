@@ -445,13 +445,13 @@ function metaLine(r) {
   var c = r.cost || {}; var q = r.quota || {};
   if (q.limit && $('quota')) $('quota').textContent = '오늘 AI 사용 ' + q.used + '/' + q.limit + '회';
   return '<div class="meta"><a class="badge info" href="' + N8N_EXEC + encodeURIComponent(r.exec_id) + '" target="_blank" rel="noopener">n8n 실행 #' + esc(r.exec_id) + '</a>' +
-    '<span>' + ((r.ms || 0) / 1000).toFixed(1) + '초</span>' + (c.tokens_in ? '<span>· AI 약 <b>' + c.krw + '원</b> ($' + c.usd + ')</span>' : '<span>· AI 호출 없음 (0원)</span>') + (r.model ? '<span>· <code>' + esc(r.model) + '</code></span>' : '') + '</div>';
+    '<span>' + ((r.ms || 0) / 1000).toFixed(1) + '초</span>' + (c.tokens_in ? '<span>· AI 약 <b>' + c.krw + '원</b> ($' + c.usd + ')</span>' : '<span>· AI 호출 없음 (0원)</span>') + (r.model ? '<span>· <code>' + esc(r.model) + '</code></span>' : '') + '</div>' + (r.funnel ? '<div class="meta"><span>걸러 온 과정:</span><span>검색 ' + Number(r.funnel.hits) + '편</span><span>→ 중복 제거 ' + Number(r.funnel.unique) + '편</span><span>→ 의미 순위 ' + Number(r.funnel.ranked) + '편</span><span>→ AI 판정 ' + Number(r.funnel.judged) + '편</span><span>→ <b>High ' + Number(r.funnel.high) + ' · Mid ' + Number(r.funnel.mid) + '</b></span></div>' : '');
 }
 function errBox(r) { var e = String(r.error || '알 수 없는 오류'); var tip = /오래|timeout|Abort/i.test(e) ? '서버가 바빠 응답이 늦었어요. 1분쯤 뒤 같은 버튼을 다시 눌러 주세요. 결과가 이미 저장됐다면 바로 다시 보여요.' : /한도|quota|limit/i.test(e) ? '오늘 AI 사용 한도에 닿았어요. 내일 다시 쓰거나 팀 설정에서 한도를 올려 주세요.' : /연결|fetch|network/i.test(e) ? '인터넷이나 n8n 서버 연결이 끊겼어요. 위쪽 연결 표시가 초록색인지 확인한 뒤 다시 시도해 주세요.' : '잠시 후 다시 시도해 주세요. 계속 안 되면 아래 n8n 실행 번호를 팀에 알려 주세요.'; return '<div class="notice err"><b>처리하지 못했어요.</b> ' + esc(e) + '<div class="small mt">' + tip + '</div></div>' + metaLine(r); }
 var PLAN = {
   claims: [['원고 · 연구 질문 읽기', 1], ['연구질문 · 변수 정리', 2], ['기여 주장 다듬기', 2], ['영어 검색어 만들기', 2]],
-  baseline: [['Crossref에서 검색어 3개로 찾기', 4], ['중복 제거 · DOI 확인', 2], ['OpenAlex로 초록 · 학술지 보강', 3], ['AI가 상위 20편을 5축 · 연구 흐름으로 비교', 7], ['위협 점수 계산(코드) · 저장', 3]],
-  watch: [['저장된 기준선 불러오기', 1], ['새 논문만 검색', 4], ['이미 본 논문 빼기', 1], ['새 논문 5축 비교 (있을 때만 AI)', 7], ['Delta Brief 작성 · 새 버전 저장', 3]],
+  baseline: [['Crossref · OpenAlex에서 검색어 3개로 찾기', 10], ['중복 제거 · DOI 확인', 2], ['초록 보강 · 의미 순위로 80편 고르기(임베딩)', 4], ['AI가 상위 20편을 5축 · 연구 흐름으로 비교', 9], ['위협 점수 계산(코드) · 저장', 3]],
+  watch: [['저장된 기준선 불러오기', 1], ['Crossref · OpenAlex에서 새 논문만 검색', 10], ['이미 본 논문 빼기', 1], ['새 논문 5축 비교 (있을 때만 AI)', 7], ['Delta Brief 작성 · 새 버전 저장', 3]],
   journal: [['유사 논문의 학술지 묶기', 1], ['OpenAlex 저널 지표', 1], ['교신저자 h-index', 1], ['4신호 점수 계산(코드)', 1]],
   review: [['규칙 6개 코드 판정', 1], ['원고 속 DOI Crossref 확인', 2], ['AI 심사위원 스파링', 7], ['원문 대조 (지어낸 인용 버림)', 2]],
   backtest: [['기준 시점 T 이전으로 기준선', 17], ['T 이후 12개월 감시', 15], ['정답을 잡았는지 계산', 2]]
@@ -649,7 +649,7 @@ function renderClaims(r) {
     '<div class="field-grid mt"><div><label class="f">영어 검색어 (줄마다 1개, 최대 3개)</label><textarea id="qEn" rows="3">' + esc((p.queries_en || []).join('\n')) + '</textarea></div><div>' +
     ((p.missing || []).length ? '<div class="missing small"><b>아직 정해지지 않은 것</b><ul style="margin:4px 0 0;padding-left:18px">' + p.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '') + '</div></div>' +
     '<label class="confirm mt2"><input type="checkbox" id="okClaims"><span>위 연구질문과 기여 주장을 확인했습니다. <b>이 주장으로 등록</b>합니다.<br><span class="small mut" style="font-weight:500">사람 확인 지점 ①: AI 초안을 그대로 믿지 않고 연구자가 확정합니다.</span></span></label>' +
-    '<div class="row mt"><span class="mut small" id="asOfNote">' + (asOfDate() ? '기준 시점 ' + asOfDate() + ' 이전 논문으로 기준선을 만들고, 그 뒤 논문을 감시합니다.' : '오늘까지의 논문으로 기준선을 만듭니다.') + (S.manuscript ? ' 등록 후 리뷰어 2 점검도 바로 실행합니다.' : '') + '</span><span class="sp"></span><button class="btn pri" id="runBaseline" disabled>등록하고 기준선 만들기 (약 20초)</button></div>' + metaLine(r) + '</div>';
+    '<div class="row mt"><span class="mut small" id="asOfNote">' + (asOfDate() ? '기준 시점 ' + asOfDate() + ' 이전 논문으로 기준선을 만들고, 그 뒤 논문을 감시합니다.' : '오늘까지의 논문으로 기준선을 만듭니다.') + (S.manuscript ? ' 등록 후 리뷰어 2 점검도 바로 실행합니다.' : '') + '</span><span class="sp"></span><button class="btn pri" id="runBaseline" disabled>등록하고 기준선 만들기 (약 30초)</button></div>' + metaLine(r) + '</div>';
   $('okClaims').onchange = function () { S.confirmed = this.checked; $('runBaseline').disabled = !this.checked; };
   $('runBaseline').onclick = runBaseline;
 }
@@ -668,7 +668,7 @@ function readProfile() {
 function runBaseline() {
   if (!S.confirmed) { toast('확인 체크를 먼저 해 주세요.', 'warn'); return; }
   S.profile = readProfile(); var asof = asOfDate();
-  var out = $('claimsOut'); var stop = loader(out, 'baseline', '가장 가까운 논문을 찾고 5축으로 비교하는 중 (약 20초)');
+  var out = $('claimsOut'); var stop = loader(out, 'baseline', '가장 가까운 논문을 찾고 5축으로 비교하는 중 (약 30초)');
   addMsg('기준선을 만들고 있어요. Crossref·OpenAlex에서 논문을 찾고 AI가 상위 20편을 비교해요.');
   call({ action: 'baseline', profile: S.profile, confirmed: true, as_of: asof }).then(function (r) {
     stop();
@@ -929,7 +929,7 @@ function runKpi() {
     if (!r.ok) { out.innerHTML = errBox(r); return; }
     var o = r.ops || {}; var pa = o.per_action || {};
     out.innerHTML = '<div class="grid g5">' + (r.kpis || []).map(function (k) { return '<div class="kpi"><div class="row"><b class="small">' + esc(KPIKO[k.name] || k.name) + '</b><span class="sp"></span>' + (k.pass == null ? '<span class="badge gray">데이터 부족</span>' : k.pass ? '<span class="badge ok">목표 달성</span>' : '<span class="badge no">미달</span>') + '</div><div class="v">' + (k.value == null ? '-' : k.value + '<span style="font-size:14px">' + esc(k.unit) + '</span>') + '</div><div class="tg">목표 ' + esc(k.target) + '</div><div class="small mut mt">' + esc(k.detail) + '</div>' + (k.pass == null && KPIHOW[k.name] ? '<div class="kpihow small">채우는 법: ' + KPIHOW[k.name] + '</div>' : '') + '</div>'; }).join('') + '</div>' +
-      '<div class="grid g2 mt"><div class="card"><h3>운영 · 비용</h3><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>' + o.runs + '</b><span>총 실행</span></div><div class="stat"><b>' + (o.ok_rate == null ? '-' : o.ok_rate + '%') + '</b><span>성공률</span></div><div class="stat"><b>' + o.total_krw + '원</b><span>누적 AI 비용</span></div></div>' +
+      '<div class="grid g2 mt"><div class="card"><h3>운영 · 비용</h3><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>' + o.runs + '</b><span>총 실행</span></div><div class="stat"><b>' + (o.ok_rate == null ? '-' : o.ok_rate + '%') + '</b><span>성공률</span></div><div class="stat"><b>' + o.total_krw + '원</b><span>누적 AI 비용</span></div></div>' + (o.month ? '<div class="notice small mt">연구 1개를 매주 감시하면 AI 비용은 월 약 <b>' + o.month.watch_krw + '원</b>이에요 (감시 1회 평균 ' + o.month.per_watch_krw + '원 × 월 4.3회). 처음 지도는 1회 약 ' + o.month.baseline_krw + '원' + (o.month.review_krw != null ? ', 리뷰어 2 점검은 1회 약 ' + o.month.review_krw + '원' : '') + '이에요.</div>' : '') +
       '<table class="t mt"><thead><tr><th>단계</th><th>실행</th><th>평균 시간</th><th>평균 비용</th></tr></thead><tbody>' + Object.keys(pa).map(function (k) { var a = pa[k]; return '<tr><td>' + esc({ claims: '주장 정리', baseline: '기준선', watch: '스쿠프 알림', backtest: '과거 시점 검증', journal: '핏 (투고처)', review: '리뷰어 2', ask: '대화 질문' }[k] || k) + '</td><td>' + a.runs + '</td><td>' + (a.avg_sec == null ? '-' : a.avg_sec + '초') + '</td><td>' + (a.avg_usd == null ? '-' : '약 ' + (Math.round(a.avg_usd * 1450 * 100) / 100) + '원') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
       '<div class="card"><h3>사람 결정</h3><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat lo"><b>' + r.decisions.Go + '</b><span>Go</span></div><div class="stat mid"><b>' + r.decisions.Modify + '</b><span>Modify</span></div><div class="stat hi"><b>' + r.decisions.Drop + '</b><span>Drop</span></div></div>' +
       '<h3 class="mt">최근 실행</h3><table class="t"><tbody>' + (r.recent || []).map(function (x) { return '<tr><td><a target="_blank" rel="noopener" href="' + N8N_EXEC + esc(x.run_id) + '">#' + esc(x.run_id) + '</a></td><td class="nw">' + esc(ACTKO[x.action] || x.action) + '</td><td class="nw">' + (x.ok ? '<span class="badge ok">성공</span>' : '<span class="badge no">실패</span>') + '</td><td class="nw">' + x.sec + '초</td><td class="mut small">' + esc(String(x.note || '').replace('AI 미응답', '새 논문 없음·AI 호출 안 함').slice(0, 48)) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' + metaLine(r);
