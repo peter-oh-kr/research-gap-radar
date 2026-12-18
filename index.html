@@ -700,7 +700,7 @@ function renderHome() {
   var hi = rated.filter(function (g) { return g.level === 'High'; }).length, mid = rated.filter(function (g) { return g.level === 'Mid'; }).length;
   var w = S.watch; var top = topThreat();
   var rv = S.review; var rvFail = rv ? (rv.rules || []).filter(function (r) { return r.pass === false; }).length + (rv.claims || []).length : null;
-  var jt = S.journal ? (S.journal.journals || [])[0] : null; var tiers = S.journal ? (S.journal.journals || []).slice(0, 3).map(function (j) { return j.tier; }).filter(Boolean) : [];
+  var jt = S.journal ? (S.journal.journals || [])[0] : null; var tiers = S.journal ? tierSort((S.journal.journals || []).slice(0, 3)).map(function (j) { return j.tier; }).filter(Boolean) : [];
   var dKey = S.project ? S.project.id + '|' + (w ? w.version : 'base') : '';
   var next = top && !S.decided[dKey] ? ['기여 주장 ' + claimName(top.claim) + '에 ' + top.level + ' 위협 논문이 있어요. 읽어 보고 계속 갈지(Go)·고칠지(Modify)·접을지(Drop) 정해 주세요.', 'watch'] : !rv ? ['원고 문단을 넣고 리뷰어 2 점검 받기', 'valid'] : !S.journal ? ['투고 후보 Top 3 보기', 'journal'] : ['매주 월요일 08:00 자동 감시가 돌아요. 새 논문이 오면 여기 표시됩니다.', 'watch'];
   var lastRun = w ? (new Date().getMonth() + 1) + '/' + new Date().getDate() : (S.base && S.base.as_of ? '기준 ' + S.base.as_of : '');
@@ -711,6 +711,7 @@ function renderHome() {
       '<button class="mod" data-go="journal"><div class="h">핏<span class="en">Journal Fit</span></div><div class="q">어디에 투고하나?</div><div class="v">' + (jt ? esc(jt.name.length > 16 ? jt.name.slice(0, 16) + '…' : jt.name) + ' · ' + jt.score : '계산 전') + '</div><div class="s">' + (tiers.length ? tiers.map(function (t) { return t + ' 1'; }).join(' · ') : '검색 결과 재사용 (추가 검색 0회)') + '</div></button>' +
     '</div>' +
     '<div class="nextbar"><span class="tg">다음 할 일</span><span class="nx">' + esc(next[0]) + '</span><button class="btn sm" data-go="' + next[1] + '" style="background:#e8eefb;border-color:#b7cdf5;color:#2550c2">' + (next[1] === 'watch' ? '위협 논문 보기' : next[1] === 'valid' ? '원고 점검하기' : '투고 후보 보기') + ' →</button></div>' +
+    '<div class="card mt2"><div class="row"><h3 style="margin:0">연구 흐름 2×2 · 내 연구가 들어갈 자리</h3><span class="help" data-t="내 연구가 걸친 두 연구 흐름(A·B)을 가로·세로로 두고 선행연구를 4칸에 나눕니다. 비어 있는 칸이 연구 공백 후보입니다. 흐름 분류는 AI 판단입니다.">?</span><span class="sp"></span><span class="badge gray">분류: AI · 개수: 코드</span></div>' + matrix(m) + '</div>' +
     '<div class="flow">세 모듈은 한 번 검색한 결과를 같이 써요: 내 기여 주장 → 비슷한 논문 감시 → 그 논문들이 실린 학술지 추천</div>' +
     '<div class="row mt2"><button class="btn sm" id="newResearch">새 연구 등록</button><span class="mut small">등록한 연구는 오른쪽 위 “내 연구”에서 바꿀 수 있어요.</span></div>';
   $('homeOut').querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
@@ -892,15 +893,16 @@ function runJournal(cb) {
   var out = $('journalOut'); var stop = loader(out, 'journal', '투고 후보 점수 계산 중 (AI 없음)');
   call({ action: 'journal', project_id: S.project.id, jweights: JW, filters: { doaj_only: JF.doaj, apc_max: JF.apc ? 2000 : 0 } }).then(function (r) {
     stop(); if (!r.ok) { out.innerHTML = errBox(r); return; }
-    S.journal = r; S.jsel = 0; var t3 = (r.journals || []).slice(0, 3); var a = t3.findIndex(function (j) { return j.tier === '적정'; }); if (a >= 0) S.jsel = a;
+    S.journal = r; S.jsel = 0; var t3 = tierSort((r.journals || []).slice(0, 3)); var a = t3.findIndex(function (j) { return j.tier === '적정'; }); if (a >= 0) S.jsel = a;
     saveCache(); renderJournal(r); if (cb) cb(r);
   });
 }
+function tierSort(a) { var o = { '도전': 0, '적정': 1, '안정': 2 }; return a.slice().sort(function (x, y) { var p = o[x.tier], q = o[y.tier]; return (p == null ? 9 : p) - (q == null ? 9 : q); }); }
 function renderJournal(r) {
-  var out = $('journalOut'); var js = r.journals || []; var top = js.slice(0, 3); var sel = top[S.jsel] || top[0];
+  var out = $('journalOut'); var js = r.journals || []; var top = tierSort(js.slice(0, 3)); var sel = top[S.jsel] || top[0];
   var sw = Object.keys(JW).reduce(function (s, k) { return s + JW[k]; }, 0) || 100;
   out.innerHTML = '<div class="row"><h2 style="margin:0">투고 후보 Top 3 · 유사 논문 ' + (curMap().length) + '편 기준</h2><span class="sp"></span><span class="badge info">점수 계산 · 코드</span></div>' +
-    '<div class="small mut mt">비슷한 논문이 실린 학술지를 점수순으로 3곳 골랐어요. <b>도전</b> 영향력이 높아 붙기 어려운 곳 · <b>적정</b> 주제와 수준이 가장 맞는 곳 · <b>안정</b> 상대적으로 붙기 쉬운 곳. 행을 누르면 점수 구성을 볼 수 있어요.</div>' + '<div class="jfil mt">필터 <button class="pillb' + (JF.doaj ? ' on' : '') + '" data-jf="doaj">DOAJ 확인</button><button class="pillb' + (JF.apc ? ' on' : '') + '" data-jf="apc">APC $2,000 이하</button><button class="pillb" disabled title="무료 데이터로는 등재 여부를 알 수 없어요. 학교 기준으로 직접 확인하세요." style="opacity:.55">SSCI · 직접 확인</button><button class="pillb" disabled title="KCI는 무료 API로 연동되지 않아요 (향후 과제)" style="opacity:.55">KCI · 준비 중</button></div>' +
+    '<div class="small mut mt">비슷한 논문이 실린 학술지 중 점수 상위 3곳을 골라, 저널 영향력 순으로 나눴어요. <b>도전</b> 셋 중 영향력이 가장 높아 붙기 어려운 곳 · <b>적정</b> 영향력이 중간인 곳 · <b>안정</b> 상대적으로 붙기 쉬운 곳. 오른쪽 숫자가 점수예요. 행을 누르면 점수 구성을 볼 수 있어요.</div>' + '<div class="jfil mt">필터 <button class="pillb' + (JF.doaj ? ' on' : '') + '" data-jf="doaj">DOAJ 확인</button><button class="pillb' + (JF.apc ? ' on' : '') + '" data-jf="apc">APC $2,000 이하</button><button class="pillb" disabled title="무료 데이터로는 등재 여부를 알 수 없어요. 학교 기준으로 직접 확인하세요." style="opacity:.55">SSCI · 직접 확인</button><button class="pillb" disabled title="KCI는 무료 API로 연동되지 않아요 (향후 과제)" style="opacity:.55">KCI · 준비 중</button></div>' +
     (top.length ? top.map(function (j, i) { return '<div class="jrow' + (j === sel ? ' sel' : '') + '" data-j="' + i + '"><span class="tierp">' + esc(j.tier || '후보') + '</span><span class="nm">' + esc(j.name) + '</span><span class="why">' + (j.n <= 1 ? '<span class="badge gray" title="비슷한 논문이 1편만 실려 있어 추천 근거가 약해요">근거 1편 · 참고용</span> ' : '') + '유사 논문 ' + j.n + '편 게재' + (j.recent ? ' · 최근 2년 ' + j.recent + '편' : '') + (j.corr_h_median != null ? ' · 교신저자 h ' + j.corr_h_median : '') + (j.doaj ? ' · DOAJ' : '') + (j.apc_usd != null ? ' · APC $' + j.apc_usd : '') + '</span><span class="sc">' + j.score + '</span></div>'; }).join('') : '<div class="empty mt">조건에 맞는 학술지가 없어요. 필터를 풀어 보세요.</div>') +
     (sel ? '<div class="jbreak"><div class="row"><span class="mut">' + esc(sel.name) + ' 점수 구성 · 가중치 조정 가능</span><span class="sp"></span><button class="btn sm" id="jRe">이 가중치로 다시 계산</button></div>' +
       Object.keys(JW).map(function (k) { return '<div class="brk"><span>' + JWL[k][0] + ' <input type="number" min="0" max="80" step="5" value="' + JW[k] + '" data-jw="' + k + '" style="width:58px;padding:2px 6px">%</span><div class="jbar"><i style="width:' + (sel.parts[k] || 0) + '%"></i></div><span>' + (sel.parts[k] || 0) + '</span></div>'; }).join('') +
